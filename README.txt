@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, ChatGPT
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -47,7 +47,8 @@ https://www.youtube.com/watch?v=d4mhXVna4Qc
 == Screenshots ==
 
 1. Settings
-2. Screen
+2. Classic Editor
+3. Block Editor
  
 == Frequently Asked Questions ==
  
@@ -92,6 +93,10 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.2 =
+* Timer added.
+* Bug fix.
 
 = 1.4.1 =
 * Intro, conclusion option added.

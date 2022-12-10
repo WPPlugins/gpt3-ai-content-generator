@@ -120,54 +120,80 @@ class Wp_Ai_Content_Generator_Admin
 			$prompt_text = " blog topics about ";
 			$intro_text = "Write an introduction about ";
 			$conclusion_text = "Write a conclusion about ";
+			$introduction = "Introduction";
+			$conclusion = "Conclusion";
 		} else if ($wpai_language == "de") {
 			$prompt_text = " blog-Themen über ";
 			$intro_text = "Schreiben Sie eine Einführung über ";
 			$conclusion_text = "Schreiben Sie ein Fazit über ";
+			$introduction = "Einführung";
+			$conclusion = "Fazit";
 		} else if ($wpai_language == "fr") {
 			$prompt_text = " sujets de blog sur ";
 			$intro_text = "Écrivez une introduction sur ";
 			$conclusion_text = "Écrivez une conclusion sur ";
+			$introduction = "Introduction";
+			$conclusion = "Conclusion";
 		} else if ($wpai_language == "es") {
 			$prompt_text = " temas de blog sobre ";
 			$intro_text = "Escribe una introducción sobre ";
 			$conclusion_text = "Escribe una conclusión sobre ";
+			$introduction = "Introducción";
+			$conclusion = "Conclusión";
 		} else if ($wpai_language == "it") {
 			$prompt_text = " argomenti di blog su ";
 			$intro_text = "Scrivi un'introduzione su ";
 			$conclusion_text = "Scrivi una conclusione su ";
+			$introduction = "Introduzione";
+			$conclusion = "Conclusione";
 		} else if ($wpai_language == "pt") {
 			$prompt_text = " tópicos de blog sobre ";
 			$intro_text = "Escreva uma introdução sobre ";
 			$conclusion_text = "Escreva uma conclusão sobre ";
+			$introduction = "Introdução";
+			$conclusion = "Conclusão";
 		} else if ($wpai_language == "nl") {
 			$prompt_text = " blogonderwerpen over ";
 			$intro_text = "Schrijf een inleiding over ";
 			$conclusion_text = "Schrijf een conclusie over ";
+			$introduction = "Inleiding";
+			$conclusion = "Conclusie";
 		} else if ($wpai_language == "ru") {
 			$prompt_text = " темы блога о ";
 			$intro_text = "Напишите вступление о ";
 			$conclusion_text = "Напишите заключение о ";
+			$introduction = "Вступление";
+			$conclusion = "Заключение";
 		} else if ($wpai_language == "ja") {
 			$prompt_text = " ブログのトピックについて ";
 			$intro_text = "ブログのトピックについての紹介を書く ";
 			$conclusion_text = "ブログのトピックについての結論を書く ";
+			$introduction = "紹介";
+			$conclusion = "結論";
 		} else if ($wpai_language == "zh") {
 			$prompt_text = " 关于博客主题的 ";
 			$intro_text = "写一篇关于 ";
 			$conclusion_text = "写一篇关于 ";
+			$introduction = "介绍";
+			$conclusion = "结论";
 		} else if ($wpai_language == "ko") {
 			$prompt_text = " 블로그 토픽에 대한 ";
 			$intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
 			$conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
+			$introduction = "소개";
+			$conclusion = "결론";
 		} else if ($wpai_language == "id") {
 			$prompt_text = " topik blog tentang ";
 			$intro_text = "Tulis pengantar tentang ";
 			$conclusion_text = "Tulis kesimpulan tentang ";
+			$introduction = "Pengantar";
+			$conclusion = "Kesimpulan";
 		} else {
 			$prompt_text = " blog topics about ";
 			$intro_text = "Write an introduction about ";
 			$conclusion_text = "Write a conclusion about ";
+			$introduction = "Introduction";
+			$conclusion = "Conclusion";
 		}
 
 		$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
@@ -264,7 +290,7 @@ class Wp_Ai_Content_Generator_Admin
 				// trim the text
 				$completeintro = trim($completeintro);
 				// add <h1>Introuction</h1> to the beginning of the text
-				$completeintro = "<h1>Introduction</h1>" . $completeintro;
+				$completeintro = "<h1>" . $introduction . "</h1>" . $completeintro;
 				// add intro to the beginning of the text
 				$allresults = $completeintro . $allresults;
 			}
@@ -296,7 +322,7 @@ class Wp_Ai_Content_Generator_Admin
 				// trim the text
 				$completeconclusion = trim($completeconclusion);
 				// add <h1>Conclusion</h1> to the beginning of the text
-				$completeconclusion = "<h1>Conclusion</h1>" . $completeconclusion;
+				$completeconclusion = "<h1>" . $conclusion . "</h1>" . $completeconclusion;
 				// add intro to the beginning of the text
 				$allresults = $allresults . $completeconclusion;
 			}
@@ -347,7 +373,30 @@ class Wp_Ai_Content_Generator_Admin
 			jQuery(document).ready(function($) {
 				jQuery('.lds-ellipsis').hide();
 				jQuery('#load_plugin_settings').on('click', function(e) {
+var h1 = document.getElementsByClassName('lds-ellipsis')[0],
+   
+    seconds = 0, minutes = 0, 
+    t;
 
+function add() {
+    seconds++;
+    if (seconds >= 60) {
+        seconds = 0;
+        minutes++;
+        }
+        if (minutes >= 60) {
+            minutes = 0;
+            hours++;
+        }
+
+
+    h1.innerHTML = "Generating Content.. Please wait.. <br>" + (  minutes ? (minutes > 9 ? minutes : "0" + minutes) : "00") + ":" + (seconds > 9 ? seconds : "0" + seconds );
+
+    timer();
+}
+function timer() {
+    t = setTimeout(add, 1000);
+}
 					var wpai_preview_title = $("#wpai_preview_title").val();
 					var wpai_number_of_heading = $("#wpai_number_of_heading").val();
 					var wpai_add_img = $("#wpai_add_img").val();
@@ -384,7 +433,9 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("add intro", wpai_add_intro)
 					console.log("add conclusion", wpai_add_conclusion)
 					e.preventDefault();
+					
 					jQuery('.lds-ellipsis').show();
+					timer();
 					var data = {
 						'action': 'wpaicg_load_values',
 						'ai_post_id': '<?php echo esc_html($post->ID); ?>',
@@ -401,6 +452,8 @@ class Wp_Ai_Content_Generator_Admin
 
 
 						jQuery('.lds-ellipsis').hide();
+						h1.textContent = "00:00:00";
+						clearTimeout(t);
 						console.log(response)
 
 					});
@@ -414,9 +467,25 @@ class Wp_Ai_Content_Generator_Admin
 			textarea {
 				width: 100%;
 			}
+			.lds-ellipsis{
+	position: absolute;
+	top: 62%;    
+	left: 50%;
+	width: 200px;
+	height: unset;
+	background-color: #1c2b41;
+	padding: 70px 14px;
+	border-radius: 50%;
+	color: white;
+	text-align: center;
+    transform: translate(-50%, -50%);
+	font-size: 20px;
+			} 
+			.lds-ellipsis div{
+				display: none;
+			}
 		</style><?php
 			}
-
 			public function wpaicg_options_page()
 			{
 				add_menu_page(__('GPT3 AI Content Generator', 'wp-ai-content-generator'), 'GPT3 AI Content Generator', 'manage_options', 'wpaicg', array($this, 'wpaicg_api_settings'), 'dashicons-megaphone', 6);
