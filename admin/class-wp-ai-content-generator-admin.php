@@ -1,8 +1,8 @@
 <?php
 
-require plugin_dir_path( dirname( __FILE__ ) ) . 'vendor/autoload.php';
+require plugin_dir_path(dirname(__FILE__)) . 'vendor/autoload.php';
 
-use Orhanerday\OpenAi\OpenAi; 
+use Orhanerday\OpenAi\OpenAi;
 
 /**
  * The admin-specific functionality of the plugin.
@@ -26,7 +26,8 @@ use Orhanerday\OpenAi\OpenAi;
  */
 
 
-class Wp_Ai_Content_Generator_Admin {
+class Wp_Ai_Content_Generator_Admin
+{
 
 
 	/**
@@ -54,11 +55,11 @@ class Wp_Ai_Content_Generator_Admin {
 	 * @param      string    $plugin_name       The name of this plugin.
 	 * @param      string    $version    The version of this plugin.
 	 */
-	public function __construct( $plugin_name, $version ) {
+	public function __construct($plugin_name, $version)
+	{
 
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
-
 	}
 
 	/**
@@ -66,8 +67,9 @@ class Wp_Ai_Content_Generator_Admin {
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_styles() {
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wp-ai-content-generator-admin.css', array(), $this->version, 'all' );
+	public function enqueue_styles()
+	{
+		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/wp-ai-content-generator-admin.css', array(), $this->version, 'all');
 	}
 
 	/**
@@ -75,18 +77,20 @@ class Wp_Ai_Content_Generator_Admin {
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_scripts() {
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wp-ai-content-generator-admin.js', array( 'jquery' ), $this->version, false );
+	public function enqueue_scripts()
+	{
+		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/wp-ai-content-generator-admin.js', array('jquery'), $this->version, false);
 	}
 
-	
-	public function wpaicg_load_db_vaule() {
-		
-		global $wpdb; 
+
+	public function wpaicg_load_db_vaule()
+	{
+
+		global $wpdb;
 
 		$wpaicgTable 	= $wpdb->prefix . 'wpaicg';
-		$sql 		= sprintf( 'SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`,  `presence_penalty`, `img_size`,`api_key` FROM '.$wpaicgTable.' where name="wpaicg_settings"');
-		$column 	= $wpdb->get_row( $sql,ARRAY_A);
+		$sql 		= sprintf('SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`,  `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"');
+		$column 	= $wpdb->get_row($sql, ARRAY_A);
 
 		$apikey = $column['api_key'];
 		$temperature = floatval($column['temperature']);
@@ -101,8 +105,10 @@ class Wp_Ai_Content_Generator_Admin {
 
 		$wpai_preview_title = sanitize_text_field($_REQUEST["wpai_preview_title"]);
 		$wpai_number_of_heading = sanitize_text_field($_REQUEST["wpai_number_of_heading"]);
-		$wpai_add_img = intval( $_REQUEST["wpai_add_img"] );
+		$wpai_add_img = intval($_REQUEST["wpai_add_img"]);
 		$wpai_language = sanitize_text_field($_REQUEST["wpai_language"]);
+		$wpai_add_intro = intval($_REQUEST["wpai_add_intro"]);
+		$wpai_add_conclusion = intval($_REQUEST["wpai_add_conclusion"]);
 
 		// if language is not set, set it to english
 		if (empty($wpai_language)) {
@@ -112,53 +118,70 @@ class Wp_Ai_Content_Generator_Admin {
 		// if language is english, set the prompt text
 		if ($wpai_language == "en") {
 			$prompt_text = " blog topics about ";
-		} 
-		else if ($wpai_language == "de") {
+			$intro_text = "Write an introduction about ";
+			$conclusion_text = "Write a conclusion about ";
+		} else if ($wpai_language == "de") {
 			$prompt_text = " blog-Themen über ";
-		}
-		else if ($wpai_language == "fr") {
+			$intro_text = "Schreiben Sie eine Einführung über ";
+			$conclusion_text = "Schreiben Sie ein Fazit über ";
+		} else if ($wpai_language == "fr") {
 			$prompt_text = " sujets de blog sur ";
-		}
-		else if ($wpai_language == "es") {
+			$intro_text = "Écrivez une introduction sur ";
+			$conclusion_text = "Écrivez une conclusion sur ";
+		} else if ($wpai_language == "es") {
 			$prompt_text = " temas de blog sobre ";
-		}
-		else if ($wpai_language == "it") {
+			$intro_text = "Escribe una introducción sobre ";
+			$conclusion_text = "Escribe una conclusión sobre ";
+		} else if ($wpai_language == "it") {
 			$prompt_text = " argomenti di blog su ";
-		}
-		else if ($wpai_language == "pt") {
+			$intro_text = "Scrivi un'introduzione su ";
+			$conclusion_text = "Scrivi una conclusione su ";
+		} else if ($wpai_language == "pt") {
 			$prompt_text = " tópicos de blog sobre ";
-		}
-		else if ($wpai_language == "nl") {
+			$intro_text = "Escreva uma introdução sobre ";
+			$conclusion_text = "Escreva uma conclusão sobre ";
+		} else if ($wpai_language == "nl") {
 			$prompt_text = " blogonderwerpen over ";
-		}
-		else if ($wpai_language == "ru") {
+			$intro_text = "Schrijf een inleiding over ";
+			$conclusion_text = "Schrijf een conclusie over ";
+		} else if ($wpai_language == "ru") {
 			$prompt_text = " темы блога о ";
-		}
-		else if ($wpai_language == "ja") {
+			$intro_text = "Напишите вступление о ";
+			$conclusion_text = "Напишите заключение о ";
+		} else if ($wpai_language == "ja") {
 			$prompt_text = " ブログのトピックについて ";
-		}
-		else if ($wpai_language == "zh") {
+			$intro_text = "ブログのトピックについての紹介を書く ";
+			$conclusion_text = "ブログのトピックについての結論を書く ";
+		} else if ($wpai_language == "zh") {
 			$prompt_text = " 关于博客主题的 ";
-		}
-		else if ($wpai_language == "ko") {
+			$intro_text = "写一篇关于 ";
+			$conclusion_text = "写一篇关于 ";
+		} else if ($wpai_language == "ko") {
 			$prompt_text = " 블로그 토픽에 대한 ";
-		}
-		// add indonesian
-		else if ($wpai_language == "id") {
+			$intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
+			$conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
+		} else if ($wpai_language == "id") {
 			$prompt_text = " topik blog tentang ";
-		}
-		else {
+			$intro_text = "Tulis pengantar tentang ";
+			$conclusion_text = "Tulis kesimpulan tentang ";
+		} else {
 			$prompt_text = " blog topics about ";
+			$intro_text = "Write an introduction about ";
+			$conclusion_text = "Write a conclusion about ";
 		}
 
 		$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+		$myintro = $intro_text . $wpai_preview_title;
+		$myconclusion = $conclusion_text . $wpai_preview_title;
 
 		// echo myprompt
-		echo esc_html($myprompt);
+		// echo esc_html($myprompt);
+		// echo esc_html($myintro);
+		// echo esc_html($myconclusion);
 
 		$complete = $open_ai->completion([
 			'model' => 'text-davinci-003',
-			'prompt' => $myprompt,	
+			'prompt' => $myprompt,
 			'temperature' => $temperature,
 			'max_tokens' => $max_tokens,
 			'frequency_penalty' => $frequency_penalty,
@@ -213,7 +236,70 @@ class Wp_Ai_Content_Generator_Admin {
 			$result = "<h1>" . $value . "</h1>" . $complete;
 
 			$allresults = $allresults . $result;
+		}
 
+		//if myintro is not empty,calls the openai api
+		if ($wpai_add_intro == "1") {
+			$completeintro = $open_ai->completion([
+				'model' => 'text-davinci-003',
+				'prompt' => $myintro,	
+				'temperature' => $temperature,
+				'max_tokens' => $max_tokens,
+				'frequency_penalty' => $frequency_penalty,
+				'presence_penalty' => $presence_penalty,
+				'top_p' => $top_p,
+				'best_of' => $best_of
+			]);
+
+			$completeintro = json_decode($completeintro);
+
+			// we need to catch the error here
+			if (isset($completeintro->error)) {
+				$completeintro = $completeintro->error->message;
+				// exit
+				echo esc_html($completeintro);
+				exit;
+			} else {
+				$completeintro = $completeintro->choices[0]->text;
+				// trim the text
+				$completeintro = trim($completeintro);
+				// add <h1>Introuction</h1> to the beginning of the text
+				$completeintro = "<h1>Introduction</h1>" . $completeintro;
+				// add intro to the beginning of the text
+				$allresults = $completeintro . $allresults;
+			}
+		}
+
+		//if myconclusion is not empty,calls the openai api
+		if ($wpai_add_conclusion == "1") {
+			$completeconclusion = $open_ai->completion([
+				'model' => 'text-davinci-003',
+				'prompt' => $myconclusion,
+				'temperature' => $temperature,
+				'max_tokens' => $max_tokens,
+				'frequency_penalty' => $frequency_penalty,
+				'presence_penalty' => $presence_penalty,
+				'top_p' => $top_p,
+				'best_of' => $best_of
+			]);
+
+			$completeconclusion = json_decode($completeconclusion);
+
+			// we need to catch the error here
+			if (isset($completeconclusion->error)) {
+				$completeconclusion = $completeconclusion->error->message;
+				// exit
+				echo esc_html($completeconclusion);
+				exit;
+			} else {
+				$completeconclusion = $completeconclusion->choices[0]->text;
+				// trim the text
+				$completeconclusion = trim($completeconclusion);
+				// add <h1>Conclusion</h1> to the beginning of the text
+				$completeconclusion = "<h1>Conclusion</h1>" . $completeconclusion;
+				// add intro to the beginning of the text
+				$allresults = $allresults . $completeconclusion;
+			}
 		}
 
 		// if add image is checked then we should send api request to get image
@@ -223,154 +309,180 @@ class Wp_Ai_Content_Generator_Admin {
 				"n" => 1,
 				"size" => $img_size,
 				"response_format" => "url",
-			 ]);
-	
-	
+			]);
+
+
 			// we need to get url from above string.
 			$imgresult = json_decode($imgresult);
 			$imgresult = $imgresult->data[0]->url;
-	
+
 			$imgresult = "<img src='" . $imgresult . "' alt='" . $wpai_preview_title . "' />";
-	
+
 			// get half of wpai_number_of_heading and insert image in the middle
 			$half = intval($wpai_number_of_heading) / 2;
 			$half = round($half);
 			$half = $half - 1;
-	
-			$allresults = explode("</h1>", $allresults);
-	
-			$allresults[$half] = $allresults[$half] . $imgresult;
-	
-			$allresults = implode("</h1>", $allresults);
-	
-			print_r($allresults);
-			die();
-		}
-		else {
-			print_r($allresults);
-			die();
-		}
 
+			$allresults = explode("</h1>", $allresults);
+
+			$allresults[$half] = $allresults[$half] . $imgresult;
+
+			$allresults = implode("</h1>", $allresults);
+
+			print_r($allresults);
+			die();
+		} else {
+			print_r($allresults);
+			die();
+		}
 	}
 
-	function wpaicg_load_db_vaule_js() { 
+	function wpaicg_load_db_vaule_js()
+	{
 
 		global $post;
-		?>
+?>
 
-		<script type="text/javascript" >
-		jQuery(document).ready(function($) {
-			jQuery('.lds-ellipsis').hide();
-			jQuery('#load_plugin_settings').on('click',function(e){
+		<script type="text/javascript">
+			jQuery(document).ready(function($) {
+				jQuery('.lds-ellipsis').hide();
+				jQuery('#load_plugin_settings').on('click', function(e) {
 
-				var wpai_preview_title = $("#wpai_preview_title").val();
-				var wpai_number_of_heading = $("#wpai_number_of_heading").val();
-				var wpai_add_img = $("#wpai_add_img").val();
-				var wpai_language = $("#wpai_language").val();
-    if ($('#wpai_add_img').is(':checked')){
-		wpai_add_img = 1;
-		console.log("img checked")
-	}else{
-		wpai_add_img = 0;
-		console.log("img not checked")
-	}
+					var wpai_preview_title = $("#wpai_preview_title").val();
+					var wpai_number_of_heading = $("#wpai_number_of_heading").val();
+					var wpai_add_img = $("#wpai_add_img").val();
+					var wpai_language = $("#wpai_language").val();
+					var wpai_add_intro = $("#wpai_add_intro").val();
+					var wpai_add_conclusion = $("#wpai_add_conclusion").val();
+					if ($('#wpai_add_img').is(':checked')) {
+						wpai_add_img = 1;
+						console.log("img checked")
+					} else {
+						wpai_add_img = 0;
+						console.log("img not checked")
+					}
+					if ($('#wpai_add_intro').is(':checked')) {
+						wpai_add_intro = 1;
+						console.log("intro checked")
+					} else {
+						wpai_add_intro = 0;
+						console.log("intro not checked")
+					}
+					if ($('#wpai_add_conclusion').is(':checked')) {
+						wpai_add_conclusion = 1;
+						console.log("conclusion checked")
+					} else {
+						wpai_add_conclusion = 0;
+						console.log("conclusion not checked")
+					}
 
-				console.log("prompt input",wpai_preview_title)
-				console.log("number of heading",wpai_number_of_heading)
-				console.log("add img",wpai_add_img)
-				console.log("language",wpai_language)
-				e.preventDefault();
-				jQuery('.lds-ellipsis').show();
-				var data = {
-					'action': 'wpaicg_load_values',
-					'ai_post_id': '<?php echo esc_html($post->ID); ?>',
-					'wpai_preview_title': wpai_preview_title,
-					'wpai_number_of_heading': wpai_number_of_heading,
-					'wpai_add_img': wpai_add_img,
-					'wpai_language': wpai_language,
-				}; 
-				jQuery.post(ajaxurl, data, function(response) {
-  
-        jQuery('#preview_box').val(response);
-    
-					
-					jQuery('.lds-ellipsis').hide();
-					console.log(response)
-					
+
+					console.log("prompt input", wpai_preview_title)
+					console.log("number of heading", wpai_number_of_heading)
+					console.log("add img", wpai_add_img)
+					console.log("language", wpai_language)
+					console.log("add intro", wpai_add_intro)
+					console.log("add conclusion", wpai_add_conclusion)
+					e.preventDefault();
+					jQuery('.lds-ellipsis').show();
+					var data = {
+						'action': 'wpaicg_load_values',
+						'ai_post_id': '<?php echo esc_html($post->ID); ?>',
+						'wpai_preview_title': wpai_preview_title,
+						'wpai_number_of_heading': wpai_number_of_heading,
+						'wpai_add_img': wpai_add_img,
+						'wpai_language': wpai_language,
+						'wpai_add_intro': wpai_add_intro,
+						'wpai_add_conclusion': wpai_add_conclusion,
+					};
+					jQuery.post(ajaxurl, data, function(response) {
+
+						jQuery('#preview_box').val(response);
+
+
+						jQuery('.lds-ellipsis').hide();
+						console.log(response)
+
+					});
 				});
+
 			});
-			
-		});
-		</script>  <style>.inside input[type=text],input[type=number], textarea {
-    width: 100%;
-}</style><?php
-	}
+		</script>
+		<style>
+			.inside input[type=text],
+			input[type=number],
+			textarea {
+				width: 100%;
+			}
+		</style><?php
+			}
 
-	public function wpaicg_options_page(){
-		add_menu_page(__( 'GPT3 AI Content Generator', 'wp-ai-content-generator' ),'GPT3 AI Content Generator','manage_options','wpaicg',array($this,'wpaicg_api_settings'),'dashicons-megaphone',6); 
-	}
+			public function wpaicg_options_page()
+			{
+				add_menu_page(__('GPT3 AI Content Generator', 'wp-ai-content-generator'), 'GPT3 AI Content Generator', 'manage_options', 'wpaicg', array($this, 'wpaicg_api_settings'), 'dashicons-megaphone', 6);
+			}
 
-	public function wpaicg_help_menu(){
-		add_submenu_page( 'wpaicg', 'Help', 'Help', 'manage_options', 'wpaicg_help', array($this,'wpaicg_help_page') );
-	}
+			public function wpaicg_help_menu()
+			{
+				add_submenu_page('wpaicg', 'Help', 'Help', 'manage_options', 'wpaicg_help', array($this, 'wpaicg_help_page'));
+			}
 
-	public function wpaicg_help_page(){
-		?>
+			public function wpaicg_help_page()
+			{
+				?>
 		<div class="wrap">
 			<h1>Help</h1>
-			<h2>GPT3-AI Content Generator is a GPT-3 powered content generation plugin.</h2>
-						
-			<p>GPT3-AI uses OpenAI's powerfull da-vinci API. So you need to get API key from OpenAI in order to use the plugin.</p>
 
 			<h2>Installation</h2>
 			<ol>
-			<li>Enter your OpenAI API key. You can get it from <a href="https://beta.openai.com/" target="_blank">OpenAI</a></li>
-			<li>Setup temperature, max tokens, best of, frequenct penalty. You can get more information about these parameters from <a href="https://beta.openai.com/docs/api-reference/completions/create" target="_blank">OpenAI</a></li>
+				<li>Enter your OpenAI API key. You can get it from <a href="https://beta.openai.com/" target="_blank">OpenAI</a></li>
+				<li>Setup temperature, max tokens, best of, frequenct penalty. You can get more information about these parameters from <a href="https://beta.openai.com/docs/api-reference/completions/create" target="_blank">OpenAI</a></li>
 			</ol>
 
 			<h2>How to use the plugin</h2>
 			<ol>
-			<li>Go to posts and create a "New post"</li>
-			<li>Enter title, for example: Tesla Electric cars.</li>
-			<li>Enter number of headings, for example: 7 (This will generate 7 headings)</li>
-			<li>Click generate.</li>
-			<li>Copy response and paste it in your text editor. Make sure to switch to "Text" mode.</li>
+				<li>Go to posts and create a "New post"</li>
+				<li>Enter title, for example: Tesla Electric cars.</li>
+				<li>Enter number of headings, for example: 7 (This will generate 7 headings)</li>
+				<li>Click generate.</li>
+				<li>Copy response and paste it in your text editor. Make sure to switch to "Text" mode.</li>
 			</ol>
 
 			<h2>Parameters</h2>
 			<ol>
-			<li><b>Temperature:</b> The higher the temperature, the more random-looking the text. Lower temperature results in more predictable text.</li>
-			<li><b>Max tokens:</b> The maximum number of tokens to generate. By default, this is 64.</li>
-			<li><b>Best of:</b> The number of different completions to request. By default, this is 1.</li>
-			<li><b>Frequenct penalty:</b> The value of the frequency penalty. By default, this is 0.0.</li>
-			<li><b>Top p:</b> The cumulative probability threshold to use when sampling from candidates. By default, this is 1.0.</li>
-			<li><b>Presence penalty:</b> The value of the presence penalty. By default, this is 0.0.</li>
+				<li><b>Temperature:</b> The higher the temperature, the more random-looking the text. Lower temperature results in more predictable text.</li>
+				<li><b>Max tokens:</b> The maximum number of tokens to generate. By default, this is 64.</li>
+				<li><b>Best of:</b> The number of different completions to request. By default, this is 1.</li>
+				<li><b>Frequenct penalty:</b> The value of the frequency penalty. By default, this is 0.0.</li>
+				<li><b>Top p:</b> The cumulative probability threshold to use when sampling from candidates. By default, this is 1.0.</li>
+				<li><b>Presence penalty:</b> The value of the presence penalty. By default, this is 0.0.</li>
 			</ol>
 
 			<h2>Contact</h2>
 			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> </p>
 
 		</div>
-		<?php
-	}
-
-	public function wpaicg_api_settings(){
-		$flag		= true;
-		$errors		= '';
-		if( isset( $_POST['wpaicg_submit'] ) ) {
-			
-			global $wpdb;
-			$table 		= $wpdb->prefix . 'wpaicg';
-			$result 	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE name = %s", 'wpaicg_settings' ) );
-			$newData	= [];
-			extract($_POST['wpaicg_settings']);
-			
-			if( empty( floatval($temperature) ) || empty( intval($max_tokens) ) || empty( floatval($top_p) ) || empty( intval($best_of) ) || empty( floatval($frequency_penalty) ) || empty( $api_key ) || empty( $img_size ) || empty( floatval($presence_penalty) )){
-				$errors 	= "*please fill all details";
-				$flag		= false;
+	<?php
 			}
-			
-			$data = [
+
+			public function wpaicg_api_settings()
+			{
+				$flag		= true;
+				$errors		= '';
+				if (isset($_POST['wpaicg_submit'])) {
+
+					global $wpdb;
+					$table 		= $wpdb->prefix . 'wpaicg';
+					$result 	= $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE name = %s", 'wpaicg_settings'));
+					$newData	= [];
+					extract($_POST['wpaicg_settings']);
+
+					if (empty(floatval($temperature)) || empty(intval($max_tokens)) || empty(floatval($top_p)) || empty(intval($best_of)) || empty(floatval($frequency_penalty)) || empty($api_key) || empty($img_size) || empty(floatval($presence_penalty))) {
+						$errors 	= "*please fill all details";
+						$flag		= false;
+					}
+
+					$data = [
 						'name'				=> 'wpaicg_settings',
 						'temperature' 		=> $temperature,
 						'max_tokens' 		=> $max_tokens,
@@ -382,142 +494,146 @@ class Wp_Ai_Content_Generator_Admin {
 						'api_key' 			=> $api_key,
 						'added_date' 		=> date('Y-m-d H:i:s'),
 						'modified_date' 	=> date('Y-m-d H:i:s')
-						
+
 					];
-					
-				
-			if( $flag == true ){
-				if(!empty($result->name)){
-					$wpdb->update(
-						$table,
-						$data,
-						[
-							'name'			=> 'wpaicg_settings'
-						],
-						[
-							'%s',
-							'%s',
-							'%s',
-							'%s'
-						],
-						[
-							'%s'
-						]
-					);
-				}else{
-					$wpdb->insert(
-						$table,
-						$data,
-						[
-							'%s',
-							'%s',
-							'%s',
-							'%s'
-						]
-					);
+
+
+					if ($flag == true) {
+						if (!empty($result->name)) {
+							$wpdb->update(
+								$table,
+								$data,
+								[
+									'name'			=> 'wpaicg_settings'
+								],
+								[
+									'%s',
+									'%s',
+									'%s',
+									'%s'
+								],
+								[
+									'%s'
+								]
+							);
+						} else {
+							$wpdb->insert(
+								$table,
+								$data,
+								[
+									'%s',
+									'%s',
+									'%s',
+									'%s'
+								]
+							);
+						}
+
+						$message = "Records successfully updated!";
+					}
 				}
-				
-				$message = "Records successfully updated!";
-			}			
-		}			
-		?>
-			<div class="wrap" id="titlediv">
-				<form action="<?php echo esc_url( $_SERVER['REQUEST_URI'] ); ?>" method="post">	
-					<table class="form-table">
-						<tr>
-							<h1><?php echo esc_html( __("WP-AI Settings","wp-ai-content-generator") ); ?></h1>
-						</tr>
-						<tr>
-							<?php 
-								if(!empty($message) && $flag == true):
-									echo "<h4 style='color:green;'>" . esc_html( $message ) . "</h4>";
-								else: 
-									echo "<h4 style='color:red;'>" . esc_html( $errors ) . "</h4>";
-								endif;
-							?>
-						</tr>
-						<?php 
-						global $wpdb;
-						$table 			= $wpdb->prefix . 'wpaicg';
-						$existingValue 	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE name = %s", 'wpaicg_settings' ),ARRAY_A );
-						
-						$fieldsArray = ['temperature', 'max_tokens', 'top_p', 'best_of', 'frequency_penalty', 'presence_penalty','api_key','img_size'];
-						foreach($fieldsArray as $key=>$name): ?>
+	?>
+		<div class="wrap" id="titlediv">
+			<form action="<?php echo esc_url($_SERVER['REQUEST_URI']); ?>" method="post">
+				<table class="form-table">
+					<tr>
+						<h1><?php echo esc_html(__("WP-AI Settings", "wp-ai-content-generator")); ?></h1>
+					</tr>
+					<tr>
+						<?php
+						if (!empty($message) && $flag == true) :
+							echo "<h4 style='color:green;'>" . esc_html($message) . "</h4>";
+						else :
+							echo "<h4 style='color:red;'>" . esc_html($errors) . "</h4>";
+						endif;
+						?>
+					</tr>
+					<?php
+					global $wpdb;
+					$table 			= $wpdb->prefix . 'wpaicg';
+					$existingValue 	= $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE name = %s", 'wpaicg_settings'), ARRAY_A);
+
+					$fieldsArray = ['temperature', 'max_tokens', 'top_p', 'best_of', 'frequency_penalty', 'presence_penalty', 'api_key', 'img_size'];
+					foreach ($fieldsArray as $key => $name) : ?>
 						<tr>
 							<th scope="row">
 								<label style="text-transform: capitalize;" for="label_<?php echo esc_html($key); ?>">
-								<?php echo esc_html(__(str_replace('_',' ',$name).":","wp-ai-content-generator")); ?>
-							</label>
-						</th>
+									<?php echo esc_html(__(str_replace('_', ' ', $name) . ":", "wp-ai-content-generator")); ?>
+								</label>
+							</th>
 							<td>
-								<input type="text" id="label_<?php echo esc_html($key); ?>" value="<?php echo esc_html($existingValue[$name]); ?>" class="regular-text"  name="wpaicg_settings[<?php echo esc_html($name); ?>]"/>
+								<input type="text" id="label_<?php echo esc_html($key); ?>" value="<?php echo esc_html($existingValue[$name]); ?>" class="regular-text" name="wpaicg_settings[<?php echo esc_html($name); ?>]" />
 							</td>
 						</tr>
-						<?php endforeach; ?>
-						<tr>
-							<!-- add link to get api key from openai website -->
-							<td><a href="https://beta.openai.com/account/api-keys" target="_blank"><?php echo esc_html(__("Get API Key","wp-ai-content-generator")); ?></a></td>
-						<tr>				
-							<td style="padding:0;">
-								<p class="submit">
-								<button type="submit" value="save" name="wpaicg_submit" class="button button-primary button-large"><span ><em ><?php echo esc_html(__("Save","wp-ai-content-generator")); ?></em></span></button>
-								</p>
-							</td>
-						</tr>
-					</table>
-				</form>
-			</div>
-		<?php
-	}
+					<?php endforeach; ?>
+					<tr>
+						<!-- add link to get api key from openai website -->
+						<td><a href="https://beta.openai.com/account/api-keys" target="_blank"><?php echo esc_html(__("Get API Key", "wp-ai-content-generator")); ?></a></td>
+					<tr>
+						<td style="padding:0;">
+							<p class="submit">
+								<button type="submit" value="save" name="wpaicg_submit" class="button button-primary button-large"><span><em><?php echo esc_html(__("Save", "wp-ai-content-generator")); ?></em></span></button>
+							</p>
+						</td>
+					</tr>
+				</table>
+			</form>
+		</div>
+	<?php
+			}
 
-	public static function add_wp_ai_metabox() {
-		$screens = [ 'post', 'wporg_cpt' ];
-		foreach ( $screens as $screen ) {
-			add_meta_box(
-				'wpaicg_preview', 
-				__('GPT-3 Content Generator', 'wwu-api'), 
-				[ self::class, 'html' ], 
-				$screen,
-				'advanced',
-				'high'
-			);
-		}
-	}
+			public static function add_wp_ai_metabox()
+			{
+				$screens = ['post', 'wporg_cpt'];
+				foreach ($screens as $screen) {
+					add_meta_box(
+						'wpaicg_preview',
+						__('GPT-3 Content Generator', 'wwu-api'),
+						[self::class, 'html'],
+						$screen,
+						'advanced',
+						'high'
+					);
+				}
+			}
 
-		/**
-	 * Save the meta box selections.
-	 *
-	 * @param int $post_id  The post ID.
-	 */
-	public static function save( int $post_id ) {
-		if ( array_key_exists( 'wpaicg_settings', $_POST ) ) {
-			update_post_meta(
-				$post_id,
-				'_wporg_meta_key',
-				$_POST['wpaicg_settings']
-			);
+			/**
+			 * Save the meta box selections.
+			 *
+			 * @param int $post_id  The post ID.
+			 */
+			public static function save(int $post_id)
+			{
+				if (array_key_exists('wpaicg_settings', $_POST)) {
+					update_post_meta(
+						$post_id,
+						'_wporg_meta_key',
+						$_POST['wpaicg_settings']
+					);
+				}
+			}
 
-			
-		}
-	}
+			/**
+			 * Display the meta box HTML to the user.
+			 *
+			 * @param WP_Post $post   Post object.
+			 */
+			public static function html($post)
+			{
+				$value = get_post_meta($post->ID, '_wporg_meta_key', true);
+				$_wporg_preview_title = get_post_meta($post->ID, '_wporg_preview_title', true);
+				$_wporg_number_of_heading = get_post_meta($post->ID, '_wporg_number_of_heading', true);
+				$_wporg_add_img = get_post_meta($post->ID, '_wporg_add_img', true);
+				$_wporg_language = get_post_meta($post->ID, '_wporg_language', true);
+				$_wporg_add_intro = get_post_meta($post->ID, '_wporg_add_intro', true);
+				$_wporg_add_conclusion = get_post_meta($post->ID, '_wporg_add_conclusion', true);
 
-		/**
-	 * Display the meta box HTML to the user.
-	 *
-	 * @param WP_Post $post   Post object.
-	 */
-	public static function html( $post ) {
-		$value = get_post_meta( $post->ID, '_wporg_meta_key', true );
-		$_wporg_preview_title = get_post_meta( $post->ID, '_wporg_preview_title', true );
-		$_wporg_number_of_heading = get_post_meta( $post->ID, '_wporg_number_of_heading', true );
-		$_wporg_add_img = get_post_meta( $post->ID, '_wporg_add_img', true );
-		$_wporg_language = get_post_meta( $post->ID, '_wporg_language', true );
 
-		?>
-		
+	?>
+
 		<table width="100%">
-		<tr>
-			<td><label for="label_title"><?php echo esc_html(__("Language","wp-ai-content-generator")); ?></label></td>
+			<tr>
+				<td><label for="label_title"><?php echo esc_html(__("Language", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
 				<td>
@@ -538,23 +654,35 @@ class Wp_Ai_Content_Generator_Admin {
 					</select>
 				</td>
 			<tr>
-			<td><label for="label_title"><?php echo esc_html(__("Title","wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_title"><?php echo esc_html(__("Title", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Tesla Electric Cars" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php echo esc_html($_wporg_preview_title); ?>"></td>
 			</tr>
 			<tr>
-			<td><label for="label_title"><?php echo esc_html(__("How many headings?","wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_title"><?php echo esc_html(__("How many headings?", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="number" placeholder="5" id="wpai_number_of_heading" rows="20" cols="20" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php echo esc_html($_wporg_number_of_heading); ?>">
-			</td>
+				</td>
 			</tr>
 			<tr>
-			<td><label for="label_img"><?php echo esc_html(__("Add Image?","wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_img"><?php echo esc_html(__("Add Image?", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_img" class="wpai-content-title-input" name="_wporg_add_img" value="1"></td>
+			</tr>
+			<tr>
+				<td><label for="label_intro"><?php echo esc_html(__("Add Intro?", "wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+				<td><input type="checkbox" id="wpai_add_intro" class="wpai-content-title-input" name="_wporg_add_intro" value="1"></td>
+			</tr>
+			<tr>
+				<td><label for="label_conclusion"><?php echo esc_html(__("Add Conclusion?", "wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+				<td><input type="checkbox" id="wpai_add_conclusion" class="wpai-content-title-input" name="_wporg_add_conclusion" value="1"></td>
 			</tr>
 			<tr>
 				<td><textarea id="preview_box" rows="20" cols="20" class="wpai-content-generator-textarea"><?php echo esc_html($value); ?></textarea></td>
@@ -564,12 +692,14 @@ class Wp_Ai_Content_Generator_Admin {
 			</tr>
 		</table>
 		<div class="lds-ellipsis">
-			<div></div><div></div><div></div><div></div>
-		</div>		
-		<?php
-	}
+			<div></div>
+			<div></div>
+			<div></div>
+			<div></div>
+		</div>
+<?php
+			}
+		}
 
-}
-
-add_action( 'add_meta_boxes', [ 'Wp_Ai_Content_Generator_Admin', 'add_wp_ai_metabox' ] );
-add_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
+		add_action('add_meta_boxes', ['Wp_Ai_Content_Generator_Admin', 'add_wp_ai_metabox']);
+		add_action('save_post', ['Wp_Ai_Content_Generator_Admin', 'save']);

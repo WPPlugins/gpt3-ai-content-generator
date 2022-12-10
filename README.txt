@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, ChatGPT
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -12,11 +12,15 @@ GPT3-AI Content Generator is a GPT-3 powered content generation plugin. It allow
  
 == Description ==
  
-GPT3-AI Content Generator is a plugin that generates content based on user input.
- 
-GPT3-AI uses OpenAI's powerfull da-vinci API. So you need to get API key from OpenAI in order to use the plugin.
-
 Transform your website with AI-powered content: The GPT3-AI Content Generator plugin makes it easy to generate high-quality, engaging content for your WordPress site with the power of advanced natural language processing technology.
+
+The GPT3-AI Content Generator is a powerful and versatile plugin that allows you to easily create high-quality content for your Wordpress site. With support for multiple languages, including English, Spanish, Dutch, and German, this plugin is perfect for users who want to generate unique and engaging content quickly and easily.
+
+Using state-of-the-art natural language processing technology, the GPT3-AI Content Generator is able to understand and interpret user input, allowing it to generate content that is relevant and on-topic. Whether you're looking to generate blog posts, product descriptions, or any other type of content, this plugin has you covered.
+
+In addition to its language capabilities, the GPT3-AI Content Generator also integrates with Dall-E, a state-of-the-art image generation system that allows you to add compelling visuals to your content. This feature makes it easy to create engaging and visually appealing content that will grab your readers' attention and keep them coming back for more.
+
+Overall, the GPT3-AI Content Generator is a valuable tool for anyone looking to generate high-quality content for their Wordpress site. With its support for multiple languages and ability to add images, this plugin makes it easy to create engaging and interesting content that will keep your readers coming back for more.
 
 https://www.youtube.com/watch?v=d4mhXVna4Qc
 
@@ -88,6 +92,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.1 =
+* Intro, conclusion option added.
 
 = 1.4 =
 * Language option added.
