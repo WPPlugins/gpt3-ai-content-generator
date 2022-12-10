@@ -115,6 +115,11 @@ class Wp_Ai_Content_Generator_Admin
 			$wpai_language = "en";
 		}
 
+		// if number of heading is not set, set it to 5
+		if (empty($wpai_number_of_heading)) {
+			$wpai_number_of_heading = 5;
+		}
+
 		// if language is english, set the prompt text
 		if ($wpai_language == "en") {
 			$prompt_text = " blog topics about ";

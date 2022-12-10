@@ -61,7 +61,7 @@ class Wp_Ai_Content_Generator_Activator {
 		$sampleData = [
 					'name'						=> 'wpaicg_settings',
 					'temperature' 				=> '0.7',
-					'max_tokens' 				=> '300',
+					'max_tokens' 				=> '700',
 					'top_p' 					=> '1',
 					'best_of' 					=> '1',
 					'frequency_penalty' 		=> '0.01',
