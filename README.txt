@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, ChatGPT
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -38,6 +38,12 @@ https://www.youtube.com/watch?v=d4mhXVna4Qc
 7. Enter number of headings, for example: 7
 8. Click generate.
 9. Copy response and paste it in your text editor.
+
+
+== Screenshots ==
+
+1. Settings
+2. Screen
  
 == Frequently Asked Questions ==
  
@@ -82,6 +88,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4 =
+* Language option added.
  
 = 1.0.0 =
 * First release.

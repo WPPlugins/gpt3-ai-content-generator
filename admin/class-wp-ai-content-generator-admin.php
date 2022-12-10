@@ -102,10 +102,59 @@ class Wp_Ai_Content_Generator_Admin {
 		$wpai_preview_title = sanitize_text_field($_REQUEST["wpai_preview_title"]);
 		$wpai_number_of_heading = sanitize_text_field($_REQUEST["wpai_number_of_heading"]);
 		$wpai_add_img = intval( $_REQUEST["wpai_add_img"] );
+		$wpai_language = sanitize_text_field($_REQUEST["wpai_language"]);
 
-		$prompt_text = " blog topics about ";
+		// if language is not set, set it to english
+		if (empty($wpai_language)) {
+			$wpai_language = "en";
+		}
+
+		// if language is english, set the prompt text
+		if ($wpai_language == "en") {
+			$prompt_text = " blog topics about ";
+		} 
+		else if ($wpai_language == "de") {
+			$prompt_text = " blog-Themen über ";
+		}
+		else if ($wpai_language == "fr") {
+			$prompt_text = " sujets de blog sur ";
+		}
+		else if ($wpai_language == "es") {
+			$prompt_text = " temas de blog sobre ";
+		}
+		else if ($wpai_language == "it") {
+			$prompt_text = " argomenti di blog su ";
+		}
+		else if ($wpai_language == "pt") {
+			$prompt_text = " tópicos de blog sobre ";
+		}
+		else if ($wpai_language == "nl") {
+			$prompt_text = " blogonderwerpen over ";
+		}
+		else if ($wpai_language == "ru") {
+			$prompt_text = " темы блога о ";
+		}
+		else if ($wpai_language == "ja") {
+			$prompt_text = " ブログのトピックについて ";
+		}
+		else if ($wpai_language == "zh") {
+			$prompt_text = " 关于博客主题的 ";
+		}
+		else if ($wpai_language == "ko") {
+			$prompt_text = " 블로그 토픽에 대한 ";
+		}
+		// add indonesian
+		else if ($wpai_language == "id") {
+			$prompt_text = " topik blog tentang ";
+		}
+		else {
+			$prompt_text = " blog topics about ";
+		}
 
 		$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+
+		// echo myprompt
+		echo esc_html($myprompt);
 
 		$complete = $open_ai->completion([
 			'model' => 'text-davinci-003',
@@ -217,13 +266,19 @@ class Wp_Ai_Content_Generator_Admin {
 				var wpai_preview_title = $("#wpai_preview_title").val();
 				var wpai_number_of_heading = $("#wpai_number_of_heading").val();
 				var wpai_add_img = $("#wpai_add_img").val();
+				var wpai_language = $("#wpai_language").val();
     if ($('#wpai_add_img').is(':checked')){
 		wpai_add_img = 1;
+		console.log("img checked")
 	}else{
 		wpai_add_img = 0;
+		console.log("img not checked")
 	}
 
 				console.log("prompt input",wpai_preview_title)
+				console.log("number of heading",wpai_number_of_heading)
+				console.log("add img",wpai_add_img)
+				console.log("language",wpai_language)
 				e.preventDefault();
 				jQuery('.lds-ellipsis').show();
 				var data = {
@@ -232,6 +287,7 @@ class Wp_Ai_Content_Generator_Admin {
 					'wpai_preview_title': wpai_preview_title,
 					'wpai_number_of_heading': wpai_number_of_heading,
 					'wpai_add_img': wpai_add_img,
+					'wpai_language': wpai_language,
 				}; 
 				jQuery.post(ajaxurl, data, function(response) {
   
@@ -240,6 +296,7 @@ class Wp_Ai_Content_Generator_Admin {
 					
 					jQuery('.lds-ellipsis').hide();
 					console.log(response)
+					
 				});
 			});
 			
@@ -454,10 +511,32 @@ class Wp_Ai_Content_Generator_Admin {
 		$_wporg_preview_title = get_post_meta( $post->ID, '_wporg_preview_title', true );
 		$_wporg_number_of_heading = get_post_meta( $post->ID, '_wporg_number_of_heading', true );
 		$_wporg_add_img = get_post_meta( $post->ID, '_wporg_add_img', true );
+		$_wporg_language = get_post_meta( $post->ID, '_wporg_language', true );
 
 		?>
 		
 		<table width="100%">
+		<tr>
+			<td><label for="label_title"><?php echo esc_html(__("Language","wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+				<td>
+					<select name="_wporg_language" id="wpai_language">
+						<option value="en" <?php echo ($_wporg_language == 'en') ? 'selected' : ''; ?>>English</option>
+						<option value="es" <?php echo ($_wporg_language == 'es') ? 'selected' : ''; ?>>Spanish</option>
+						<option value="fr" <?php echo ($_wporg_language == 'fr') ? 'selected' : ''; ?>>French</option>
+						<option value="de" <?php echo ($_wporg_language == 'de') ? 'selected' : ''; ?>>German</option>
+						<option value="it" <?php echo ($_wporg_language == 'it') ? 'selected' : ''; ?>>Italian</option>
+						<option value="pt" <?php echo ($_wporg_language == 'pt') ? 'selected' : ''; ?>>Portuguese</option>
+						<option value="ru" <?php echo ($_wporg_language == 'ru') ? 'selected' : ''; ?>>Russian</option>
+						<option value="ja" <?php echo ($_wporg_language == 'ja') ? 'selected' : ''; ?>>Japanese</option>
+						<option value="ko" <?php echo ($_wporg_language == 'ko') ? 'selected' : ''; ?>>Korean</option>
+						<option value="zh" <?php echo ($_wporg_language == 'zh') ? 'selected' : ''; ?>>Chinese</option>
+						<option value="nl" <?php echo ($_wporg_language == 'nl') ? 'selected' : ''; ?>>Dutch</option>
+						<option value="id" <?php echo ($_wporg_language == 'id') ? 'selected' : ''; ?>>Indonesian</option>
+
+					</select>
+				</td>
 			<tr>
 			<td><label for="label_title"><?php echo esc_html(__("Title","wp-ai-content-generator")); ?></label></td>
 			</tr>

@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       GPT3-AI Content Generator
  * Description:       GPT-3 powered content generator for WordPress.
- * Version:           1.3
+ * Version:           1.4
  * Author:            Senol Sahin
  * Author URI:        https://github.com/sensahin
  * License:           GPL-2.0+
@@ -34,7 +34,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.3' );
+define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4' );
 
 /**
  * The code that runs during plugin activation.
