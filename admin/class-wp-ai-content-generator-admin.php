@@ -110,6 +110,7 @@ class Wp_Ai_Content_Generator_Admin
 		$wpai_add_intro = intval($_REQUEST["wpai_add_intro"]);
 		$wpai_add_conclusion = intval($_REQUEST["wpai_add_conclusion"]);
 		$wpai_writing_style = sanitize_text_field($_REQUEST["wpai_writing_style"]);
+		$wpai_writing_tone = sanitize_text_field($_REQUEST["wpai_writing_tone"]);
 
 		// if language is not set, set it to english
 		if (empty($wpai_language)) {
@@ -124,6 +125,11 @@ class Wp_Ai_Content_Generator_Admin
 		// if writing style is not set, set it to descriptive
 		if (empty($wpai_writing_style)) {
 			$wpai_writing_style = "infor";
+		}
+
+		// if writing tone is not set, set it to assertive
+		if (empty($wpai_writing_tone)) {
+			$wpai_writing_tone = "formal";
 		}
 
 		// if writing style is descriptive, set the prompt text
@@ -402,6 +408,268 @@ class Wp_Ai_Content_Generator_Admin
 			}
 		}
 
+		// cheer: cheerful, humor: humorous, inspi: inspirational, sarca: sarcastic
+
+		if ($wpai_writing_tone == "asser") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: assertive";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: asertivo";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: assertif";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: durchsetzungsfähig";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: assertivo";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: assertivo";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: assertief";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: утвердительная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 自信を持って";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 自信";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 자신감";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: asertif";
+			} else {
+				$tone_text = "Writing tone: assertive";
+			}
+		} else if ($wpai_writing_tone == "cheer") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: cheerful";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: alegre";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: joyeux";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: fröhlich";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: allegro";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: alegre";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: vrolijk";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: веселая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 楽しい";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 欢乐";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 기쁨";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: ceria";
+			} else {
+				$tone_text = "Writing tone: cheerful";
+			}
+		} else if ($wpai_writing_tone == "humor") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: humorous";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: humorístico";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: humoristique";
+			}
+			else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: humorvoll";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: umoristico";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: humorístico";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: humoristisch";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: юмористическая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: ユーモア";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 幽默";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 유머";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: humoris";
+			} else {
+				$tone_text = "Writing tone: humorous";
+			}
+		} else if ($wpai_writing_tone == "inspi") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: inspirational";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: inspirador";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: inspirant";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: inspirierend";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: ispiratore";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: inspirador";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: inspirerend";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: вдохновляющая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 活気ある";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 激励";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 영감";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: inspiratif";
+			} else {
+				$tone_text = "Writing tone: inspirational";
+			}
+		} else if ($wpai_writing_tone == "sarca") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: sarcastic";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: sarcástico";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: sarcastique";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: sarkastisch";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: sarcastico";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: sarcástico";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: sarcastisch";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: саркастическая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 皮肉";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 讽刺";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 비꼬는";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: sarkastis";
+			} else {
+				$tone_text = "Writing tone: sarcastic";
+			}
+		} else if ($wpai_writing_tone == "informal") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: informal";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: informal";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: informel";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: informell";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: informale";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: informal";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: informeel";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: неформальная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 非公式";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 非正式";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 비공식";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: tidak resmi";
+			} else {
+				$tone_text = "Writing tone: informal";
+			}
+		} 
+		else if ($wpai_writing_tone == "neutr") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: neutral";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: neutral";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: neutre";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: neutral";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: neutrale";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: neutro";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: neutraal";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: нейтральная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 中立";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 中性";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 중립";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: netral";
+			} else {
+				$tone_text = "Writing tone: neutral";
+			}
+		}
+		else if ($wpai_writing_tone == "formal") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: formal";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: formal";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: formel";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: formell";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: formale";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: formal";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: formeel";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: формальная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 正式";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 正式";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 공식";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: resmi";
+			} else {
+				$tone_text = "Writing tone: formal";
+			}
+		}
+		else {
+			// formal
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: formal";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: formal";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: formel";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: formell";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: formale";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: formal";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: formeel";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: формальная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 正式";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 正式";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 공식";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: resmi";
+			} else {
+				$tone_text = "Writing tone: formal";
+			}
+		}
+
+		
 		// if language is english, set the prompt text
 		if ($wpai_language == "en") {
 			$prompt_text = " blog topics about ";
@@ -496,6 +764,8 @@ class Wp_Ai_Content_Generator_Admin
 			$style_text = "Writing style: " . $writing_style;
 		}
 
+
+		
 		$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
 		$myintro = $intro_text . $wpai_preview_title;
 		$myconclusion = $conclusion_text . $wpai_preview_title;
@@ -504,6 +774,7 @@ class Wp_Ai_Content_Generator_Admin
 		// echo esc_html($myintro);
 		// echo esc_html($myconclusion);
 		// echo esc_html($style_text);
+		// echo esc_html($tone_text);
 
 		$complete = $open_ai->completion([
 			'model' => 'text-davinci-003',
@@ -541,7 +812,7 @@ class Wp_Ai_Content_Generator_Admin
 		$allresults = "";
 
 		foreach ($mylist as $key => $value) {
-			$withstyle = $value . ' ' . $style_text;
+			$withstyle = $value . '. ' . $style_text . ', ' . $tone_text;
 			$complete = $open_ai->completion([
 				'model' => 'text-davinci-003',
 				'prompt' => $withstyle,
@@ -717,6 +988,7 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_add_intro = $("#wpai_add_intro").val();
 					var wpai_add_conclusion = $("#wpai_add_conclusion").val();
 					var wpai_writing_style = $("#wpai_writing_style").val();
+					var wpai_writing_tone = $("#wpai_writing_tone").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -740,13 +1012,14 @@ class Wp_Ai_Content_Generator_Admin
 						console.log("conclusion not checked")
 					}
 
-
 					console.log("prompt input", wpai_preview_title)
 					console.log("number of heading", wpai_number_of_heading)
 					console.log("add img", wpai_add_img)
 					console.log("language", wpai_language)
 					console.log("add intro", wpai_add_intro)
 					console.log("add conclusion", wpai_add_conclusion)
+					console.log("writing style", wpai_writing_style)
+					console.log("writing tone", wpai_writing_tone)
 					e.preventDefault();
 
 					jQuery('.lds-ellipsis').show();
@@ -761,6 +1034,7 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_add_intro': wpai_add_intro,
 						'wpai_add_conclusion': wpai_add_conclusion,
 						'wpai_writing_style': wpai_writing_style,
+						'wpai_writing_tone': wpai_writing_tone,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -1015,6 +1289,7 @@ class Wp_Ai_Content_Generator_Admin
 				$_wporg_add_intro = get_post_meta($post->ID, '_wporg_add_intro', true);
 				$_wporg_add_conclusion = get_post_meta($post->ID, '_wporg_add_conclusion', true);
 				$_wporg_writing_style = get_post_meta($post->ID, '_wporg_writing_style', true);
+				$_wporg_writing_tone = get_post_meta($post->ID, '_wporg_writing_tone', true);
 	?>
 
 		<table width="100%">
@@ -1066,6 +1341,23 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="expos" <?php echo ($_wporg_writing_style == 'expos') ? 'selected' : ''; ?>>Expository</option>
 						<option value="refle" <?php echo ($_wporg_writing_style == 'refle') ? 'selected' : ''; ?>>Reflective</option>
 						<option value="argum" <?php echo ($_wporg_writing_style == 'argum') ? 'selected' : ''; ?>>Argumentative</option>
+					</select>
+				</td>
+			<tr>
+			<tr>
+				<td><label for="label_tone"><?php echo esc_html(__("Writing Tone", "wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+				<td>
+					<select name="_wporg_writing_tone" id="wpai_writing_tone">
+						<option value="formal" <?php echo ($_wporg_writing_tone == 'formal') ? 'selected' : ''; ?>>Formal</option>
+						<option value="neutr" <?php echo ($_wporg_writing_tone == 'neutr') ? 'selected' : ''; ?>>Neutral</option>
+						<option value="asser" <?php echo ($_wporg_writing_tone == 'asser') ? 'selected' : ''; ?>>Assertive</option>
+						<option value="cheer" <?php echo ($_wporg_writing_tone == 'cheer') ? 'selected' : ''; ?>>Cheerful</option>
+						<option value="humor" <?php echo ($_wporg_writing_tone == 'humor') ? 'selected' : ''; ?>>Humorous</option>
+						<option value="informal" <?php echo ($_wporg_writing_tone == 'informal') ? 'selected' : ''; ?>>Informal</option>
+						<option value="inspi" <?php echo ($_wporg_writing_tone == 'inspi') ? 'selected' : ''; ?>>Inspirational</option>
+						<option value="sarca" <?php echo ($_wporg_writing_tone == 'sarca') ? 'selected' : ''; ?>>Sarcastic</option>
 					</select>
 				</td>
 			<tr>
