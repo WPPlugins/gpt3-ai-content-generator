@@ -131,7 +131,7 @@ class Wp_Ai_Content_Generator_Admin
 		if (empty($wpai_writing_tone)) {
 			$wpai_writing_tone = "formal";
 		}
-
+		// Analytical, Critical, Evaluative, Journalistic
 		// if writing style is descriptive, set the prompt text
 		if ($wpai_writing_style == "descr") {
 			if ($wpai_language == "en") {
@@ -375,7 +375,137 @@ class Wp_Ai_Content_Generator_Admin
 			} else {
 				$writing_style = "argumentative";
 			}
-		} else {
+		}
+		// Analytical
+		else if ($wpai_writing_style == "analy") {
+			if ($wpai_language == "en") {
+				$writing_style = "analytical";
+			} else if ($wpai_language == "de") {
+				$writing_style = "analytisch";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "analytique";
+			} else if ($wpai_language == "es") {
+				$writing_style = "analítico";
+			} else if ($wpai_language == "it") {
+				$writing_style = "analitico";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "analítico";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "analytisch";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "аналитический";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "分析的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "분석적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "分析的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "분석적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "analitis";
+			} else {
+				$writing_style = "analytical";
+			}
+		} 
+		// Critical
+		else if ($wpai_writing_style == "criti") {
+			if ($wpai_language == "en") {
+				$writing_style = "critical";
+			} else if ($wpai_language == "de") {
+				$writing_style = "kritisch";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "critique";
+			} else if ($wpai_language == "es") {
+				$writing_style = "crítico";
+			} else if ($wpai_language == "it") {
+				$writing_style = "critico";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "crítico";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "kritisch";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "критический";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "批判的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "비판적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "批判的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "비판적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "kritikal";
+			} else {
+				$writing_style = "critical";
+			}
+		}
+		// Evaluative
+		else if ($wpai_writing_style == "evalu") {
+			if ($wpai_language == "en") {
+				$writing_style = "evaluative";
+			} else if ($wpai_language == "de") {
+				$writing_style = "evaluierend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "évaluatif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "evaluativo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "valutativo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "avaliativo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "evaluerend";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "оценочный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "評価的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "평가적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "评价的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "평가적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "evaluatif";
+			} else {
+				$writing_style = "evaluative";
+			}
+		}
+		// Journalistic
+		else if ($wpai_writing_style == "journ") {
+			if ($wpai_language == "en") {
+				$writing_style = "journalistic";
+			} else if ($wpai_language == "de") {
+				$writing_style = "journalistisch";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "journalistique";
+			} else if ($wpai_language == "es") {
+				$writing_style = "periodístico";
+			} else if ($wpai_language == "it") {
+				$writing_style = "giornalistico";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "jornalístico";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "journalistiek";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "журналистский";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "ジャーナリスト";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "저널리스트";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "记者";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "저널리스트";
+			} else if ($wpai_language == "id") {
+				$writing_style = "jurnalistik";
+			} else {
+				$writing_style = "journalistic";
+			}
+		}
+		
+		else {
 			// informative
 			if ($wpai_language == "en") {
 				$writing_style = "informative";
@@ -1341,6 +1471,10 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="expos" <?php echo ($_wporg_writing_style == 'expos') ? 'selected' : ''; ?>>Expository</option>
 						<option value="refle" <?php echo ($_wporg_writing_style == 'refle') ? 'selected' : ''; ?>>Reflective</option>
 						<option value="argum" <?php echo ($_wporg_writing_style == 'argum') ? 'selected' : ''; ?>>Argumentative</option>
+						<option value="analy" <?php echo ($_wporg_writing_style == 'analy') ? 'selected' : ''; ?>>Analytical</option>
+						<option value="criti" <?php echo ($_wporg_writing_style == 'criti') ? 'selected' : ''; ?>>Critical</option>
+						<option value="evalu" <?php echo ($_wporg_writing_style == 'evalu') ? 'selected' : ''; ?>>Evaluative</option>
+						<option value="journ" <?php echo ($_wporg_writing_style == 'journ') ? 'selected' : ''; ?>>Journalistic</option>
 					</select>
 				</td>
 			<tr>

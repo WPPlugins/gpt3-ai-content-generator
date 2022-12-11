@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -30,6 +30,18 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 2. English, 5 heading + 1 image: 1 minute 17 seconds - 1,007 words 6,974 characters
 3. English, 5 heading (no image): 58 seconds - 959 words 6,367 characters
 4. English, 3 heading + 1 image: 36 seconds - 688 words 4,878 characters
+
+== Features ==
+
+* Generate high-quality, longer articles using OpenAI's GPT-3 language model (text-davinci-003).
+* Support for 12 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, and Indonesian.
+* Customize the generated content with options for temperature, maximum tokens, top p, best of, frequency penalty, and presence penalty.
+* Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, and journalistic.
+* Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, and sarcastic.
+* Automatically generate high-quality images to accompany the generated content using OpenAI's DALL-E engine.
+* Add customizable introductions and conclusions to your generated content.
+* Easily manage and update your OpenAI API key from within the plugin's settings page.
+
 
 == Installation ==
  
@@ -94,6 +106,10 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.7 =
+* 4 new writing styles added: Analytical, Critical, Evaluative, Journalistic.
+* Bug fix.
 
 = 1.4.6 =
 * Writing tones added: Formal, Informal, Neutral, Inspirational, Sarcastic, Assertive, Cheerful, Humorous.
