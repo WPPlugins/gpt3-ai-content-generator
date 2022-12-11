@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, ChatGPT
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -22,14 +22,14 @@ In addition to its language capabilities, the GPT3-AI Content Generator also int
 
 Overall, the GPT3-AI Content Generator is a valuable tool for anyone looking to generate high-quality content for their Wordpress site. With its support for multiple languages and ability to add images, this plugin makes it easy to create engaging and interesting content that will keep your readers coming back for more.
 
-https://www.youtube.com/watch?v=d4mhXVna4Qc
+https://www.youtube.com/watch?v=lmT_ctVA8iI
 
 == Benchmark Results ==
 
-1. 10 heading + 1 image: 2 minute 14 seconds - 1,713 words 11,467 characters
-2. 5 heading + 1 image: 1 minute 17 seconds - 1,007 words 6,974 characters
-3. 5 heading (no image): 58 seconds - 959 words 6,367 characters
-4. 3 heading + 1 image: 36 seconds - 688 words 4,878 characters
+1. English, 10 heading + 1 image: 2 minute 14 seconds - 1,713 words 11,467 characters
+2. English, 5 heading + 1 image: 1 minute 17 seconds - 1,007 words 6,974 characters
+3. English, 5 heading (no image): 58 seconds - 959 words 6,367 characters
+4. English, 3 heading + 1 image: 36 seconds - 688 words 4,878 characters
 
 == Installation ==
  
@@ -49,6 +49,7 @@ https://www.youtube.com/watch?v=d4mhXVna4Qc
 1. Settings
 2. Classic Editor
 3. Block Editor
+4. Benchmark Results
  
 == Frequently Asked Questions ==
  
@@ -93,6 +94,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.4 =
+* Writing styles added.
 
 = 1.4.3 =
 * Bug fix.

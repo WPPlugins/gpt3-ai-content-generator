@@ -109,6 +109,7 @@ class Wp_Ai_Content_Generator_Admin
 		$wpai_language = sanitize_text_field($_REQUEST["wpai_language"]);
 		$wpai_add_intro = intval($_REQUEST["wpai_add_intro"]);
 		$wpai_add_conclusion = intval($_REQUEST["wpai_add_conclusion"]);
+		$wpai_writing_style = sanitize_text_field($_REQUEST["wpai_writing_style"]);
 
 		// if language is not set, set it to english
 		if (empty($wpai_language)) {
@@ -120,6 +121,225 @@ class Wp_Ai_Content_Generator_Admin
 			$wpai_number_of_heading = 5;
 		}
 
+		// if writing style is not set, set it to descriptive
+		if (empty($wpai_writing_style)) {
+			$wpai_writing_style = "infor";
+		}
+
+		// if writing style is descriptive, set the prompt text
+		if ($wpai_writing_style == "descr") {
+			if ($wpai_language == "en") {
+				$writing_style = "descriptive";
+			} else if ($wpai_language == "de") {
+				$writing_style = "beschreibend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "descriptif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "descriptivo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "descrittivo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "descritivo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "beschrijvend";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "описательный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "記述的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "기술적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "描述性";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "기술적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "deskriptif";
+			} else {
+				$writing_style = "descriptive";
+			}
+		} else if ($wpai_writing_style == "creat") {
+			if ($wpai_language == "en") {
+				$writing_style = "creative";
+			} else if ($wpai_language == "de") {
+				$writing_style = "kreativ";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "créatif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "creativo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "creativo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "criativo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "creatief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "творческий";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "クリエイティブ";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "창의적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "创造性";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "창의적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "kreatif";
+			} else {
+				$writing_style = "creative";
+			}
+		} else if ($wpai_writing_style == "narra") {
+			if ($wpai_language == "en") {
+				$writing_style = "narrative";
+			} else if ($wpai_language == "de") {
+				$writing_style = "narrativ";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "narratif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "narrativo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "narrativo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "narrativo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "narratief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "рассказ";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "物語";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "이야기";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "叙事";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "이야기";
+			} else if ($wpai_language == "id") {
+				$writing_style = "narratif";
+			} else {
+				$writing_style = "narrative";
+			}
+		} else if ($wpai_writing_style == "persu") {
+			if ($wpai_language == "en") {
+				$writing_style = "persuasive";
+			} else if ($wpai_language == "de") {
+				$writing_style = "überzeugend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "persuasif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "persuasivo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "persuasivo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "persuasivo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "overtuigend";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "убеждение";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "説得力のある";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "설득력 있는";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "说服力";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "설득력 있는";
+			} else if ($wpai_language == "id") {
+				$writing_style = "persuasif";
+			} else {
+				$writing_style = "persuasive";
+			}
+		} else if ($wpai_writing_style == "expos") {
+			if ($wpai_language == "en") {
+				$writing_style = "expository";
+			} else if ($wpai_language == "de") {
+				$writing_style = "erklärend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "exposé";
+			} else if ($wpai_language == "es") {
+				$writing_style = "expositivo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "espositivo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "expositivo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "expositief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "описательный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "説明的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "설명적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "说明性";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "설명적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "eksposisi";
+			} else {
+				$writing_style = "expository";
+			}
+		} else if ($wpai_writing_style == "infor") {
+			if ($wpai_language == "en") {
+				$writing_style = "informative";
+			} else if ($wpai_language == "de") {
+				$writing_style = "informierend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "informatif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "informativo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "informativo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "informativo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "informatief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "информативный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "情報";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "정보";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "信息";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "정보";
+			} else if ($wpai_language == "id") {
+				$writing_style = "informasi";
+			} else {
+				$writing_style = "informative";
+			}
+		} else {
+			// informative
+			if ($wpai_language == "en") {
+				$writing_style = "informative";
+			} else if ($wpai_language == "de") {
+				$writing_style = "informierend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "informatif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "informativo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "informativo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "informativo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "informatief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "информативный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "情報";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "정보";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "信息";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "정보";
+			} else if ($wpai_language == "id") {
+				$writing_style = "informasi";
+			} else {
+				$writing_style = "informative";
+			}
+		}
+
 		// if language is english, set the prompt text
 		if ($wpai_language == "en") {
 			$prompt_text = " blog topics about ";
@@ -127,88 +347,101 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Write a conclusion about ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
+			$style_text = "Writing style: " . $writing_style;
 		} else if ($wpai_language == "de") {
 			$prompt_text = " blog-Themen über ";
 			$intro_text = "Schreiben Sie eine Einführung über ";
 			$conclusion_text = "Schreiben Sie ein Fazit über ";
 			$introduction = "Einführung";
 			$conclusion = "Fazit";
+			$style_text = "Schreibstil: " . $writing_style;
 		} else if ($wpai_language == "fr") {
 			$prompt_text = " sujets de blog sur ";
 			$intro_text = "Écrivez une introduction sur ";
 			$conclusion_text = "Écrivez une conclusion sur ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
+			$style_text = "Style d'écriture: " . $writing_style;
 		} else if ($wpai_language == "es") {
 			$prompt_text = " temas de blog sobre ";
 			$intro_text = "Escribe una introducción sobre ";
 			$conclusion_text = "Escribe una conclusión sobre ";
 			$introduction = "Introducción";
 			$conclusion = "Conclusión";
+			$style_text = "Estilo de escritura: " . $writing_style;
 		} else if ($wpai_language == "it") {
 			$prompt_text = " argomenti di blog su ";
 			$intro_text = "Scrivi un'introduzione su ";
 			$conclusion_text = "Scrivi una conclusione su ";
 			$introduction = "Introduzione";
 			$conclusion = "Conclusione";
+			$style_text = "Stile di scrittura: " . $writing_style;
 		} else if ($wpai_language == "pt") {
 			$prompt_text = " tópicos de blog sobre ";
 			$intro_text = "Escreva uma introdução sobre ";
 			$conclusion_text = "Escreva uma conclusão sobre ";
 			$introduction = "Introdução";
 			$conclusion = "Conclusão";
+			$style_text = "Estilo de escrita: " . $writing_style;
 		} else if ($wpai_language == "nl") {
 			$prompt_text = " blogonderwerpen over ";
 			$intro_text = "Schrijf een inleiding over ";
 			$conclusion_text = "Schrijf een conclusie over ";
 			$introduction = "Inleiding";
 			$conclusion = "Conclusie";
+			$style_text = "Schrijfstijl: " . $writing_style;
 		} else if ($wpai_language == "ru") {
 			$prompt_text = " темы блога о ";
 			$intro_text = "Напишите вступление о ";
 			$conclusion_text = "Напишите заключение о ";
 			$introduction = "Вступление";
 			$conclusion = "Заключение";
+			$style_text = "Стиль написания: " . $writing_style;
 		} else if ($wpai_language == "ja") {
 			$prompt_text = " ブログのトピックについて ";
 			$intro_text = "ブログのトピックについての紹介を書く ";
 			$conclusion_text = "ブログのトピックについての結論を書く ";
 			$introduction = "紹介";
 			$conclusion = "結論";
+			$style_text = "書き方: " . $writing_style;
 		} else if ($wpai_language == "zh") {
 			$prompt_text = " 关于博客主题的 ";
 			$intro_text = "写一篇关于 ";
 			$conclusion_text = "写一篇关于 ";
 			$introduction = "介绍";
 			$conclusion = "结论";
+			$style_text = "写作风格: " . $writing_style;
 		} else if ($wpai_language == "ko") {
 			$prompt_text = " 블로그 토픽에 대한 ";
 			$intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
 			$conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
 			$introduction = "소개";
 			$conclusion = "결론";
+			$style_text = "작성 스타일: " . $writing_style;
 		} else if ($wpai_language == "id") {
 			$prompt_text = " topik blog tentang ";
 			$intro_text = "Tulis pengantar tentang ";
 			$conclusion_text = "Tulis kesimpulan tentang ";
 			$introduction = "Pengantar";
 			$conclusion = "Kesimpulan";
+			$style_text = "Gaya penulisan: " . $writing_style;
 		} else {
 			$prompt_text = " blog topics about ";
 			$intro_text = "Write an introduction about ";
 			$conclusion_text = "Write a conclusion about ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
+			$style_text = "Writing style: " . $writing_style;
 		}
 
 		$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
 		$myintro = $intro_text . $wpai_preview_title;
 		$myconclusion = $conclusion_text . $wpai_preview_title;
 
-		// echo myprompt
 		// echo esc_html($myprompt);
 		// echo esc_html($myintro);
 		// echo esc_html($myconclusion);
+		// echo esc_html($style_text);
 
 		$complete = $open_ai->completion([
 			'model' => 'text-davinci-003',
@@ -246,9 +479,10 @@ class Wp_Ai_Content_Generator_Admin
 		$allresults = "";
 
 		foreach ($mylist as $key => $value) {
+			$withstyle = $value . ' ' . $style_text;
 			$complete = $open_ai->completion([
 				'model' => 'text-davinci-003',
-				'prompt' => $value,
+				'prompt' => $withstyle,
 				'temperature' => $temperature,
 				'max_tokens' => $max_tokens,
 				'frequency_penalty' => $frequency_penalty,
@@ -273,7 +507,7 @@ class Wp_Ai_Content_Generator_Admin
 		if ($wpai_add_intro == "1") {
 			$completeintro = $open_ai->completion([
 				'model' => 'text-davinci-003',
-				'prompt' => $myintro,	
+				'prompt' => $myintro,
 				'temperature' => $temperature,
 				'max_tokens' => $max_tokens,
 				'frequency_penalty' => $frequency_penalty,
@@ -378,36 +612,50 @@ class Wp_Ai_Content_Generator_Admin
 			jQuery(document).ready(function($) {
 				jQuery('.lds-ellipsis').hide();
 				jQuery('#load_plugin_settings').on('click', function(e) {
-var h1 = document.getElementsByClassName('lds-ellipsis')[0],
-   
-    seconds = 0, minutes = 0, 
-    t;
+					var h1 = document.getElementsByClassName('lds-ellipsis')[0],
 
-function add() {
-    seconds++;
-    if (seconds >= 60) {
-        seconds = 0;
-        minutes++;
-        }
-        if (minutes >= 60) {
-            minutes = 0;
-            hours++;
-        }
+						seconds = 0,
+						minutes = 0,
+						t;
+
+					function add() {
+						seconds++;
+						if (seconds >= 60) {
+							seconds = 0;
+							minutes++;
+						}
+						if (minutes >= 60) {
+							minutes = 0;
+							hours++;
+						}
 
 
-    h1.innerHTML = "Generating Content.. Please wait.. <br>" + (  minutes ? (minutes > 9 ? minutes : "0" + minutes) : "00") + ":" + (seconds > 9 ? seconds : "0" + seconds );
+						h1.innerHTML = "Generating content.. Please wait.. <br>" + (minutes ? (minutes > 9 ? minutes : "0" + minutes) : "00") + ":" + (seconds > 9 ? seconds : "0" + seconds);
 
-    timer();
-}
-function timer() {
-    t = setTimeout(add, 1000);
-}
+						timer();
+					}
+
+					function timer() {
+						t = setTimeout(add, 1000);
+					}
 					var wpai_preview_title = $("#wpai_preview_title").val();
+					// we need to display error if title is empty
+					if (wpai_preview_title == "") {
+						alert("Please enter title");
+						return false;
+					}
 					var wpai_number_of_heading = $("#wpai_number_of_heading").val();
+					// we need to display error if number of heading is empty
+					if (wpai_number_of_heading == "") {
+						alert("Please enter number of heading");
+						return false;
+					}
 					var wpai_add_img = $("#wpai_add_img").val();
 					var wpai_language = $("#wpai_language").val();
 					var wpai_add_intro = $("#wpai_add_intro").val();
 					var wpai_add_conclusion = $("#wpai_add_conclusion").val();
+					var wpai_writing_style = $("#wpai_writing_style").val();
+					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
 						console.log("img checked")
@@ -438,7 +686,7 @@ function timer() {
 					console.log("add intro", wpai_add_intro)
 					console.log("add conclusion", wpai_add_conclusion)
 					e.preventDefault();
-					
+
 					jQuery('.lds-ellipsis').show();
 					timer();
 					var data = {
@@ -450,6 +698,7 @@ function timer() {
 						'wpai_language': wpai_language,
 						'wpai_add_intro': wpai_add_intro,
 						'wpai_add_conclusion': wpai_add_conclusion,
+						'wpai_writing_style': wpai_writing_style,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -472,21 +721,23 @@ function timer() {
 			textarea {
 				width: 100%;
 			}
-			.lds-ellipsis{
-	position: absolute;
-	top: 62%;    
-	left: 50%;
-	width: 200px;
-	height: unset;
-	background-color: #1c2b41;
-	padding: 70px 14px;
-	border-radius: 50%;
-	color: white;
-	text-align: center;
-    transform: translate(-50%, -50%);
-	font-size: 20px;
-			} 
-			.lds-ellipsis div{
+
+			.lds-ellipsis {
+				position: absolute;
+				top: 62%;
+				left: 50%;
+				width: 200px;
+				height: unset;
+				background-color: #1c2b41;
+				padding: 70px 14px;
+				border-radius: 50%;
+				color: white;
+				text-align: center;
+				transform: translate(-50%, -50%);
+				font-size: 20px;
+			}
+
+			.lds-ellipsis div {
 				display: none;
 			}
 		</style><?php
@@ -516,7 +767,7 @@ function timer() {
 			<h2>How to use the plugin</h2>
 			<ol>
 				<li>Go to posts and create a "New post"</li>
-				<li>Enter title, for example: Tesla Electric cars.</li>
+				<li>Enter title, for example: Mobile Phones.</li>
 				<li>Enter number of headings, for example: 7 (This will generate 7 headings)</li>
 				<li>Click generate.</li>
 				<li>Copy response and paste it in your text editor. Make sure to switch to "Text" mode.</li>
@@ -701,8 +952,7 @@ function timer() {
 				$_wporg_language = get_post_meta($post->ID, '_wporg_language', true);
 				$_wporg_add_intro = get_post_meta($post->ID, '_wporg_add_intro', true);
 				$_wporg_add_conclusion = get_post_meta($post->ID, '_wporg_add_conclusion', true);
-
-
+				$_wporg_writing_style = get_post_meta($post->ID, '_wporg_writing_style', true);
 	?>
 
 		<table width="100%">
@@ -731,7 +981,7 @@ function timer() {
 				<td><label for="label_title"><?php echo esc_html(__("Title", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Tesla Electric Cars" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php echo esc_html($_wporg_preview_title); ?>"></td>
+				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php echo esc_html($_wporg_preview_title); ?>"></td>
 			</tr>
 			<tr>
 				<td><label for="label_title"><?php echo esc_html(__("How many headings?", "wp-ai-content-generator")); ?></label></td>
@@ -741,13 +991,28 @@ function timer() {
 				</td>
 			</tr>
 			<tr>
+				<td><label for="label_style"><?php echo esc_html(__("Writing Style", "wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+				<td>
+					<select name="_wporg_writing_style" id="wpai_writing_style">
+						<option value="infor" <?php echo ($_wporg_writing_style == 'infor') ? 'selected' : ''; ?>>Informative</option>
+						<option value="descr" <?php echo ($_wporg_writing_style == 'descr') ? 'selected' : ''; ?>>Descriptive</option>
+						<option value="creat" <?php echo ($_wporg_writing_style == 'creat') ? 'selected' : ''; ?>>Creative</option>
+						<option value="narra" <?php echo ($_wporg_writing_style == 'narra') ? 'selected' : ''; ?>>Narrative</option>
+						<option value="persu" <?php echo ($_wporg_writing_style == 'persu') ? 'selected' : ''; ?>>Persuasive</option>
+						<option value="expos" <?php echo ($_wporg_writing_style == 'expos') ? 'selected' : ''; ?>>Expository</option>
+					</select>
+				</td>
+			<tr>
+			<tr>
 				<td><label for="label_img"><?php echo esc_html(__("Add Image?", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_img" class="wpai-content-title-input" name="_wporg_add_img" value="1"></td>
 			</tr>
 			<tr>
-				<td><label for="label_intro"><?php echo esc_html(__("Add Intro?", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_intro"><?php echo esc_html(__("Add Introduction?", "wp-ai-content-generator")); ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_intro" class="wpai-content-title-input" name="_wporg_add_intro" value="1"></td>
