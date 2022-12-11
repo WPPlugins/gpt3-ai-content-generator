@@ -307,6 +307,68 @@ class Wp_Ai_Content_Generator_Admin
 			} else {
 				$writing_style = "informative";
 			}
+			// add reflective
+		} else if ($wpai_writing_style == "refle") {
+			if ($wpai_language == "en") {
+				$writing_style = "reflective";
+			} else if ($wpai_language == "de") {
+				$writing_style = "reflektierend";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "réfléchi";
+			} else if ($wpai_language == "es") {
+				$writing_style = "reflexivo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "reflessivo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "reflexivo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "reflectief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "рефлексивный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "反射的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "반사적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "反射的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "반사적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "reflektif";
+			} else {
+				$writing_style = "reflective";
+			}
+			// add argumentative
+		} else if ($wpai_writing_style == "argum") {
+			if ($wpai_language == "en") {
+				$writing_style = "argumentative";
+			} else if ($wpai_language == "de") {
+				$writing_style = "argumentativ";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "argumentatif";
+			} else if ($wpai_language == "es") {
+				$writing_style = "argumentativo";
+			} else if ($wpai_language == "it") {
+				$writing_style = "argomentativo";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "argumentativo";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "argumentatief";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "аргументативный";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "論争的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "논쟁적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "争论的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "논쟁적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "argumentatif";
+			} else {
+				$writing_style = "argumentative";
+			}
 		} else {
 			// informative
 			if ($wpai_language == "en") {
@@ -784,7 +846,7 @@ class Wp_Ai_Content_Generator_Admin
 			</ol>
 
 			<h2>Contact</h2>
-			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> </p>
+			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
 
 		</div>
 	<?php
@@ -1002,6 +1064,8 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="narra" <?php echo ($_wporg_writing_style == 'narra') ? 'selected' : ''; ?>>Narrative</option>
 						<option value="persu" <?php echo ($_wporg_writing_style == 'persu') ? 'selected' : ''; ?>>Persuasive</option>
 						<option value="expos" <?php echo ($_wporg_writing_style == 'expos') ? 'selected' : ''; ?>>Expository</option>
+						<option value="refle" <?php echo ($_wporg_writing_style == 'refle') ? 'selected' : ''; ?>>Reflective</option>
+						<option value="argum" <?php echo ($_wporg_writing_style == 'argum') ? 'selected' : ''; ?>>Argumentative</option>
 					</select>
 				</td>
 			<tr>
