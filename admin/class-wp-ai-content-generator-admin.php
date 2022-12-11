@@ -504,6 +504,38 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "journalistic";
 			}
 		}
+		// Technical
+		else if ($wpai_writing_style == "techn") {
+			if ($wpai_language == "en") {
+				$writing_style = "technical";
+			} else if ($wpai_language == "de") {
+				$writing_style = "technisch";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "technique";
+			} else if ($wpai_language == "es") {
+				$writing_style = "técnico";
+			} else if ($wpai_language == "it") {
+				$writing_style = "tecnico";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "técnico";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "technisch";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "технический";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "技術的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "기술적인";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "技术的";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "기술적인";
+			} else if ($wpai_language == "id") {
+				$writing_style = "teknis";
+			} else {
+				$writing_style = "technical";
+			}
+		}
 		
 		else {
 			// informative
@@ -766,6 +798,36 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "Tingkah laku menulis: resmi";
 			} else {
 				$tone_text = "Writing tone: formal";
+			}
+		}
+		// skeptical
+		else if ($wpai_writing_tone == "skept") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: skeptical";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: escéptico";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: sceptique";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: skeptisch";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: scettico";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: cético";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: sceptisch";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: скептическая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 思いやりのない";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 怀疑";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 의심";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: skeptis";
+			} else {
+				$tone_text = "Writing tone: skeptical";
 			}
 		}
 		else {
@@ -1475,6 +1537,7 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="criti" <?php echo ($_wporg_writing_style == 'criti') ? 'selected' : ''; ?>>Critical</option>
 						<option value="evalu" <?php echo ($_wporg_writing_style == 'evalu') ? 'selected' : ''; ?>>Evaluative</option>
 						<option value="journ" <?php echo ($_wporg_writing_style == 'journ') ? 'selected' : ''; ?>>Journalistic</option>
+						<option value="techn" <?php echo ($_wporg_writing_style == 'techn') ? 'selected' : ''; ?>>Technical</option>
 					</select>
 				</td>
 			<tr>
@@ -1492,6 +1555,7 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="informal" <?php echo ($_wporg_writing_tone == 'informal') ? 'selected' : ''; ?>>Informal</option>
 						<option value="inspi" <?php echo ($_wporg_writing_tone == 'inspi') ? 'selected' : ''; ?>>Inspirational</option>
 						<option value="sarca" <?php echo ($_wporg_writing_tone == 'sarca') ? 'selected' : ''; ?>>Sarcastic</option>
+						<option value="skept" <?php echo ($_wporg_writing_tone == 'skept') ? 'selected' : ''; ?>>Skeptical</option>
 					</select>
 				</td>
 			<tr>

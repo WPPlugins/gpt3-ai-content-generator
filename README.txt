@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -36,8 +36,8 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Generate high-quality, longer articles using OpenAI's GPT-3 language model (text-davinci-003).
 * Support for 12 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, and Indonesian.
 * Customize the generated content with options for temperature, maximum tokens, top p, best of, frequency penalty, and presence penalty.
-* Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, and journalistic.
-* Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, and sarcastic.
+* Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, journalistic and technical.
+* Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, sarcastic and skeptical.
 * Automatically generate high-quality images to accompany the generated content using OpenAI's DALL-E engine.
 * Add customizable introductions and conclusions to your generated content.
 * Easily manage and update your OpenAI API key from within the plugin's settings page.
@@ -106,6 +106,11 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.8 =
+* 1 new writing style added: Technical.
+* 1 new writing tone added: Skeptical.
+* Bug fix.
 
 = 1.4.7 =
 * 4 new writing styles added: Analytical, Critical, Evaluative, Journalistic.
