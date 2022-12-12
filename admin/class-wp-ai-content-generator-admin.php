@@ -160,7 +160,12 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "기술적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "deskriptif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "tanımlayıcı";
+			}
+			else {
 				$writing_style = "descriptive";
 			}
 		} else if ($wpai_writing_style == "creat") {
@@ -190,7 +195,12 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "창의적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "kreatif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "yaratıcı";
+			}
+			else {
 				$writing_style = "creative";
 			}
 		} else if ($wpai_writing_style == "narra") {
@@ -220,7 +230,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "이야기";
 			} else if ($wpai_language == "id") {
 				$writing_style = "narratif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "anlatıcı";
+			}
+			
+			else {
 				$writing_style = "narrative";
 			}
 		} else if ($wpai_writing_style == "persu") {
@@ -250,7 +266,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "설득력 있는";
 			} else if ($wpai_language == "id") {
 				$writing_style = "persuasif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "ikna edici";
+			}
+			
+			else {
 				$writing_style = "persuasive";
 			}
 		} else if ($wpai_writing_style == "expos") {
@@ -280,7 +302,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "설명적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "eksposisi";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "açıklayıcı";
+			}
+			
+			else {
 				$writing_style = "expository";
 			}
 		} else if ($wpai_writing_style == "infor") {
@@ -310,7 +338,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "정보";
 			} else if ($wpai_language == "id") {
 				$writing_style = "informasi";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "bilgilendirici";
+			}
+			
+			else {
 				$writing_style = "informative";
 			}
 			// add reflective
@@ -341,7 +375,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "반사적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "reflektif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "yansıtıcı";
+			}
+			
+			else {
 				$writing_style = "reflective";
 			}
 			// add argumentative
@@ -372,7 +412,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "논쟁적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "argumentatif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "tartışmalı";
+			}
+			
+			else {
 				$writing_style = "argumentative";
 			}
 		}
@@ -404,7 +450,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "분석적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "analitis";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "analitik";
+			}
+			
+			else {
 				$writing_style = "analytical";
 			}
 		} 
@@ -436,7 +488,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "비판적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "kritikal";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "eleştirel";
+			}
+			
+			else {
 				$writing_style = "critical";
 			}
 		}
@@ -468,7 +526,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "평가적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "evaluatif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "değerlendirici";
+			}
+			
+			else {
 				$writing_style = "evaluative";
 			}
 		}
@@ -500,7 +564,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "저널리스트";
 			} else if ($wpai_language == "id") {
 				$writing_style = "jurnalistik";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "gazeteci";
+			}
+			
+			else {
 				$writing_style = "journalistic";
 			}
 		}
@@ -532,7 +602,12 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "기술적인";
 			} else if ($wpai_language == "id") {
 				$writing_style = "teknis";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "teknik";
+			}
+			else {
 				$writing_style = "technical";
 			}
 		}
@@ -565,7 +640,13 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "정보";
 			} else if ($wpai_language == "id") {
 				$writing_style = "informasi";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$writing_style = "bilgilendirici";
+			}
+			
+			else {
 				$writing_style = "informative";
 			}
 		}
@@ -597,7 +678,13 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 자신감";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: asertif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: iddialı";
+			}
+			
+			else {
 				$tone_text = "Writing tone: assertive";
 			}
 		} else if ($wpai_writing_tone == "cheer") {
@@ -625,7 +712,12 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 기쁨";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: ceria";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: neşeli";
+			}
+			else {
 				$tone_text = "Writing tone: cheerful";
 			}
 		} else if ($wpai_writing_tone == "humor") {
@@ -654,7 +746,12 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 유머";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: humoris";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: komik";
+			}
+			else {
 				$tone_text = "Writing tone: humorous";
 			}
 		} else if ($wpai_writing_tone == "inspi") {
@@ -682,7 +779,13 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 영감";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: inspiratif";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: ilham verici";
+			}
+			
+			else {
 				$tone_text = "Writing tone: inspirational";
 			}
 		} else if ($wpai_writing_tone == "sarca") {
@@ -710,7 +813,13 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 비꼬는";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: sarkastis";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: sarkastik";
+			}
+			
+			else {
 				$tone_text = "Writing tone: sarcastic";
 			}
 		} else if ($wpai_writing_tone == "informal") {
@@ -738,7 +847,13 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 비공식";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: tidak resmi";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: resmi olmayan";
+			}
+			
+			else {
 				$tone_text = "Writing tone: informal";
 			}
 		} 
@@ -767,7 +882,12 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 중립";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: netral";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: nötr";
+			}
+			else {
 				$tone_text = "Writing tone: neutral";
 			}
 		}
@@ -796,7 +916,13 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 공식";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: resmi";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: resmi";
+			}
+			
+			else {
 				$tone_text = "Writing tone: formal";
 			}
 		}
@@ -826,7 +952,13 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 의심";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: skeptis";
-			} else {
+			} 
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: şüpheci";
+			}
+			
+			else {
 				$tone_text = "Writing tone: skeptical";
 			}
 		}
@@ -856,7 +988,14 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "글의 분위기: 공식";
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: resmi";
-			} else {
+			}
+
+			// turkish
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: resmi";
+			}
+			
+			else {
 				$tone_text = "Writing tone: formal";
 			}
 		}
@@ -870,6 +1009,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
 			$style_text = "Writing style: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "de") {
 			$prompt_text = " blog-Themen über ";
 			$intro_text = "Schreiben Sie eine Einführung über ";
@@ -877,6 +1019,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Einführung";
 			$conclusion = "Fazit";
 			$style_text = "Schreibstil: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "fr") {
 			$prompt_text = " sujets de blog sur ";
 			$intro_text = "Écrivez une introduction sur ";
@@ -884,6 +1029,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
 			$style_text = "Style d'écriture: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "es") {
 			$prompt_text = " temas de blog sobre ";
 			$intro_text = "Escribe una introducción sobre ";
@@ -891,6 +1039,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Introducción";
 			$conclusion = "Conclusión";
 			$style_text = "Estilo de escritura: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "it") {
 			$prompt_text = " argomenti di blog su ";
 			$intro_text = "Scrivi un'introduzione su ";
@@ -898,6 +1049,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Introduzione";
 			$conclusion = "Conclusione";
 			$style_text = "Stile di scrittura: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "pt") {
 			$prompt_text = " tópicos de blog sobre ";
 			$intro_text = "Escreva uma introdução sobre ";
@@ -905,6 +1059,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Introdução";
 			$conclusion = "Conclusão";
 			$style_text = "Estilo de escrita: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "nl") {
 			$prompt_text = " blogonderwerpen over ";
 			$intro_text = "Schrijf een inleiding over ";
@@ -912,6 +1069,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Inleiding";
 			$conclusion = "Conclusie";
 			$style_text = "Schrijfstijl: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ru") {
 			$prompt_text = " темы блога о ";
 			$intro_text = "Напишите вступление о ";
@@ -919,6 +1079,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Вступление";
 			$conclusion = "Заключение";
 			$style_text = "Стиль написания: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ja") {
 			$prompt_text = " ブログのトピックについて ";
 			$intro_text = "ブログのトピックについての紹介を書く ";
@@ -926,6 +1089,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "紹介";
 			$conclusion = "結論";
 			$style_text = "書き方: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "zh") {
 			$prompt_text = " 关于博客主题的 ";
 			$intro_text = "写一篇关于 ";
@@ -933,6 +1099,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "介绍";
 			$conclusion = "结论";
 			$style_text = "写作风格: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ko") {
 			$prompt_text = " 블로그 토픽에 대한 ";
 			$intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
@@ -940,6 +1109,9 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "소개";
 			$conclusion = "결론";
 			$style_text = "작성 스타일: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "id") {
 			$prompt_text = " topik blog tentang ";
 			$intro_text = "Tulis pengantar tentang ";
@@ -947,20 +1119,34 @@ class Wp_Ai_Content_Generator_Admin
 			$introduction = "Pengantar";
 			$conclusion = "Kesimpulan";
 			$style_text = "Gaya penulisan: " . $writing_style;
-		} else {
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
+		} 
+		else if ($wpai_language == "tr") {
+			$prompt_text = " hakkında ";
+			$prompt_last = " blog başlığı listele.";
+			$intro_text = " ile ilgili bir giriş yazısı yaz.";
+			$conclusion_text = " ile ilgili bir sonuç yazısı yaz.";
+			$introduction = "Giriş";
+			$conclusion = "Sonuç";
+			$style_text = "Yazı stili: " . $writing_style;
+			$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last;
+			$myintro = $wpai_preview_title . $intro_text;
+			$myconclusion = $wpai_preview_title . $conclusion_text;
+		}
+		
+		else {
 			$prompt_text = " blog topics about ";
 			$intro_text = "Write an introduction about ";
 			$conclusion_text = "Write a conclusion about ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
 			$style_text = "Writing style: " . $writing_style;
+			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
 		}
-
-
-		
-		$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
-		$myintro = $intro_text . $wpai_preview_title;
-		$myconclusion = $conclusion_text . $wpai_preview_title;
 
 		// echo esc_html($myprompt);
 		// echo esc_html($myintro);
@@ -1503,6 +1689,7 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="zh" <?php echo ($_wporg_language == 'zh') ? 'selected' : ''; ?>>Chinese</option>
 						<option value="nl" <?php echo ($_wporg_language == 'nl') ? 'selected' : ''; ?>>Dutch</option>
 						<option value="id" <?php echo ($_wporg_language == 'id') ? 'selected' : ''; ?>>Indonesian</option>
+						<option value="tr" <?php echo ($_wporg_language == 'tr') ? 'selected' : ''; ?>>Turkish</option>
 
 					</select>
 				</td>
