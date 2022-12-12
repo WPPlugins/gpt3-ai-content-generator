@@ -1093,23 +1093,28 @@ class Wp_Ai_Content_Generator_Admin
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "zh") {
-			$prompt_text = " 关于博客主题的 ";
+			$prompt_text = " 关于 ";
+			$of_text = " 的 ";
+			$piece_text = " 个博客创意";
 			$intro_text = "写一篇关于 ";
+			$intro_last = " 的介绍";
 			$conclusion_text = "写一篇关于 ";
+			$conclusion_last = " 的结论";
 			$introduction = "介绍";
 			$conclusion = "结论";
 			$style_text = "写作风格: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
+			$myprompt = $prompt_text . $wpai_preview_title . $of_text . strval($wpai_number_of_heading) . $piece_text;
+			$myintro = $intro_text . $wpai_preview_title . $intro_last;
+			$myconclusion = $conclusion_text . $wpai_preview_title . $conclusion_last;
 		} else if ($wpai_language == "ko") {
-			$prompt_text = " 블로그 토픽에 대한 ";
+			$prompt_text = " 다음과 관련된 ";
+			$prompt_last = "가지 블로그 아이디어: ";
 			$intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
 			$conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
 			$introduction = "소개";
 			$conclusion = "결론";
 			$style_text = "작성 스타일: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title;
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "id") {
@@ -1499,7 +1504,18 @@ class Wp_Ai_Content_Generator_Admin
 
 			<h2>Contact</h2>
 			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
-
+			
+			<h2>Known Issues</h2>
+			<p>If you are encountering situations where the plugin appears to be unresponsive, even after waiting for several minutes. In some cases, this may be due to network settings that are preventing the plugin from receiving a response from OpenAI.</p>
+<p>To fix this issue, try disabling any Cloudflare or proxy settings that you may have enabled on your website. This will allow the plugin to communicate directly with OpenAI, which should resolve the issue and allow the plugin to generate content as expected.</p>
+<p>To disable Cloudflare or proxy settings, follow these steps:</p>
+<ol>
+<li>Log in to your website's control panel or administration dashboard.</li>
+<li>Navigate to the settings or configuration page for Cloudflare or your proxy service.</li>
+<li>Locate the option to disable or turn off the service. This may be labeled as "disable," "off," or something similar.</li>
+<li>Save your changes and refresh the page where the plugin is being used.</li>
+</ol>
+<p>If disabling Cloudflare or your proxy settings does not fix the issue, you may need to contact your hosting provider or network administrator for further assistance.</p>
 		</div>
 	<?php
 			}

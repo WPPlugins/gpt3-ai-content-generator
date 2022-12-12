@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       GPT3-AI Content Generator
  * Description:       GPT-3 powered content generator for WordPress. Transform your Wordpress site with GPT3-AI Content Generator - generate top-quality articles, blog posts, and more with just one click.
- * Version:           1.4.9
+ * Version:           1.4.10
  * Author:            Senol Sahin
  * Author URI:        https://github.com/sensahin
  * License:           GPL-2.0+
@@ -34,7 +34,42 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.9' );
+define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.10' );
+
+if ( ! function_exists( 'wpaicg_gacg_fs' ) ) {
+    // Create a helper function for easy SDK access.
+    function wpaicg_gacg_fs() {
+        global $wpaicg_gacg_fs;
+
+        if ( ! isset( $wpaicg_gacg_fs ) ) {
+            // Include Freemius SDK.
+            require_once dirname(__FILE__) . '/freemius/start.php';
+
+            $wpaicg_gacg_fs = fs_dynamic_init( array(
+                'id'                  => '11606',
+                'slug'                => 'gpt3-ai-content-generator',
+                'type'                => 'plugin',
+                'public_key'          => 'pk_374fe2f12f24f09286bc6f89cd0c6',
+                'is_premium'          => false,
+                'has_addons'          => false,
+                'has_paid_plans'      => false,
+                'menu'                => array(
+                    'slug'           => 'wpaicg',
+                    'account'        => false,
+                    'contact'        => false,
+                    'support'        => false,
+                ),
+            ) );
+        }
+
+        return $wpaicg_gacg_fs;
+    }
+
+    // Init Freemius.
+    wpaicg_gacg_fs();
+    // Signal that SDK was initiated.
+    do_action( 'wpaicg_gacg_fs_loaded' );
+}
 
 /**
  * The code that runs during plugin activation.
