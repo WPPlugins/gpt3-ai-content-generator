@@ -161,9 +161,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "deskriptif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "tanımlayıcı";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "वर्णनात्मक";
 			}
 			else {
 				$writing_style = "descriptive";
@@ -196,9 +198,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "kreatif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "yaratıcı";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "रचनात्मक";
 			}
 			else {
 				$writing_style = "creative";
@@ -231,9 +235,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "narratif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "anlatıcı";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "कथा";
 			}
 			
 			else {
@@ -267,9 +273,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "persuasif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "ikna edici";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "प्रेरक";
 			}
 			
 			else {
@@ -303,9 +311,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "eksposisi";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "açıklayıcı";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "व्याख्यात्मक";
 			}
 			
 			else {
@@ -339,9 +349,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "informasi";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "bilgilendirici";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "सूचनात्मक";
 			}
 			
 			else {
@@ -376,9 +388,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "reflektif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "yansıtıcı";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "चिंतनशील";
 			}
 			
 			else {
@@ -413,9 +427,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "argumentatif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "tartışmalı";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "विवादात्मक";
 			}
 			
 			else {
@@ -451,9 +467,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "analitis";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "analitik";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "विश्लेषणीय";
 			}
 			
 			else {
@@ -489,9 +507,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "kritikal";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "eleştirel";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "नाजुक";
 			}
 			
 			else {
@@ -527,9 +547,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "evaluatif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "değerlendirici";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "मूल्यांकन करनेवाला";
 			}
 			
 			else {
@@ -565,9 +587,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "jurnalistik";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "gazeteci";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "पत्रकारी";
 			}
 			
 			else {
@@ -603,9 +627,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "teknis";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "teknik";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "तकनीकी";
 			}
 			else {
 				$writing_style = "technical";
@@ -641,9 +667,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$writing_style = "informasi";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$writing_style = "bilgilendirici";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "सूचनात्मक";
 			}
 			
 			else {
@@ -679,11 +707,12 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: asertif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: iddialı";
 			}
-			
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: मुखर";
+			}
 			else {
 				$tone_text = "Writing tone: assertive";
 			}
@@ -713,9 +742,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: ceria";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: neşeli";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: हर्षित";
 			}
 			else {
 				$tone_text = "Writing tone: cheerful";
@@ -747,9 +778,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: humoris";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: komik";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: विनोदी";
 			}
 			else {
 				$tone_text = "Writing tone: humorous";
@@ -780,9 +813,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: inspiratif";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: ilham verici";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: प्रेरणादायक";
 			}
 			
 			else {
@@ -814,9 +849,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: sarkastis";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: sarkastik";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: व्यंग्यात्मक";
 			}
 			
 			else {
@@ -848,9 +885,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: tidak resmi";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: resmi olmayan";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: अनौपचारिक";
 			}
 			
 			else {
@@ -883,9 +922,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: netral";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: nötr";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "राइटिंग टोन: न्यूट्रल";
 			}
 			else {
 				$tone_text = "Writing tone: neutral";
@@ -917,9 +958,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: resmi";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: resmi";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: औपचारिक";
 			}
 			
 			else {
@@ -953,9 +996,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: skeptis";
 			} 
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: şüpheci";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: संदेहवादी";
 			}
 			
 			else {
@@ -989,10 +1034,11 @@ class Wp_Ai_Content_Generator_Admin
 			} else if ($wpai_language == "id") {
 				$tone_text = "Tingkah laku menulis: resmi";
 			}
-
-			// turkish
 			else if ($wpai_language == "tr") {
 				$tone_text = "Yazım tonu: resmi";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: औपचारिक";
 			}
 			
 			else {
@@ -1142,6 +1188,18 @@ class Wp_Ai_Content_Generator_Admin
 			$myintro = $wpai_preview_title . $intro_text;
 			$myconclusion = $wpai_preview_title . $conclusion_text;
 		}
+		else if ($wpai_language == "hi") {
+			$prompt_text = " के बारे में ";
+			$prompt_last = " ब्लॉग विषय सूचीबद्ध करें.";
+			$intro_text = "का परिचय लिखिए ";
+			$conclusion_text = "के बारे में निष्कर्ष लिखिए ";
+			$introduction = "प्रस्तावना";
+			$conclusion = "निष्कर्ष";
+			$style_text = "लेखन शैली: " . $writing_style;
+			$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last;
+			$myintro = $intro_text . $wpai_preview_title;
+			$myconclusion = $conclusion_text . $wpai_preview_title;
+		} 
 		
 		else {
 			$prompt_text = " blog topics about ";
@@ -1696,19 +1754,19 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
 					<select name="_wporg_language" id="wpai_language">
 						<option value="en" <?php echo ($_wporg_language == 'en') ? 'selected' : ''; ?>>English</option>
-						<option value="es" <?php echo ($_wporg_language == 'es') ? 'selected' : ''; ?>>Spanish</option>
+						<option value="nl" <?php echo ($_wporg_language == 'nl') ? 'selected' : ''; ?>>Dutch</option>
 						<option value="fr" <?php echo ($_wporg_language == 'fr') ? 'selected' : ''; ?>>French</option>
 						<option value="de" <?php echo ($_wporg_language == 'de') ? 'selected' : ''; ?>>German</option>
+						<option value="hi" <?php echo ($_wporg_language == 'hi') ? 'selected' : ''; ?>>Hindi</option>
+						<option value="id" <?php echo ($_wporg_language == 'id') ? 'selected' : ''; ?>>Indonesian</option>
 						<option value="it" <?php echo ($_wporg_language == 'it') ? 'selected' : ''; ?>>Italian</option>
+						<option value="ja" <?php echo ($_wporg_language == 'ja') ? 'selected' : ''; ?>>Japanese</option>
+						<option value="zh" <?php echo ($_wporg_language == 'zh') ? 'selected' : ''; ?>>Chinese</option>
+						<option value="ko" <?php echo ($_wporg_language == 'ko') ? 'selected' : ''; ?>>Korean</option>
 						<option value="pt" <?php echo ($_wporg_language == 'pt') ? 'selected' : ''; ?>>Portuguese</option>
 						<option value="ru" <?php echo ($_wporg_language == 'ru') ? 'selected' : ''; ?>>Russian</option>
-						<option value="ja" <?php echo ($_wporg_language == 'ja') ? 'selected' : ''; ?>>Japanese</option>
-						<option value="ko" <?php echo ($_wporg_language == 'ko') ? 'selected' : ''; ?>>Korean</option>
-						<option value="zh" <?php echo ($_wporg_language == 'zh') ? 'selected' : ''; ?>>Chinese</option>
-						<option value="nl" <?php echo ($_wporg_language == 'nl') ? 'selected' : ''; ?>>Dutch</option>
-						<option value="id" <?php echo ($_wporg_language == 'id') ? 'selected' : ''; ?>>Indonesian</option>
+						<option value="es" <?php echo ($_wporg_language == 'es') ? 'selected' : ''; ?>>Spanish</option>
 						<option value="tr" <?php echo ($_wporg_language == 'tr') ? 'selected' : ''; ?>>Turkish</option>
-
 					</select>
 				</td>
 			<tr>
