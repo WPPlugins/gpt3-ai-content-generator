@@ -1073,25 +1073,27 @@ class Wp_Ai_Content_Generator_Admin
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ru") {
-			$prompt_text = " темы блога о ";
-			$intro_text = "Напишите вступление о ";
+			$prompt_text = "Перечислите ";
+			$prompt_last = " идей блога о ";
+			$intro_text = "Напишите введение о ";
 			$conclusion_text = "Напишите заключение о ";
-			$introduction = "Вступление";
+			$introduction = "Введение";
 			$conclusion = "Заключение";
 			$style_text = "Стиль написания: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title;
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ja") {
-			$prompt_text = " ブログのトピックについて ";
-			$intro_text = "ブログのトピックについての紹介を書く ";
-			$conclusion_text = "ブログのトピックについての結論を書く ";
-			$introduction = "紹介";
+			$prompt_text = " に関するブログのアイデアを ";
+			$prompt_last = " つ挙げてください";
+			$intro_text = " について紹介文を書く";
+			$conclusion_text = " についての結論を書く";
+			$introduction = "序章";
 			$conclusion = "結論";
 			$style_text = "書き方: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
+			$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last;
+			$myintro = $wpai_preview_title . $intro_text;
+			$myconclusion = $wpai_preview_title . $conclusion_text;
 		} else if ($wpai_language == "zh") {
 			$prompt_text = " 关于 ";
 			$of_text = " 的 ";
@@ -1503,7 +1505,7 @@ class Wp_Ai_Content_Generator_Admin
 			</ol>
 
 			<h2>Contact</h2>
-			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
+			<p> If you have any questions, please contact me at <a href="mailto:support@laykalot.com">support@laykalot.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
 			
 			<h2>Known Issues</h2>
 			<p>If you are encountering situations where the plugin appears to be unresponsive, even after waiting for several minutes. In some cases, this may be due to network settings that are preventing the plugin from receiving a response from OpenAI.</p>
