@@ -42,3 +42,5 @@ class Wp_Ai_Content_Generator_Deactivator {
 		$wpdb->query( "TRUNCATE TABLE $wpaicgTable" );
 	}
 }
+
+

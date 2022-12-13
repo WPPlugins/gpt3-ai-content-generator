@@ -82,9 +82,12 @@ class Wp_Ai_Content_Generator_Admin
 		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/wp-ai-content-generator-admin.js', array('jquery'), $this->version, false);
 	}
 
+	
+
 
 	public function wpaicg_load_db_vaule()
 	{
+
 
 		global $wpdb;
 
@@ -111,6 +114,7 @@ class Wp_Ai_Content_Generator_Admin
 		$wpai_add_conclusion = intval($_REQUEST["wpai_add_conclusion"]);
 		$wpai_writing_style = sanitize_text_field($_REQUEST["wpai_writing_style"]);
 		$wpai_writing_tone = sanitize_text_field($_REQUEST["wpai_writing_tone"]);
+		$wpai_keywords = sanitize_text_field($_REQUEST["wpai_keywords"]);
 
 		// if language is not set, set it to english
 		if (empty($wpai_language)) {
@@ -131,6 +135,7 @@ class Wp_Ai_Content_Generator_Admin
 		if (empty($wpai_writing_tone)) {
 			$wpai_writing_tone = "formal";
 		}
+
 		// Analytical, Critical, Evaluative, Journalistic
 		// if writing style is descriptive, set the prompt text
 		if ($wpai_writing_style == "descr") {
@@ -637,6 +642,84 @@ class Wp_Ai_Content_Generator_Admin
 				$writing_style = "technical";
 			}
 		}
+		// Report
+		else if ($wpai_writing_style == "repor") {
+			if ($wpai_language == "en") {
+				$writing_style = "report";
+			} else if ($wpai_language == "de") {
+				$writing_style = "Bericht";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "rapport";
+			} else if ($wpai_language == "es") {
+				$writing_style = "informe";
+			} else if ($wpai_language == "it") {
+				$writing_style = "rapporto";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "relatório";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "verslag";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "отчет";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "報告";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "보고서";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "报告";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "보고서";
+			} else if ($wpai_language == "id") {
+				$writing_style = "laporan";
+			} 
+			else if ($wpai_language == "tr") {
+				$writing_style = "rapor";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "रिपोर्ट";
+			}
+			else {
+				$writing_style = "report";
+			}
+		}
+		// Research
+		else if ($wpai_writing_style == "resea") {
+			if ($wpai_language == "en") {
+				$writing_style = "research";
+			} else if ($wpai_language == "de") {
+				$writing_style = "Forschung";
+			} else if ($wpai_language == "fr") {
+				$writing_style = "recherche";
+			} else if ($wpai_language == "es") {
+				$writing_style = "investigación";
+			} else if ($wpai_language == "it") {
+				$writing_style = "ricerca";
+			} else if ($wpai_language == "pt") {
+				$writing_style = "pesquisa";
+			} else if ($wpai_language == "nl") {
+				$writing_style = "onderzoek";
+			} else if ($wpai_language == "ru") {
+				$writing_style = "исследование";
+			} else if ($wpai_language == "ja") {
+				$writing_style = "研究";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "연구";
+			} else if ($wpai_language == "zh") {
+				$writing_style = "研究";
+			} else if ($wpai_language == "ko") {
+				$writing_style = "연구";
+			} else if ($wpai_language == "id") {
+				$writing_style = "penelitian";
+			} 
+			else if ($wpai_language == "tr") {
+				$writing_style = "araştırma";
+			}
+			else if ($wpai_language == "hi") {
+				$writing_style = "अनुसंधान";
+			}
+			else {
+				$writing_style = "research";
+			}
+		}
 		
 		else {
 			// informative
@@ -679,7 +762,7 @@ class Wp_Ai_Content_Generator_Admin
 			}
 		}
 
-		// cheer: cheerful, humor: humorous, inspi: inspirational, sarca: sarcastic
+		// Optimistic, Worried, Curious, Surprised, Encouraging, Disappointed
 
 		if ($wpai_writing_tone == "asser") {
 			if ($wpai_language == "en") {
@@ -1007,6 +1090,234 @@ class Wp_Ai_Content_Generator_Admin
 				$tone_text = "Writing tone: skeptical";
 			}
 		}
+		// Optimistic
+		else if ($wpai_writing_tone == "optim") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: optimistic";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: optimista";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: optimiste";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: optimistisch";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: ottimista";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: otimista";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: optimistisch";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: оптимистичная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 楽観的";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 乐观";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 낙관적";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: optimis";
+			} 
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: umutlu";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: उम्मीदवादी";
+			}
+			
+			else {
+				$tone_text = "Writing tone: optimistic";
+			}
+		}
+		// Worried
+		else if ($wpai_writing_tone == "worry") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: worried";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: preocupado";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: inquiet";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: besorgt";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: preoccupato";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: preocupado";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: bezorgd";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: беспокойная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 心配";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 忧虑";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 걱정";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: khawatir";
+			}
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: endişeli";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: चिंतित";
+			}
+			
+			else {
+				$tone_text = "Writing tone: worried";
+			}
+		}
+		// Curious
+		else if ($wpai_writing_tone == "curio") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: curious";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: curioso";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: curieux";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: neugierig";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: curioso";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: curioso";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: nieuwsgierig";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: любопытная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 好奇心旺盛";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 好奇心旺盛";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 호기심 많은";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: penasaran";
+			}
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: meraklı";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: उत्सुक";
+			}
+			
+			else {
+				$tone_text = "Writing tone: curious";
+			}
+		}
+		// Surprised
+		else if ($wpai_writing_tone == "surpr") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: surprised";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: sorprendido";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: surpris";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: überrascht";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: sorpreso";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: surpreso";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: verrast";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: удивлённая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 驚いた";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 惊讶";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 놀란";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: terkejut";
+			}
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: şaşırmış";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: अच्छा नहीं लगा";
+			}
+			
+			else {
+				$tone_text = "Writing tone: surprised"; 
+			}
+		}
+		// Encouraging
+		else if ($wpai_writing_tone == "encou") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: encouraging";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: alentador";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: encourageant";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: ermutigend";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: incoraggiante";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: encorajador";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: aanmoedigend";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: поддерживающая";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 勇気づける";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 鼓励";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 격려하는";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: menggalakkan";
+			}
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: cesaretlendirici";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: प्रेरणादायक";
+			}
+			
+			else {
+				$tone_text = "Writing tone: encouraging"; 
+			}
+		}
+		// Disappointed
+		else if ($wpai_writing_tone == "disap") {
+			if ($wpai_language == "en") {
+				$tone_text = "Writing tone: disappointed";
+			} else if ($wpai_language == "es") {
+				$tone_text = "Tono de escritura: decepcionado";
+			} else if ($wpai_language == "fr") {
+				$tone_text = "Ton d'écriture: déçu";
+			} else if ($wpai_language == "de") {
+				$tone_text = "Schreibton: enttäuscht";
+			} else if ($wpai_language == "it") {
+				$tone_text = "Tono di scrittura: deluso";
+			} else if ($wpai_language == "pt") {
+				$tone_text = "Tom de escrita: desapontado";
+			} else if ($wpai_language == "nl") {
+				$tone_text = "Schrijftoon: teleurgesteld";
+			} else if ($wpai_language == "ru") {
+				$tone_text = "Тональность текста: расстроенная";
+			} else if ($wpai_language == "ja") {
+				$tone_text = "文章の雰囲気: 気の毒";
+			} else if ($wpai_language == "zh") {
+				$tone_text = "写作氛围: 失望";
+			} else if ($wpai_language == "ko") {
+				$tone_text = "글의 분위기: 실망한";
+			} else if ($wpai_language == "id") {
+				$tone_text = "Tingkah laku menulis: kecewa";
+			}
+			else if ($wpai_language == "tr") {
+				$tone_text = "Yazım tonu: hayal kırıklığına uğramış";
+			}
+			else if ($wpai_language == "hi") {
+				$tone_text = "लेखन स्वर: निराशा";
+			}
+			
+			else {
+				$tone_text = "Writing tone: disappointed"; 
+			}
+		}
 		else {
 			// formal
 			if ($wpai_language == "en") {
@@ -1054,8 +1365,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Write a conclusion about ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
-			$style_text = "Writing style: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Writing style: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Keywords: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "de") {
@@ -1064,8 +1380,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Schreiben Sie ein Fazit über ";
 			$introduction = "Einführung";
 			$conclusion = "Fazit";
-			$style_text = "Schreibstil: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Schreibstil: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Schlüsselwörter: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "fr") {
@@ -1074,8 +1395,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Écrivez une conclusion sur ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
-			$style_text = "Style d'écriture: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Style d'écriture: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Mots clés: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "es") {
@@ -1084,8 +1410,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Escribe una conclusión sobre ";
 			$introduction = "Introducción";
 			$conclusion = "Conclusión";
-			$style_text = "Estilo de escritura: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Estilo de escritura: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Palabras clave: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "it") {
@@ -1094,8 +1425,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Scrivi una conclusione su ";
 			$introduction = "Introduzione";
 			$conclusion = "Conclusione";
-			$style_text = "Stile di scrittura: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Stile di scrittura: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Parole chiave: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "pt") {
@@ -1104,8 +1440,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Escreva uma conclusão sobre ";
 			$introduction = "Introdução";
 			$conclusion = "Conclusão";
-			$style_text = "Estilo de escrita: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Estilo de escrita: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Palavras-chave: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "nl") {
@@ -1114,8 +1455,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Schrijf een conclusie over ";
 			$introduction = "Inleiding";
 			$conclusion = "Conclusie";
-			$style_text = "Schrijfstijl: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Schrijfstijl: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Trefwoorden: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ru") {
@@ -1125,8 +1471,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Напишите заключение о ";
 			$introduction = "Введение";
 			$conclusion = "Заключение";
-			$style_text = "Стиль написания: " . $writing_style;
-			$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title;
+			$style_text = "Стиль написания: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Ключевые слова: " . $wpai_keywords . ".";
+				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "ja") {
@@ -1136,8 +1487,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = " についての結論を書く";
 			$introduction = "序章";
 			$conclusion = "結論";
-			$style_text = "書き方: " . $writing_style;
-			$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last;
+			$style_text = "書き方: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . ".";
+			} else {
+				$keyword_text = ". キーワード: " . $wpai_keywords . ".";
+				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $keyword_text;
+			}
 			$myintro = $wpai_preview_title . $intro_text;
 			$myconclusion = $wpai_preview_title . $conclusion_text;
 		} else if ($wpai_language == "zh") {
@@ -1150,8 +1506,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_last = " 的结论";
 			$introduction = "介绍";
 			$conclusion = "结论";
-			$style_text = "写作风格: " . $writing_style;
-			$myprompt = $prompt_text . $wpai_preview_title . $of_text . strval($wpai_number_of_heading) . $piece_text;
+			$style_text = "写作风格: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = $prompt_text . $wpai_preview_title . $of_text . strval($wpai_number_of_heading) . $piece_text . ".";
+			} else {
+				$keyword_text = ". 关键字: " . $wpai_keywords . ".";
+				$myprompt = $prompt_text . $wpai_preview_title . $of_text . strval($wpai_number_of_heading) . $piece_text . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title . $intro_last;
 			$myconclusion = $conclusion_text . $wpai_preview_title . $conclusion_last;
 		} else if ($wpai_language == "ko") {
@@ -1161,8 +1522,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
 			$introduction = "소개";
 			$conclusion = "결론";
-			$style_text = "작성 스타일: " . $writing_style;
-			$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title;
+			$style_text = "작성 스타일: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". 키워드: " . $wpai_keywords . ".";
+				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} else if ($wpai_language == "id") {
@@ -1171,8 +1537,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Tulis kesimpulan tentang ";
 			$introduction = "Pengantar";
 			$conclusion = "Kesimpulan";
-			$style_text = "Gaya penulisan: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Gaya penulisan: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Kata kunci: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} 
@@ -1183,8 +1554,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = " ile ilgili bir sonuç yazısı yaz.";
 			$introduction = "Giriş";
 			$conclusion = "Sonuç";
-			$style_text = "Yazı stili: " . $writing_style;
-			$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last;
+			$style_text = "Yazı stili: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . ".";
+			} else {
+				$keyword_text = ". Anahtar kelimeler: " . $wpai_keywords . ".";
+				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $keyword_text;
+			}
 			$myintro = $wpai_preview_title . $intro_text;
 			$myconclusion = $wpai_preview_title . $conclusion_text;
 		}
@@ -1195,8 +1571,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "के बारे में निष्कर्ष लिखिए ";
 			$introduction = "प्रस्तावना";
 			$conclusion = "निष्कर्ष";
-			$style_text = "लेखन शैली: " . $writing_style;
-			$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last;
+			$style_text = "लेखन शैली: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . ".";
+			} else {
+				$keyword_text = ". कीवर्ड: " . $wpai_keywords . ".";
+				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		} 
@@ -1207,8 +1588,13 @@ class Wp_Ai_Content_Generator_Admin
 			$conclusion_text = "Write a conclusion about ";
 			$introduction = "Introduction";
 			$conclusion = "Conclusion";
-			$style_text = "Writing style: " . $writing_style;
-			$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title;
+			$style_text = "Writing style: " . $writing_style . ".";
+			if (empty($wpai_keywords)) {
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
+			} else {
+				$keyword_text = ". Keywords: " . $wpai_keywords . ".";
+				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
+			}
 			$myintro = $intro_text . $wpai_preview_title;
 			$myconclusion = $conclusion_text . $wpai_preview_title;
 		}
@@ -1218,6 +1604,8 @@ class Wp_Ai_Content_Generator_Admin
 		// echo esc_html($myconclusion);
 		// echo esc_html($style_text);
 		// echo esc_html($tone_text);
+		// // echo keywords
+		// echo esc_html($keywords_text);
 
 		$complete = $open_ai->completion([
 			'model' => 'text-davinci-003',
@@ -1255,7 +1643,7 @@ class Wp_Ai_Content_Generator_Admin
 		$allresults = "";
 
 		foreach ($mylist as $key => $value) {
-			$withstyle = $value . '. ' . $style_text . ', ' . $tone_text;
+			$withstyle = $value . '. ' . $style_text . ', ' . $tone_text . '.';
 			$complete = $open_ai->completion([
 				'model' => 'text-davinci-003',
 				'prompt' => $withstyle,
@@ -1432,6 +1820,7 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_add_conclusion = $("#wpai_add_conclusion").val();
 					var wpai_writing_style = $("#wpai_writing_style").val();
 					var wpai_writing_tone = $("#wpai_writing_tone").val();
+					var wpai_keywords = $("#wpai_keywords").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -1463,6 +1852,7 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("add conclusion", wpai_add_conclusion)
 					console.log("writing style", wpai_writing_style)
 					console.log("writing tone", wpai_writing_tone)
+					console.log("keywords", wpai_keywords)
 					e.preventDefault();
 
 					jQuery('.lds-ellipsis').show();
@@ -1478,6 +1868,7 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_add_conclusion': wpai_add_conclusion,
 						'wpai_writing_style': wpai_writing_style,
 						'wpai_writing_tone': wpai_writing_tone,
+						'wpai_keywords': wpai_keywords,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -1744,6 +2135,7 @@ class Wp_Ai_Content_Generator_Admin
 				$_wporg_add_conclusion = get_post_meta($post->ID, '_wporg_add_conclusion', true);
 				$_wporg_writing_style = get_post_meta($post->ID, '_wporg_writing_style', true);
 				$_wporg_writing_tone = get_post_meta($post->ID, '_wporg_writing_tone', true);
+				$wpai_keywords = get_post_meta($post->ID, '_wporg_keywords', true);
 	?>
 
 		<table width="100%">
@@ -1775,6 +2167,33 @@ class Wp_Ai_Content_Generator_Admin
 			<tr>
 				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php echo esc_html($_wporg_preview_title); ?>"></td>
 			</tr>
+			<?php
+    		// This "if" block will be auto removed from the Free version.
+    		if ( wpaicg_gacg_fs()->is__premium_only() ) {
+			?>
+			
+			<tr>
+				<td><label for="label_keywords"><?php echo esc_html(__("Add Keywords? (Use comma to seperate keywords)", "wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+			<td>
+				<input type="text" id="wpai_keywords" placeholder="battery life, cost, user friendliness" class="wpai-content-title-input" name="_wporg_keywords" value="<?php echo esc_html($wpai_keywords); ?>"></td>
+			</tr>
+			<?php
+						}
+						else { ?>
+									<tr>
+				<td><label for="label_keywords"><?php echo esc_html(__("Add Keywords? (Use comma to seperate keywords)", "wp-ai-content-generator")); ?></label></td>
+			</tr>
+			<tr>
+			<td>
+				<input type="text" disabled placeholder="Upgrade your plan to use this feature"></td>
+			</tr>
+			<?php
+						}
+					?>
+
+
 			<tr>
 				<td><label for="label_title"><?php echo esc_html(__("How many headings?", "wp-ai-content-generator")); ?></label></td>
 			</tr>
@@ -1801,6 +2220,23 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="evalu" <?php echo ($_wporg_writing_style == 'evalu') ? 'selected' : ''; ?>>Evaluative</option>
 						<option value="journ" <?php echo ($_wporg_writing_style == 'journ') ? 'selected' : ''; ?>>Journalistic</option>
 						<option value="techn" <?php echo ($_wporg_writing_style == 'techn') ? 'selected' : ''; ?>>Technical</option>
+						<?php
+    		// This "if" block will be auto removed from the Free version.
+    		if ( wpaicg_gacg_fs()->is__premium_only() ) {
+			?>
+						<option value="repor" <?php echo ($_wporg_writing_style == 'repor') ? 'selected' : ''; ?>>Report</option>
+						<option value="resea" <?php echo ($_wporg_writing_style == 'resea') ? 'selected' : ''; ?>>Research</option>
+
+						<?php
+						}
+						else { ?>
+							<!-- add text PREMIUM FEATURES -->
+							<option disabled> -- PREMIUM FEATURES -- </option>
+							<option disabled>Report</option>
+							<option disabled>Research</option>
+						<?php
+						}
+						?>
 					</select>
 				</td>
 			<tr>
@@ -1819,6 +2255,33 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="inspi" <?php echo ($_wporg_writing_tone == 'inspi') ? 'selected' : ''; ?>>Inspirational</option>
 						<option value="sarca" <?php echo ($_wporg_writing_tone == 'sarca') ? 'selected' : ''; ?>>Sarcastic</option>
 						<option value="skept" <?php echo ($_wporg_writing_tone == 'skept') ? 'selected' : ''; ?>>Skeptical</option>
+						<?php
+    		// This "if" block will be auto removed from the Free version.
+    		if ( wpaicg_gacg_fs()->is__premium_only() ) {
+			?>
+						<option value="optim" <?php echo ($_wporg_writing_tone == 'optim') ? 'selected' : ''; ?>>Optimistic</option>
+						<option value="worry" <?php echo ($_wporg_writing_tone == 'worry') ? 'selected' : ''; ?>>Worried</option>
+						<option value="curio" <?php echo ($_wporg_writing_tone == 'curio') ? 'selected' : ''; ?>>Curious</option>
+						<option value="surpr" <?php echo ($_wporg_writing_tone == 'surpr') ? 'selected' : ''; ?>>Surprised</option>
+						<option value="encou" <?php echo ($_wporg_writing_tone == 'encou') ? 'selected' : ''; ?>>Encouraging</option>
+						<option value="disap" <?php echo ($_wporg_writing_tone == 'disap') ? 'selected' : ''; ?>>Disappointed</option>
+						
+						<?php
+						}
+						else { ?>
+							<!-- add text PREMIUM FEATURES -->
+							<option disabled> -- PREMIUM FEATURES -- </option>
+							<option value="optim" disabled <?php echo ($_wporg_writing_tone == 'optim') ? 'selected' : ''; ?>>Optimistic</option>
+							<option value="worry" disabled <?php echo ($_wporg_writing_tone == 'worry') ? 'selected' : ''; ?>>Worried</option>
+							<option value="curio" disabled <?php echo ($_wporg_writing_tone == 'curio') ? 'selected' : ''; ?>>Curious</option>
+							<option value="surpr" disabled <?php echo ($_wporg_writing_tone == 'surpr') ? 'selected' : ''; ?>>Surprised</option>
+							<option value="encou" disabled <?php echo ($_wporg_writing_tone == 'encou') ? 'selected' : ''; ?>>Encouraging</option>
+							<option value="disap" disabled <?php echo ($_wporg_writing_tone == 'disap') ? 'selected' : ''; ?>>Disappointed</option>
+						<?php
+						}
+						?>
+
+							
 					</select>
 				</td>
 			<tr>
