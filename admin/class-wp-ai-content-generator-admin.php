@@ -1,9 +1,7 @@
 <?php
 
-require plugin_dir_path(dirname(__FILE__)) . 'vendor/autoload.php';
-
-use Orhanerday\OpenAi\OpenAi;
-
+require plugin_dir_path( dirname( __FILE__ ) ) . 'vendor/autoload.php';
+use  Orhanerday\OpenAi\OpenAi ;
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -13,7 +11,6 @@ use Orhanerday\OpenAi\OpenAi;
  * @package    Wp_Ai_Content_Generator
  * @subpackage Wp_Ai_Content_Generator/admin
  */
-
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -24,1753 +21,3556 @@ use Orhanerday\OpenAi\OpenAi;
  * @subpackage Wp_Ai_Content_Generator/admin
  * @author     Senol Sahin <senols@gmail.com>
  */
-
-
 class Wp_Ai_Content_Generator_Admin
 {
-
-
-	/**
-	 * The ID of this plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $plugin_name    The ID of this plugin.
-	 */
-	private $plugin_name;
-
-	/**
-	 * The version of this plugin.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $version    The current version of this plugin.
-	 */
-	private $version;
-
-	/**
-	 * Initialize the class and set its properties.
-	 *
-	 * @since    1.0.0
-	 * @param      string    $plugin_name       The name of this plugin.
-	 * @param      string    $version    The version of this plugin.
-	 */
-	public function __construct($plugin_name, $version)
-	{
-
-		$this->plugin_name = $plugin_name;
-		$this->version = $version;
-	}
-
-	/**
-	 * Register the stylesheets for the admin area.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_styles()
-	{
-		wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/wp-ai-content-generator-admin.css', array(), $this->version, 'all');
-	}
-
-	/**
-	 * Register the JavaScript for the admin area.
-	 *
-	 * @since    1.0.0
-	 */
-	public function enqueue_scripts()
-	{
-		wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/wp-ai-content-generator-admin.js', array('jquery'), $this->version, false);
-	}
-
-	
-
-
-	public function wpaicg_load_db_vaule()
-	{
-
-
-		global $wpdb;
-
-		$wpaicgTable 	= $wpdb->prefix . 'wpaicg';
-		$sql 		= sprintf('SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`,  `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"');
-		$column 	= $wpdb->get_row($sql, ARRAY_A);
-
-		$apikey = $column['api_key'];
-		$temperature = floatval($column['temperature']);
-		$max_tokens = intval($column['max_tokens']);
-		$top_p = floatval($column['top_p']);
-		$best_of = intval($column['best_of']);
-		$frequency_penalty = floatval($column['frequency_penalty']);
-		$presence_penalty = floatval($column['presence_penalty']);
-		$img_size = $column['img_size'];
-
-		$open_ai = new OpenAi($apikey);
-
-		$wpai_preview_title = sanitize_text_field($_REQUEST["wpai_preview_title"]);
-		$wpai_number_of_heading = sanitize_text_field($_REQUEST["wpai_number_of_heading"]);
-		$wpai_add_img = intval($_REQUEST["wpai_add_img"]);
-		$wpai_language = sanitize_text_field($_REQUEST["wpai_language"]);
-		$wpai_add_intro = intval($_REQUEST["wpai_add_intro"]);
-		$wpai_add_conclusion = intval($_REQUEST["wpai_add_conclusion"]);
-		$wpai_writing_style = sanitize_text_field($_REQUEST["wpai_writing_style"]);
-		$wpai_writing_tone = sanitize_text_field($_REQUEST["wpai_writing_tone"]);
-		$wpai_keywords = sanitize_text_field($_REQUEST["wpai_keywords"]);
-
-		// if language is not set, set it to english
-		if (empty($wpai_language)) {
-			$wpai_language = "en";
-		}
-
-		// if number of heading is not set, set it to 5
-		if (empty($wpai_number_of_heading)) {
-			$wpai_number_of_heading = 5;
-		}
-
-		// if writing style is not set, set it to descriptive
-		if (empty($wpai_writing_style)) {
-			$wpai_writing_style = "infor";
-		}
-
-		// if writing tone is not set, set it to assertive
-		if (empty($wpai_writing_tone)) {
-			$wpai_writing_tone = "formal";
-		}
-
-		// Analytical, Critical, Evaluative, Journalistic
-		// if writing style is descriptive, set the prompt text
-		if ($wpai_writing_style == "descr") {
-			if ($wpai_language == "en") {
-				$writing_style = "descriptive";
-			} else if ($wpai_language == "de") {
-				$writing_style = "beschreibend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "descriptif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "descriptivo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "descrittivo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "descritivo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "beschrijvend";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "описательный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "記述的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "기술적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "描述性";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "기술적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "deskriptif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "tanımlayıcı";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "वर्णनात्मक";
-			}
-			else {
-				$writing_style = "descriptive";
-			}
-		} else if ($wpai_writing_style == "creat") {
-			if ($wpai_language == "en") {
-				$writing_style = "creative";
-			} else if ($wpai_language == "de") {
-				$writing_style = "kreativ";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "créatif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "creativo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "creativo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "criativo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "creatief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "творческий";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "クリエイティブ";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "창의적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "创造性";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "창의적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "kreatif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "yaratıcı";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "रचनात्मक";
-			}
-			else {
-				$writing_style = "creative";
-			}
-		} else if ($wpai_writing_style == "narra") {
-			if ($wpai_language == "en") {
-				$writing_style = "narrative";
-			} else if ($wpai_language == "de") {
-				$writing_style = "narrativ";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "narratif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "narrativo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "narrativo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "narrativo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "narratief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "рассказ";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "物語";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "이야기";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "叙事";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "이야기";
-			} else if ($wpai_language == "id") {
-				$writing_style = "narratif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "anlatıcı";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "कथा";
-			}
-			
-			else {
-				$writing_style = "narrative";
-			}
-		} else if ($wpai_writing_style == "persu") {
-			if ($wpai_language == "en") {
-				$writing_style = "persuasive";
-			} else if ($wpai_language == "de") {
-				$writing_style = "überzeugend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "persuasif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "persuasivo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "persuasivo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "persuasivo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "overtuigend";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "убеждение";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "説得力のある";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "설득력 있는";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "说服力";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "설득력 있는";
-			} else if ($wpai_language == "id") {
-				$writing_style = "persuasif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "ikna edici";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "प्रेरक";
-			}
-			
-			else {
-				$writing_style = "persuasive";
-			}
-		} else if ($wpai_writing_style == "expos") {
-			if ($wpai_language == "en") {
-				$writing_style = "expository";
-			} else if ($wpai_language == "de") {
-				$writing_style = "erklärend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "exposé";
-			} else if ($wpai_language == "es") {
-				$writing_style = "expositivo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "espositivo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "expositivo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "expositief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "описательный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "説明的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "설명적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "说明性";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "설명적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "eksposisi";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "açıklayıcı";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "व्याख्यात्मक";
-			}
-			
-			else {
-				$writing_style = "expository";
-			}
-		} else if ($wpai_writing_style == "infor") {
-			if ($wpai_language == "en") {
-				$writing_style = "informative";
-			} else if ($wpai_language == "de") {
-				$writing_style = "informierend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "informatif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "informativo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "informativo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "informativo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "informatief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "информативный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "情報";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "정보";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "信息";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "정보";
-			} else if ($wpai_language == "id") {
-				$writing_style = "informasi";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "bilgilendirici";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "सूचनात्मक";
-			}
-			
-			else {
-				$writing_style = "informative";
-			}
-			// add reflective
-		} else if ($wpai_writing_style == "refle") {
-			if ($wpai_language == "en") {
-				$writing_style = "reflective";
-			} else if ($wpai_language == "de") {
-				$writing_style = "reflektierend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "réfléchi";
-			} else if ($wpai_language == "es") {
-				$writing_style = "reflexivo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "reflessivo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "reflexivo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "reflectief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "рефлексивный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "反射的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "반사적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "反射的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "반사적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "reflektif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "yansıtıcı";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "चिंतनशील";
-			}
-			
-			else {
-				$writing_style = "reflective";
-			}
-			// add argumentative
-		} else if ($wpai_writing_style == "argum") {
-			if ($wpai_language == "en") {
-				$writing_style = "argumentative";
-			} else if ($wpai_language == "de") {
-				$writing_style = "argumentativ";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "argumentatif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "argumentativo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "argomentativo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "argumentativo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "argumentatief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "аргументативный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "論争的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "논쟁적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "争论的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "논쟁적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "argumentatif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "tartışmalı";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "विवादात्मक";
-			}
-			
-			else {
-				$writing_style = "argumentative";
-			}
-		}
-		// Analytical
-		else if ($wpai_writing_style == "analy") {
-			if ($wpai_language == "en") {
-				$writing_style = "analytical";
-			} else if ($wpai_language == "de") {
-				$writing_style = "analytisch";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "analytique";
-			} else if ($wpai_language == "es") {
-				$writing_style = "analítico";
-			} else if ($wpai_language == "it") {
-				$writing_style = "analitico";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "analítico";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "analytisch";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "аналитический";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "分析的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "분석적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "分析的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "분석적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "analitis";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "analitik";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "विश्लेषणीय";
-			}
-			
-			else {
-				$writing_style = "analytical";
-			}
-		} 
-		// Critical
-		else if ($wpai_writing_style == "criti") {
-			if ($wpai_language == "en") {
-				$writing_style = "critical";
-			} else if ($wpai_language == "de") {
-				$writing_style = "kritisch";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "critique";
-			} else if ($wpai_language == "es") {
-				$writing_style = "crítico";
-			} else if ($wpai_language == "it") {
-				$writing_style = "critico";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "crítico";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "kritisch";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "критический";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "批判的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "비판적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "批判的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "비판적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "kritikal";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "eleştirel";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "नाजुक";
-			}
-			
-			else {
-				$writing_style = "critical";
-			}
-		}
-		// Evaluative
-		else if ($wpai_writing_style == "evalu") {
-			if ($wpai_language == "en") {
-				$writing_style = "evaluative";
-			} else if ($wpai_language == "de") {
-				$writing_style = "evaluierend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "évaluatif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "evaluativo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "valutativo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "avaliativo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "evaluerend";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "оценочный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "評価的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "평가적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "评价的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "평가적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "evaluatif";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "değerlendirici";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "मूल्यांकन करनेवाला";
-			}
-			
-			else {
-				$writing_style = "evaluative";
-			}
-		}
-		// Journalistic
-		else if ($wpai_writing_style == "journ") {
-			if ($wpai_language == "en") {
-				$writing_style = "journalistic";
-			} else if ($wpai_language == "de") {
-				$writing_style = "journalistisch";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "journalistique";
-			} else if ($wpai_language == "es") {
-				$writing_style = "periodístico";
-			} else if ($wpai_language == "it") {
-				$writing_style = "giornalistico";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "jornalístico";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "journalistiek";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "журналистский";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "ジャーナリスト";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "저널리스트";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "记者";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "저널리스트";
-			} else if ($wpai_language == "id") {
-				$writing_style = "jurnalistik";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "gazeteci";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "पत्रकारी";
-			}
-			
-			else {
-				$writing_style = "journalistic";
-			}
-		}
-		// Technical
-		else if ($wpai_writing_style == "techn") {
-			if ($wpai_language == "en") {
-				$writing_style = "technical";
-			} else if ($wpai_language == "de") {
-				$writing_style = "technisch";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "technique";
-			} else if ($wpai_language == "es") {
-				$writing_style = "técnico";
-			} else if ($wpai_language == "it") {
-				$writing_style = "tecnico";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "técnico";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "technisch";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "технический";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "技術的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "기술적인";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "技术的";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "기술적인";
-			} else if ($wpai_language == "id") {
-				$writing_style = "teknis";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "teknik";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "तकनीकी";
-			}
-			else {
-				$writing_style = "technical";
-			}
-		}
-		// Report
-		else if ($wpai_writing_style == "repor") {
-			if ($wpai_language == "en") {
-				$writing_style = "report";
-			} else if ($wpai_language == "de") {
-				$writing_style = "Bericht";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "rapport";
-			} else if ($wpai_language == "es") {
-				$writing_style = "informe";
-			} else if ($wpai_language == "it") {
-				$writing_style = "rapporto";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "relatório";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "verslag";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "отчет";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "報告";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "보고서";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "报告";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "보고서";
-			} else if ($wpai_language == "id") {
-				$writing_style = "laporan";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "rapor";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "रिपोर्ट";
-			}
-			else {
-				$writing_style = "report";
-			}
-		}
-		// Research
-		else if ($wpai_writing_style == "resea") {
-			if ($wpai_language == "en") {
-				$writing_style = "research";
-			} else if ($wpai_language == "de") {
-				$writing_style = "Forschung";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "recherche";
-			} else if ($wpai_language == "es") {
-				$writing_style = "investigación";
-			} else if ($wpai_language == "it") {
-				$writing_style = "ricerca";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "pesquisa";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "onderzoek";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "исследование";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "研究";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "연구";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "研究";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "연구";
-			} else if ($wpai_language == "id") {
-				$writing_style = "penelitian";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "araştırma";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "अनुसंधान";
-			}
-			else {
-				$writing_style = "research";
-			}
-		}
-		
-		else {
-			// informative
-			if ($wpai_language == "en") {
-				$writing_style = "informative";
-			} else if ($wpai_language == "de") {
-				$writing_style = "informierend";
-			} else if ($wpai_language == "fr") {
-				$writing_style = "informatif";
-			} else if ($wpai_language == "es") {
-				$writing_style = "informativo";
-			} else if ($wpai_language == "it") {
-				$writing_style = "informativo";
-			} else if ($wpai_language == "pt") {
-				$writing_style = "informativo";
-			} else if ($wpai_language == "nl") {
-				$writing_style = "informatief";
-			} else if ($wpai_language == "ru") {
-				$writing_style = "информативный";
-			} else if ($wpai_language == "ja") {
-				$writing_style = "情報";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "정보";
-			} else if ($wpai_language == "zh") {
-				$writing_style = "信息";
-			} else if ($wpai_language == "ko") {
-				$writing_style = "정보";
-			} else if ($wpai_language == "id") {
-				$writing_style = "informasi";
-			} 
-			else if ($wpai_language == "tr") {
-				$writing_style = "bilgilendirici";
-			}
-			else if ($wpai_language == "hi") {
-				$writing_style = "सूचनात्मक";
-			}
-			
-			else {
-				$writing_style = "informative";
-			}
-		}
-
-		// Optimistic, Worried, Curious, Surprised, Encouraging, Disappointed
-
-		if ($wpai_writing_tone == "asser") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: assertive";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: asertivo";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: assertif";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: durchsetzungsfähig";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: assertivo";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: assertivo";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: assertief";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: утвердительная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 自信を持って";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 自信";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 자신감";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: asertif";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: iddialı";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: मुखर";
-			}
-			else {
-				$tone_text = "Writing tone: assertive";
-			}
-		} else if ($wpai_writing_tone == "cheer") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: cheerful";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: alegre";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: joyeux";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: fröhlich";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: allegro";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: alegre";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: vrolijk";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: веселая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 楽しい";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 欢乐";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 기쁨";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: ceria";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: neşeli";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: हर्षित";
-			}
-			else {
-				$tone_text = "Writing tone: cheerful";
-			}
-		} else if ($wpai_writing_tone == "humor") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: humorous";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: humorístico";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: humoristique";
-			}
-			else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: humorvoll";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: umoristico";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: humorístico";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: humoristisch";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: юмористическая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: ユーモア";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 幽默";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 유머";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: humoris";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: komik";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: विनोदी";
-			}
-			else {
-				$tone_text = "Writing tone: humorous";
-			}
-		} else if ($wpai_writing_tone == "inspi") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: inspirational";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: inspirador";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: inspirant";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: inspirierend";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: ispiratore";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: inspirador";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: inspirerend";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: вдохновляющая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 活気ある";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 激励";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 영감";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: inspiratif";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: ilham verici";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: प्रेरणादायक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: inspirational";
-			}
-		} else if ($wpai_writing_tone == "sarca") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: sarcastic";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: sarcástico";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: sarcastique";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: sarkastisch";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: sarcastico";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: sarcástico";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: sarcastisch";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: саркастическая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 皮肉";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 讽刺";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 비꼬는";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: sarkastis";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: sarkastik";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: व्यंग्यात्मक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: sarcastic";
-			}
-		} else if ($wpai_writing_tone == "informal") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: informal";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: informal";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: informel";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: informell";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: informale";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: informal";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: informeel";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: неформальная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 非公式";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 非正式";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 비공식";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: tidak resmi";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: resmi olmayan";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: अनौपचारिक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: informal";
-			}
-		} 
-		else if ($wpai_writing_tone == "neutr") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: neutral";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: neutral";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: neutre";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: neutral";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: neutrale";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: neutro";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: neutraal";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: нейтральная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 中立";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 中性";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 중립";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: netral";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: nötr";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "राइटिंग टोन: न्यूट्रल";
-			}
-			else {
-				$tone_text = "Writing tone: neutral";
-			}
-		}
-		else if ($wpai_writing_tone == "formal") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: formal";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: formal";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: formel";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: formell";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: formale";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: formal";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: formeel";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: формальная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 正式";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 正式";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 공식";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: resmi";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: resmi";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: औपचारिक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: formal";
-			}
-		}
-		// skeptical
-		else if ($wpai_writing_tone == "skept") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: skeptical";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: escéptico";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: sceptique";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: skeptisch";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: scettico";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: cético";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: sceptisch";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: скептическая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 思いやりのない";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 怀疑";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 의심";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: skeptis";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: şüpheci";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: संदेहवादी";
-			}
-			
-			else {
-				$tone_text = "Writing tone: skeptical";
-			}
-		}
-		// Optimistic
-		else if ($wpai_writing_tone == "optim") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: optimistic";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: optimista";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: optimiste";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: optimistisch";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: ottimista";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: otimista";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: optimistisch";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: оптимистичная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 楽観的";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 乐观";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 낙관적";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: optimis";
-			} 
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: umutlu";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: उम्मीदवादी";
-			}
-			
-			else {
-				$tone_text = "Writing tone: optimistic";
-			}
-		}
-		// Worried
-		else if ($wpai_writing_tone == "worry") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: worried";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: preocupado";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: inquiet";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: besorgt";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: preoccupato";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: preocupado";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: bezorgd";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: беспокойная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 心配";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 忧虑";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 걱정";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: khawatir";
-			}
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: endişeli";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: चिंतित";
-			}
-			
-			else {
-				$tone_text = "Writing tone: worried";
-			}
-		}
-		// Curious
-		else if ($wpai_writing_tone == "curio") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: curious";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: curioso";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: curieux";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: neugierig";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: curioso";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: curioso";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: nieuwsgierig";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: любопытная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 好奇心旺盛";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 好奇心旺盛";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 호기심 많은";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: penasaran";
-			}
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: meraklı";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: उत्सुक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: curious";
-			}
-		}
-		// Surprised
-		else if ($wpai_writing_tone == "surpr") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: surprised";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: sorprendido";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: surpris";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: überrascht";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: sorpreso";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: surpreso";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: verrast";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: удивлённая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 驚いた";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 惊讶";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 놀란";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: terkejut";
-			}
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: şaşırmış";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: अच्छा नहीं लगा";
-			}
-			
-			else {
-				$tone_text = "Writing tone: surprised"; 
-			}
-		}
-		// Encouraging
-		else if ($wpai_writing_tone == "encou") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: encouraging";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: alentador";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: encourageant";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: ermutigend";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: incoraggiante";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: encorajador";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: aanmoedigend";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: поддерживающая";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 勇気づける";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 鼓励";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 격려하는";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: menggalakkan";
-			}
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: cesaretlendirici";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: प्रेरणादायक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: encouraging"; 
-			}
-		}
-		// Disappointed
-		else if ($wpai_writing_tone == "disap") {
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: disappointed";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: decepcionado";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: déçu";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: enttäuscht";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: deluso";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: desapontado";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: teleurgesteld";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: расстроенная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 気の毒";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 失望";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 실망한";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: kecewa";
-			}
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: hayal kırıklığına uğramış";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: निराशा";
-			}
-			
-			else {
-				$tone_text = "Writing tone: disappointed"; 
-			}
-		}
-		else {
-			// formal
-			if ($wpai_language == "en") {
-				$tone_text = "Writing tone: formal";
-			} else if ($wpai_language == "es") {
-				$tone_text = "Tono de escritura: formal";
-			} else if ($wpai_language == "fr") {
-				$tone_text = "Ton d'écriture: formel";
-			} else if ($wpai_language == "de") {
-				$tone_text = "Schreibton: formell";
-			} else if ($wpai_language == "it") {
-				$tone_text = "Tono di scrittura: formale";
-			} else if ($wpai_language == "pt") {
-				$tone_text = "Tom de escrita: formal";
-			} else if ($wpai_language == "nl") {
-				$tone_text = "Schrijftoon: formeel";
-			} else if ($wpai_language == "ru") {
-				$tone_text = "Тональность текста: формальная";
-			} else if ($wpai_language == "ja") {
-				$tone_text = "文章の雰囲気: 正式";
-			} else if ($wpai_language == "zh") {
-				$tone_text = "写作氛围: 正式";
-			} else if ($wpai_language == "ko") {
-				$tone_text = "글의 분위기: 공식";
-			} else if ($wpai_language == "id") {
-				$tone_text = "Tingkah laku menulis: resmi";
-			}
-			else if ($wpai_language == "tr") {
-				$tone_text = "Yazım tonu: resmi";
-			}
-			else if ($wpai_language == "hi") {
-				$tone_text = "लेखन स्वर: औपचारिक";
-			}
-			
-			else {
-				$tone_text = "Writing tone: formal";
-			}
-		}
-
-		
-		// if language is english, set the prompt text
-		if ($wpai_language == "en") {
-			$prompt_text = " blog topics about ";
-			$intro_text = "Write an introduction about ";
-			$conclusion_text = "Write a conclusion about ";
-			$introduction = "Introduction";
-			$conclusion = "Conclusion";
-			$style_text = "Writing style: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Keywords: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "de") {
-			$prompt_text = " blog-Themen über ";
-			$intro_text = "Schreiben Sie eine Einführung über ";
-			$conclusion_text = "Schreiben Sie ein Fazit über ";
-			$introduction = "Einführung";
-			$conclusion = "Fazit";
-			$style_text = "Schreibstil: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Schlüsselwörter: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "fr") {
-			$prompt_text = " sujets de blog sur ";
-			$intro_text = "Écrivez une introduction sur ";
-			$conclusion_text = "Écrivez une conclusion sur ";
-			$introduction = "Introduction";
-			$conclusion = "Conclusion";
-			$style_text = "Style d'écriture: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Mots clés: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "es") {
-			$prompt_text = " temas de blog sobre ";
-			$intro_text = "Escribe una introducción sobre ";
-			$conclusion_text = "Escribe una conclusión sobre ";
-			$introduction = "Introducción";
-			$conclusion = "Conclusión";
-			$style_text = "Estilo de escritura: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Palabras clave: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "it") {
-			$prompt_text = " argomenti di blog su ";
-			$intro_text = "Scrivi un'introduzione su ";
-			$conclusion_text = "Scrivi una conclusione su ";
-			$introduction = "Introduzione";
-			$conclusion = "Conclusione";
-			$style_text = "Stile di scrittura: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Parole chiave: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "pt") {
-			$prompt_text = " tópicos de blog sobre ";
-			$intro_text = "Escreva uma introdução sobre ";
-			$conclusion_text = "Escreva uma conclusão sobre ";
-			$introduction = "Introdução";
-			$conclusion = "Conclusão";
-			$style_text = "Estilo de escrita: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Palavras-chave: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "nl") {
-			$prompt_text = " blogonderwerpen over ";
-			$intro_text = "Schrijf een inleiding over ";
-			$conclusion_text = "Schrijf een conclusie over ";
-			$introduction = "Inleiding";
-			$conclusion = "Conclusie";
-			$style_text = "Schrijfstijl: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Trefwoorden: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "ru") {
-			$prompt_text = "Перечислите ";
-			$prompt_last = " идей блога о ";
-			$intro_text = "Напишите введение о ";
-			$conclusion_text = "Напишите заключение о ";
-			$introduction = "Введение";
-			$conclusion = "Заключение";
-			$style_text = "Стиль написания: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Ключевые слова: " . $wpai_keywords . ".";
-				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "ja") {
-			$prompt_text = " に関するブログのアイデアを ";
-			$prompt_last = " つ挙げてください";
-			$intro_text = " について紹介文を書く";
-			$conclusion_text = " についての結論を書く";
-			$introduction = "序章";
-			$conclusion = "結論";
-			$style_text = "書き方: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . ".";
-			} else {
-				$keyword_text = ". キーワード: " . $wpai_keywords . ".";
-				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $keyword_text;
-			}
-			$myintro = $wpai_preview_title . $intro_text;
-			$myconclusion = $wpai_preview_title . $conclusion_text;
-		} else if ($wpai_language == "zh") {
-			$prompt_text = " 关于 ";
-			$of_text = " 的 ";
-			$piece_text = " 个博客创意";
-			$intro_text = "写一篇关于 ";
-			$intro_last = " 的介绍";
-			$conclusion_text = "写一篇关于 ";
-			$conclusion_last = " 的结论";
-			$introduction = "介绍";
-			$conclusion = "结论";
-			$style_text = "写作风格: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = $prompt_text . $wpai_preview_title . $of_text . strval($wpai_number_of_heading) . $piece_text . ".";
-			} else {
-				$keyword_text = ". 关键字: " . $wpai_keywords . ".";
-				$myprompt = $prompt_text . $wpai_preview_title . $of_text . strval($wpai_number_of_heading) . $piece_text . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title . $intro_last;
-			$myconclusion = $conclusion_text . $wpai_preview_title . $conclusion_last;
-		} else if ($wpai_language == "ko") {
-			$prompt_text = " 다음과 관련된 ";
-			$prompt_last = "가지 블로그 아이디어: ";
-			$intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
-			$conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
-			$introduction = "소개";
-			$conclusion = "결론";
-			$style_text = "작성 스타일: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". 키워드: " . $wpai_keywords . ".";
-				$myprompt = $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} else if ($wpai_language == "id") {
-			$prompt_text = " topik blog tentang ";
-			$intro_text = "Tulis pengantar tentang ";
-			$conclusion_text = "Tulis kesimpulan tentang ";
-			$introduction = "Pengantar";
-			$conclusion = "Kesimpulan";
-			$style_text = "Gaya penulisan: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Kata kunci: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} 
-		else if ($wpai_language == "tr") {
-			$prompt_text = " hakkında ";
-			$prompt_last = " blog başlığı listele.";
-			$intro_text = " ile ilgili bir giriş yazısı yaz.";
-			$conclusion_text = " ile ilgili bir sonuç yazısı yaz.";
-			$introduction = "Giriş";
-			$conclusion = "Sonuç";
-			$style_text = "Yazı stili: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . ".";
-			} else {
-				$keyword_text = ". Anahtar kelimeler: " . $wpai_keywords . ".";
-				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $keyword_text;
-			}
-			$myintro = $wpai_preview_title . $intro_text;
-			$myconclusion = $wpai_preview_title . $conclusion_text;
-		}
-		else if ($wpai_language == "hi") {
-			$prompt_text = " के बारे में ";
-			$prompt_last = " ब्लॉग विषय सूचीबद्ध करें.";
-			$intro_text = "का परिचय लिखिए ";
-			$conclusion_text = "के बारे में निष्कर्ष लिखिए ";
-			$introduction = "प्रस्तावना";
-			$conclusion = "निष्कर्ष";
-			$style_text = "लेखन शैली: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . ".";
-			} else {
-				$keyword_text = ". कीवर्ड: " . $wpai_keywords . ".";
-				$myprompt = $wpai_preview_title . $prompt_text . strval($wpai_number_of_heading) . $prompt_last . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		} 
-		
-		else {
-			$prompt_text = " blog topics about ";
-			$intro_text = "Write an introduction about ";
-			$conclusion_text = "Write a conclusion about ";
-			$introduction = "Introduction";
-			$conclusion = "Conclusion";
-			$style_text = "Writing style: " . $writing_style . ".";
-			if (empty($wpai_keywords)) {
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . ".";
-			} else {
-				$keyword_text = ". Keywords: " . $wpai_keywords . ".";
-				$myprompt = strval($wpai_number_of_heading) . $prompt_text . $wpai_preview_title . $keyword_text;
-			}
-			$myintro = $intro_text . $wpai_preview_title;
-			$myconclusion = $conclusion_text . $wpai_preview_title;
-		}
-
-		// echo esc_html($myprompt);
-		// echo esc_html($myintro);
-		// echo esc_html($myconclusion);
-		// echo esc_html($style_text);
-		// echo esc_html($tone_text);
-		// // echo keywords
-		// echo esc_html($keywords_text);
-
-		$complete = $open_ai->completion([
-			'model' => 'text-davinci-003',
-			'prompt' => $myprompt,
-			'temperature' => $temperature,
-			'max_tokens' => $max_tokens,
-			'frequency_penalty' => $frequency_penalty,
-			'presence_penalty' => $presence_penalty,
-			'top_p' => $top_p,
-			'best_of' => $best_of
-		]);
-
-		$complete = json_decode($complete);
-
-		// we need to catch the error here
-		if (isset($complete->error)) {
-			$complete = $complete->error->message;
-			// exit
-			echo esc_html($complete);
-			exit;
-		} else {
-			$complete = $complete->choices[0]->text;
-		}
-
-		// trim the text
-		$complete = trim($complete);
-
-		$mylist = array();
-
-		$mylist = preg_split("/\r\n|\n|\r/", $complete);
-
-		// delete 1. 2. 3. etc from beginning of the line
-		$mylist = preg_replace('/^\d+\.\s/', '', $mylist);
-
-		$allresults = "";
-
-		foreach ($mylist as $key => $value) {
-			$withstyle = $value . '. ' . $style_text . ', ' . $tone_text . '.';
-			$complete = $open_ai->completion([
-				'model' => 'text-davinci-003',
-				'prompt' => $withstyle,
-				'temperature' => $temperature,
-				'max_tokens' => $max_tokens,
-				'frequency_penalty' => $frequency_penalty,
-				'presence_penalty' => $presence_penalty,
-				'top_p' => $top_p,
-				'best_of' => $best_of
-			]);
-
-			$complete = json_decode($complete);
-
-			$complete = $complete->choices[0]->text;
-
-			// trim the text
-			$complete = trim($complete);
-
-			$result = "<h1>" . $value . "</h1>" . $complete;
-
-			$allresults = $allresults . $result;
-		}
-
-		//if myintro is not empty,calls the openai api
-		if ($wpai_add_intro == "1") {
-			$completeintro = $open_ai->completion([
-				'model' => 'text-davinci-003',
-				'prompt' => $myintro,
-				'temperature' => $temperature,
-				'max_tokens' => $max_tokens,
-				'frequency_penalty' => $frequency_penalty,
-				'presence_penalty' => $presence_penalty,
-				'top_p' => $top_p,
-				'best_of' => $best_of
-			]);
-
-			$completeintro = json_decode($completeintro);
-
-			// we need to catch the error here
-			if (isset($completeintro->error)) {
-				$completeintro = $completeintro->error->message;
-				// exit
-				echo esc_html($completeintro);
-				exit;
-			} else {
-				$completeintro = $completeintro->choices[0]->text;
-				// trim the text
-				$completeintro = trim($completeintro);
-				// add <h1>Introuction</h1> to the beginning of the text
-				$completeintro = "<h1>" . $introduction . "</h1>" . $completeintro;
-				// add intro to the beginning of the text
-				$allresults = $completeintro . $allresults;
-			}
-		}
-
-		//if myconclusion is not empty,calls the openai api
-		if ($wpai_add_conclusion == "1") {
-			$completeconclusion = $open_ai->completion([
-				'model' => 'text-davinci-003',
-				'prompt' => $myconclusion,
-				'temperature' => $temperature,
-				'max_tokens' => $max_tokens,
-				'frequency_penalty' => $frequency_penalty,
-				'presence_penalty' => $presence_penalty,
-				'top_p' => $top_p,
-				'best_of' => $best_of
-			]);
-
-			$completeconclusion = json_decode($completeconclusion);
-
-			// we need to catch the error here
-			if (isset($completeconclusion->error)) {
-				$completeconclusion = $completeconclusion->error->message;
-				// exit
-				echo esc_html($completeconclusion);
-				exit;
-			} else {
-				$completeconclusion = $completeconclusion->choices[0]->text;
-				// trim the text
-				$completeconclusion = trim($completeconclusion);
-				// add <h1>Conclusion</h1> to the beginning of the text
-				$completeconclusion = "<h1>" . $conclusion . "</h1>" . $completeconclusion;
-				// add intro to the beginning of the text
-				$allresults = $allresults . $completeconclusion;
-			}
-		}
-
-		// if add image is checked then we should send api request to get image
-		if ($wpai_add_img == "1") {
-			$imgresult = $open_ai->image([
-				"prompt" => $wpai_preview_title,
-				"n" => 1,
-				"size" => $img_size,
-				"response_format" => "url",
-			]);
-
-
-			// we need to get url from above string.
-			$imgresult = json_decode($imgresult);
-			$imgresult = $imgresult->data[0]->url;
-
-			$imgresult = "<img src='" . $imgresult . "' alt='" . $wpai_preview_title . "' />";
-
-			// get half of wpai_number_of_heading and insert image in the middle
-			$half = intval($wpai_number_of_heading) / 2;
-			$half = round($half);
-			$half = $half - 1;
-
-			$allresults = explode("</h1>", $allresults);
-
-			$allresults[$half] = $allresults[$half] . $imgresult;
-
-			$allresults = implode("</h1>", $allresults);
-
-			print_r($allresults);
-			die();
-		} else {
-			print_r($allresults);
-			die();
-		}
-	}
-
-	function wpaicg_load_db_vaule_js()
-	{
-
-		global $post;
-?>
+    /**
+     * The ID of this plugin.
+     *
+     * @since    1.0.0
+     * @access   private
+     * @var      string    $plugin_name    The ID of this plugin.
+     */
+    private  $plugin_name ;
+    /**
+     * The version of this plugin.
+     *
+     * @since    1.0.0
+     * @access   private
+     * @var      string    $version    The current version of this plugin.
+     */
+    private  $version ;
+    /**
+     * Initialize the class and set its properties.
+     *
+     * @since    1.0.0
+     * @param      string    $plugin_name       The name of this plugin.
+     * @param      string    $version    The version of this plugin.
+     */
+    public function __construct( $plugin_name, $version )
+    {
+        $this->plugin_name = $plugin_name;
+        $this->version = $version;
+    }
+    
+    /**
+     * Register the stylesheets for the admin area.
+     *
+     * @since    1.0.0
+     */
+    public function enqueue_styles()
+    {
+        wp_enqueue_style(
+            $this->plugin_name,
+            plugin_dir_url( __FILE__ ) . 'css/wp-ai-content-generator-admin.css',
+            array(),
+            $this->version,
+            'all'
+        );
+    }
+    
+    /**
+     * Register the JavaScript for the admin area.
+     *
+     * @since    1.0.0
+     */
+    public function enqueue_scripts()
+    {
+        wp_enqueue_script(
+            $this->plugin_name,
+            plugin_dir_url( __FILE__ ) . 'js/wp-ai-content-generator-admin.js',
+            array( 'jquery' ),
+            $this->version,
+            false
+        );
+    }
+    
+    public function wpaicg_load_db_vaule()
+    {
+        global  $wpdb ;
+        $wpaicgTable = $wpdb->prefix . 'wpaicg';
+        $sql = sprintf( 'SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`,  `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
+        $column = $wpdb->get_row( $sql, ARRAY_A );
+        $apikey = $column['api_key'];
+        $temperature = floatval( $column['temperature'] );
+        $max_tokens = intval( $column['max_tokens'] );
+        $top_p = floatval( $column['top_p'] );
+        $best_of = intval( $column['best_of'] );
+        $frequency_penalty = floatval( $column['frequency_penalty'] );
+        $presence_penalty = floatval( $column['presence_penalty'] );
+        $img_size = $column['img_size'];
+        $open_ai = new OpenAi( $apikey );
+        $wpai_preview_title = sanitize_text_field( $_REQUEST["wpai_preview_title"] );
+        $wpai_number_of_heading = sanitize_text_field( $_REQUEST["wpai_number_of_heading"] );
+        $wpai_add_img = intval( $_REQUEST["wpai_add_img"] );
+        $wpai_language = sanitize_text_field( $_REQUEST["wpai_language"] );
+        $wpai_add_intro = intval( $_REQUEST["wpai_add_intro"] );
+        $wpai_add_conclusion = intval( $_REQUEST["wpai_add_conclusion"] );
+        $wpai_writing_style = sanitize_text_field( $_REQUEST["wpai_writing_style"] );
+        $wpai_writing_tone = sanitize_text_field( $_REQUEST["wpai_writing_tone"] );
+        $wpai_keywords = sanitize_text_field( $_REQUEST["wpai_keywords"] );
+        // if language is not set, set it to english
+        if ( empty($wpai_language) ) {
+            $wpai_language = "en";
+        }
+        // if number of heading is not set, set it to 5
+        if ( empty($wpai_number_of_heading) ) {
+            $wpai_number_of_heading = 5;
+        }
+        // if writing style is not set, set it to descriptive
+        if ( empty($wpai_writing_style) ) {
+            $wpai_writing_style = "infor";
+        }
+        // if writing tone is not set, set it to assertive
+        if ( empty($wpai_writing_tone) ) {
+            $wpai_writing_tone = "formal";
+        }
+        // Analytical, Critical, Evaluative, Journalistic
+        // if writing style is descriptive, set the prompt text
+        
+        if ( $wpai_writing_style == "descr" ) {
+            
+            if ( $wpai_language == "en" ) {
+                $writing_style = "descriptive";
+            } else {
+                
+                if ( $wpai_language == "de" ) {
+                    $writing_style = "beschreibend";
+                } else {
+                    
+                    if ( $wpai_language == "fr" ) {
+                        $writing_style = "descriptif";
+                    } else {
+                        
+                        if ( $wpai_language == "es" ) {
+                            $writing_style = "descriptivo";
+                        } else {
+                            
+                            if ( $wpai_language == "it" ) {
+                                $writing_style = "descrittivo";
+                            } else {
+                                
+                                if ( $wpai_language == "pt" ) {
+                                    $writing_style = "descritivo";
+                                } else {
+                                    
+                                    if ( $wpai_language == "nl" ) {
+                                        $writing_style = "beschrijvend";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "ru" ) {
+                                            $writing_style = "описательный";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "ja" ) {
+                                                $writing_style = "記述的";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "ko" ) {
+                                                    $writing_style = "기술적인";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "zh" ) {
+                                                        $writing_style = "描述性";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ko" ) {
+                                                            $writing_style = "기술적인";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "id" ) {
+                                                                $writing_style = "deskriptif";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "tr" ) {
+                                                                    $writing_style = "tanımlayıcı";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "hi" ) {
+                                                                        $writing_style = "वर्णनात्मक";
+                                                                    } else {
+                                                                        $writing_style = "descriptive";
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            }
+        
+        } else {
+            
+            if ( $wpai_writing_style == "creat" ) {
+                
+                if ( $wpai_language == "en" ) {
+                    $writing_style = "creative";
+                } else {
+                    
+                    if ( $wpai_language == "de" ) {
+                        $writing_style = "kreativ";
+                    } else {
+                        
+                        if ( $wpai_language == "fr" ) {
+                            $writing_style = "créatif";
+                        } else {
+                            
+                            if ( $wpai_language == "es" ) {
+                                $writing_style = "creativo";
+                            } else {
+                                
+                                if ( $wpai_language == "it" ) {
+                                    $writing_style = "creativo";
+                                } else {
+                                    
+                                    if ( $wpai_language == "pt" ) {
+                                        $writing_style = "criativo";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "nl" ) {
+                                            $writing_style = "creatief";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "ru" ) {
+                                                $writing_style = "творческий";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "ja" ) {
+                                                    $writing_style = "クリエイティブ";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "ko" ) {
+                                                        $writing_style = "창의적인";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "zh" ) {
+                                                            $writing_style = "创造性";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ko" ) {
+                                                                $writing_style = "창의적인";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "id" ) {
+                                                                    $writing_style = "kreatif";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "tr" ) {
+                                                                        $writing_style = "yaratıcı";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "hi" ) {
+                                                                            $writing_style = "रचनात्मक";
+                                                                        } else {
+                                                                            $writing_style = "creative";
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            } else {
+                
+                if ( $wpai_writing_style == "narra" ) {
+                    
+                    if ( $wpai_language == "en" ) {
+                        $writing_style = "narrative";
+                    } else {
+                        
+                        if ( $wpai_language == "de" ) {
+                            $writing_style = "narrativ";
+                        } else {
+                            
+                            if ( $wpai_language == "fr" ) {
+                                $writing_style = "narratif";
+                            } else {
+                                
+                                if ( $wpai_language == "es" ) {
+                                    $writing_style = "narrativo";
+                                } else {
+                                    
+                                    if ( $wpai_language == "it" ) {
+                                        $writing_style = "narrativo";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "pt" ) {
+                                            $writing_style = "narrativo";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "nl" ) {
+                                                $writing_style = "narratief";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "ru" ) {
+                                                    $writing_style = "рассказ";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "ja" ) {
+                                                        $writing_style = "物語";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ko" ) {
+                                                            $writing_style = "이야기";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "zh" ) {
+                                                                $writing_style = "叙事";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ko" ) {
+                                                                    $writing_style = "이야기";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "id" ) {
+                                                                        $writing_style = "narratif";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "tr" ) {
+                                                                            $writing_style = "anlatıcı";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "hi" ) {
+                                                                                $writing_style = "कथा";
+                                                                            } else {
+                                                                                $writing_style = "narrative";
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                } else {
+                    
+                    if ( $wpai_writing_style == "persu" ) {
+                        
+                        if ( $wpai_language == "en" ) {
+                            $writing_style = "persuasive";
+                        } else {
+                            
+                            if ( $wpai_language == "de" ) {
+                                $writing_style = "überzeugend";
+                            } else {
+                                
+                                if ( $wpai_language == "fr" ) {
+                                    $writing_style = "persuasif";
+                                } else {
+                                    
+                                    if ( $wpai_language == "es" ) {
+                                        $writing_style = "persuasivo";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "it" ) {
+                                            $writing_style = "persuasivo";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "pt" ) {
+                                                $writing_style = "persuasivo";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "nl" ) {
+                                                    $writing_style = "overtuigend";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "ru" ) {
+                                                        $writing_style = "убеждение";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ja" ) {
+                                                            $writing_style = "説得力のある";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ko" ) {
+                                                                $writing_style = "설득력 있는";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "zh" ) {
+                                                                    $writing_style = "说服力";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ko" ) {
+                                                                        $writing_style = "설득력 있는";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "id" ) {
+                                                                            $writing_style = "persuasif";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "tr" ) {
+                                                                                $writing_style = "ikna edici";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "hi" ) {
+                                                                                    $writing_style = "प्रेरक";
+                                                                                } else {
+                                                                                    $writing_style = "persuasive";
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    } else {
+                        
+                        if ( $wpai_writing_style == "expos" ) {
+                            
+                            if ( $wpai_language == "en" ) {
+                                $writing_style = "expository";
+                            } else {
+                                
+                                if ( $wpai_language == "de" ) {
+                                    $writing_style = "erklärend";
+                                } else {
+                                    
+                                    if ( $wpai_language == "fr" ) {
+                                        $writing_style = "exposé";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "es" ) {
+                                            $writing_style = "expositivo";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "it" ) {
+                                                $writing_style = "espositivo";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "pt" ) {
+                                                    $writing_style = "expositivo";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "nl" ) {
+                                                        $writing_style = "expositief";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ru" ) {
+                                                            $writing_style = "описательный";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ja" ) {
+                                                                $writing_style = "説明的";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ko" ) {
+                                                                    $writing_style = "설명적인";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "zh" ) {
+                                                                        $writing_style = "说明性";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ko" ) {
+                                                                            $writing_style = "설명적인";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "id" ) {
+                                                                                $writing_style = "eksposisi";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "tr" ) {
+                                                                                    $writing_style = "açıklayıcı";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "hi" ) {
+                                                                                        $writing_style = "व्याख्यात्मक";
+                                                                                    } else {
+                                                                                        $writing_style = "expository";
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        } else {
+                            
+                            if ( $wpai_writing_style == "infor" ) {
+                                
+                                if ( $wpai_language == "en" ) {
+                                    $writing_style = "informative";
+                                } else {
+                                    
+                                    if ( $wpai_language == "de" ) {
+                                        $writing_style = "informierend";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "fr" ) {
+                                            $writing_style = "informatif";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "es" ) {
+                                                $writing_style = "informativo";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "it" ) {
+                                                    $writing_style = "informativo";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "pt" ) {
+                                                        $writing_style = "informativo";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "nl" ) {
+                                                            $writing_style = "informatief";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ru" ) {
+                                                                $writing_style = "информативный";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ja" ) {
+                                                                    $writing_style = "情報";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ko" ) {
+                                                                        $writing_style = "정보";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "zh" ) {
+                                                                            $writing_style = "信息";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ko" ) {
+                                                                                $writing_style = "정보";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "id" ) {
+                                                                                    $writing_style = "informasi";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                        $writing_style = "bilgilendirici";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                            $writing_style = "सूचनात्मक";
+                                                                                        } else {
+                                                                                            $writing_style = "informative";
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                                
+                                // add reflective
+                            } else {
+                                
+                                if ( $wpai_writing_style == "refle" ) {
+                                    
+                                    if ( $wpai_language == "en" ) {
+                                        $writing_style = "reflective";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "de" ) {
+                                            $writing_style = "reflektierend";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "fr" ) {
+                                                $writing_style = "réfléchi";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "es" ) {
+                                                    $writing_style = "reflexivo";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "it" ) {
+                                                        $writing_style = "reflessivo";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "pt" ) {
+                                                            $writing_style = "reflexivo";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "nl" ) {
+                                                                $writing_style = "reflectief";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ru" ) {
+                                                                    $writing_style = "рефлексивный";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ja" ) {
+                                                                        $writing_style = "反射的";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ko" ) {
+                                                                            $writing_style = "반사적인";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "zh" ) {
+                                                                                $writing_style = "反射的";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ko" ) {
+                                                                                    $writing_style = "반사적인";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "id" ) {
+                                                                                        $writing_style = "reflektif";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                            $writing_style = "yansıtıcı";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                $writing_style = "चिंतनशील";
+                                                                                            } else {
+                                                                                                $writing_style = "reflective";
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                    
+                                    // add argumentative
+                                } else {
+                                    
+                                    if ( $wpai_writing_style == "argum" ) {
+                                        
+                                        if ( $wpai_language == "en" ) {
+                                            $writing_style = "argumentative";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "de" ) {
+                                                $writing_style = "argumentativ";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "fr" ) {
+                                                    $writing_style = "argumentatif";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "es" ) {
+                                                        $writing_style = "argumentativo";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "it" ) {
+                                                            $writing_style = "argomentativo";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "pt" ) {
+                                                                $writing_style = "argumentativo";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "nl" ) {
+                                                                    $writing_style = "argumentatief";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ru" ) {
+                                                                        $writing_style = "аргументативный";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ja" ) {
+                                                                            $writing_style = "論争的";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ko" ) {
+                                                                                $writing_style = "논쟁적인";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "zh" ) {
+                                                                                    $writing_style = "争论的";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                        $writing_style = "논쟁적인";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "id" ) {
+                                                                                            $writing_style = "argumentatif";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "tr" ) {
+                                                                                                $writing_style = "tartışmalı";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "hi" ) {
+                                                                                                    $writing_style = "विवादात्मक";
+                                                                                                } else {
+                                                                                                    $writing_style = "argumentative";
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    } else {
+                                        
+                                        if ( $wpai_writing_style == "analy" ) {
+                                            
+                                            if ( $wpai_language == "en" ) {
+                                                $writing_style = "analytical";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "de" ) {
+                                                    $writing_style = "analytisch";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "fr" ) {
+                                                        $writing_style = "analytique";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "es" ) {
+                                                            $writing_style = "analítico";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "it" ) {
+                                                                $writing_style = "analitico";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "pt" ) {
+                                                                    $writing_style = "analítico";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "nl" ) {
+                                                                        $writing_style = "analytisch";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ru" ) {
+                                                                            $writing_style = "аналитический";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ja" ) {
+                                                                                $writing_style = "分析的";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ko" ) {
+                                                                                    $writing_style = "분석적인";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "zh" ) {
+                                                                                        $writing_style = "分析的";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                            $writing_style = "분석적인";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "id" ) {
+                                                                                                $writing_style = "analitis";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "tr" ) {
+                                                                                                    $writing_style = "analitik";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "hi" ) {
+                                                                                                        $writing_style = "विश्लेषणीय";
+                                                                                                    } else {
+                                                                                                        $writing_style = "analytical";
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        } else {
+                                            
+                                            if ( $wpai_writing_style == "criti" ) {
+                                                
+                                                if ( $wpai_language == "en" ) {
+                                                    $writing_style = "critical";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "de" ) {
+                                                        $writing_style = "kritisch";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "fr" ) {
+                                                            $writing_style = "critique";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "es" ) {
+                                                                $writing_style = "crítico";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "it" ) {
+                                                                    $writing_style = "critico";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "pt" ) {
+                                                                        $writing_style = "crítico";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "nl" ) {
+                                                                            $writing_style = "kritisch";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ru" ) {
+                                                                                $writing_style = "критический";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ja" ) {
+                                                                                    $writing_style = "批判的";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                        $writing_style = "비판적인";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "zh" ) {
+                                                                                            $writing_style = "批判的";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                $writing_style = "비판적인";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "id" ) {
+                                                                                                    $writing_style = "kritikal";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                                        $writing_style = "eleştirel";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                                            $writing_style = "नाजुक";
+                                                                                                        } else {
+                                                                                                            $writing_style = "critical";
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            } else {
+                                                
+                                                if ( $wpai_writing_style == "evalu" ) {
+                                                    
+                                                    if ( $wpai_language == "en" ) {
+                                                        $writing_style = "evaluative";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "de" ) {
+                                                            $writing_style = "evaluierend";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "fr" ) {
+                                                                $writing_style = "évaluatif";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "es" ) {
+                                                                    $writing_style = "evaluativo";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "it" ) {
+                                                                        $writing_style = "valutativo";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "pt" ) {
+                                                                            $writing_style = "avaliativo";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "nl" ) {
+                                                                                $writing_style = "evaluerend";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ru" ) {
+                                                                                    $writing_style = "оценочный";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ja" ) {
+                                                                                        $writing_style = "評価的";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                            $writing_style = "평가적인";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "zh" ) {
+                                                                                                $writing_style = "评价的";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                    $writing_style = "평가적인";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "id" ) {
+                                                                                                        $writing_style = "evaluatif";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                                            $writing_style = "değerlendirici";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                                $writing_style = "मूल्यांकन करनेवाला";
+                                                                                                            } else {
+                                                                                                                $writing_style = "evaluative";
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                } else {
+                                                    
+                                                    if ( $wpai_writing_style == "journ" ) {
+                                                        
+                                                        if ( $wpai_language == "en" ) {
+                                                            $writing_style = "journalistic";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "de" ) {
+                                                                $writing_style = "journalistisch";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "fr" ) {
+                                                                    $writing_style = "journalistique";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "es" ) {
+                                                                        $writing_style = "periodístico";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "it" ) {
+                                                                            $writing_style = "giornalistico";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "pt" ) {
+                                                                                $writing_style = "jornalístico";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "nl" ) {
+                                                                                    $writing_style = "journalistiek";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ru" ) {
+                                                                                        $writing_style = "журналистский";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ja" ) {
+                                                                                            $writing_style = "ジャーナリスト";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                $writing_style = "저널리스트";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "zh" ) {
+                                                                                                    $writing_style = "记者";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                                        $writing_style = "저널리스트";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "id" ) {
+                                                                                                            $writing_style = "jurnalistik";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "tr" ) {
+                                                                                                                $writing_style = "gazeteci";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "hi" ) {
+                                                                                                                    $writing_style = "पत्रकारी";
+                                                                                                                } else {
+                                                                                                                    $writing_style = "journalistic";
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    } else {
+                                                        
+                                                        if ( $wpai_writing_style == "techn" ) {
+                                                            
+                                                            if ( $wpai_language == "en" ) {
+                                                                $writing_style = "technical";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "de" ) {
+                                                                    $writing_style = "technisch";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "fr" ) {
+                                                                        $writing_style = "technique";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "es" ) {
+                                                                            $writing_style = "técnico";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "it" ) {
+                                                                                $writing_style = "tecnico";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "pt" ) {
+                                                                                    $writing_style = "técnico";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "nl" ) {
+                                                                                        $writing_style = "technisch";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ru" ) {
+                                                                                            $writing_style = "технический";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ja" ) {
+                                                                                                $writing_style = "技術的";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                    $writing_style = "기술적인";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "zh" ) {
+                                                                                                        $writing_style = "技术的";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                                            $writing_style = "기술적인";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "id" ) {
+                                                                                                                $writing_style = "teknis";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "tr" ) {
+                                                                                                                    $writing_style = "teknik";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "hi" ) {
+                                                                                                                        $writing_style = "तकनीकी";
+                                                                                                                    } else {
+                                                                                                                        $writing_style = "technical";
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        } else {
+                                                            
+                                                            if ( $wpai_writing_style == "repor" ) {
+                                                                
+                                                                if ( $wpai_language == "en" ) {
+                                                                    $writing_style = "report";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "de" ) {
+                                                                        $writing_style = "Bericht";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "fr" ) {
+                                                                            $writing_style = "rapport";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "es" ) {
+                                                                                $writing_style = "informe";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "it" ) {
+                                                                                    $writing_style = "rapporto";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "pt" ) {
+                                                                                        $writing_style = "relatório";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "nl" ) {
+                                                                                            $writing_style = "verslag";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ru" ) {
+                                                                                                $writing_style = "отчет";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ja" ) {
+                                                                                                    $writing_style = "報告";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                                        $writing_style = "보고서";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "zh" ) {
+                                                                                                            $writing_style = "报告";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                                $writing_style = "보고서";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "id" ) {
+                                                                                                                    $writing_style = "laporan";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                                                        $writing_style = "rapor";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                                                            $writing_style = "रिपोर्ट";
+                                                                                                                        } else {
+                                                                                                                            $writing_style = "report";
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            } else {
+                                                                
+                                                                if ( $wpai_writing_style == "resea" ) {
+                                                                    
+                                                                    if ( $wpai_language == "en" ) {
+                                                                        $writing_style = "research";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "de" ) {
+                                                                            $writing_style = "Forschung";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "fr" ) {
+                                                                                $writing_style = "recherche";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "es" ) {
+                                                                                    $writing_style = "investigación";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "it" ) {
+                                                                                        $writing_style = "ricerca";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "pt" ) {
+                                                                                            $writing_style = "pesquisa";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "nl" ) {
+                                                                                                $writing_style = "onderzoek";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ru" ) {
+                                                                                                    $writing_style = "исследование";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ja" ) {
+                                                                                                        $writing_style = "研究";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                                            $writing_style = "연구";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "zh" ) {
+                                                                                                                $writing_style = "研究";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                                    $writing_style = "연구";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "id" ) {
+                                                                                                                        $writing_style = "penelitian";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                                                            $writing_style = "araştırma";
+                                                                                                                        } else {
+                                                                                                                            
+                                                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                                                $writing_style = "अनुसंधान";
+                                                                                                                            } else {
+                                                                                                                                $writing_style = "research";
+                                                                                                                            }
+                                                                                                                        
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                } else {
+                                                                    // informative
+                                                                    
+                                                                    if ( $wpai_language == "en" ) {
+                                                                        $writing_style = "informative";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "de" ) {
+                                                                            $writing_style = "informierend";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "fr" ) {
+                                                                                $writing_style = "informatif";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "es" ) {
+                                                                                    $writing_style = "informativo";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "it" ) {
+                                                                                        $writing_style = "informativo";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "pt" ) {
+                                                                                            $writing_style = "informativo";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "nl" ) {
+                                                                                                $writing_style = "informatief";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ru" ) {
+                                                                                                    $writing_style = "информативный";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ja" ) {
+                                                                                                        $writing_style = "情報";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                                            $writing_style = "정보";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "zh" ) {
+                                                                                                                $writing_style = "信息";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                                    $writing_style = "정보";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "id" ) {
+                                                                                                                        $writing_style = "informasi";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                                                            $writing_style = "bilgilendirici";
+                                                                                                                        } else {
+                                                                                                                            
+                                                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                                                $writing_style = "सूचनात्मक";
+                                                                                                                            } else {
+                                                                                                                                $writing_style = "informative";
+                                                                                                                            }
+                                                                                                                        
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            }
+        
+        }
+        
+        // Optimistic, Worried, Curious, Surprised, Encouraging, Disappointed
+        
+        if ( $wpai_writing_tone == "asser" ) {
+            
+            if ( $wpai_language == "en" ) {
+                $tone_text = "Writing tone: assertive";
+            } else {
+                
+                if ( $wpai_language == "es" ) {
+                    $tone_text = "Tono de escritura: asertivo";
+                } else {
+                    
+                    if ( $wpai_language == "fr" ) {
+                        $tone_text = "Ton d'écriture: assertif";
+                    } else {
+                        
+                        if ( $wpai_language == "de" ) {
+                            $tone_text = "Schreibton: durchsetzungsfähig";
+                        } else {
+                            
+                            if ( $wpai_language == "it" ) {
+                                $tone_text = "Tono di scrittura: assertivo";
+                            } else {
+                                
+                                if ( $wpai_language == "pt" ) {
+                                    $tone_text = "Tom de escrita: assertivo";
+                                } else {
+                                    
+                                    if ( $wpai_language == "nl" ) {
+                                        $tone_text = "Schrijftoon: assertief";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "ru" ) {
+                                            $tone_text = "Тональность текста: утвердительная";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "ja" ) {
+                                                $tone_text = "文章の雰囲気: 自信を持って";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "zh" ) {
+                                                    $tone_text = "写作氛围: 自信";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "ko" ) {
+                                                        $tone_text = "글의 분위기: 자신감";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "id" ) {
+                                                            $tone_text = "Tingkah laku menulis: asertif";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "tr" ) {
+                                                                $tone_text = "Yazım tonu: iddialı";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "hi" ) {
+                                                                    $tone_text = "लेखन स्वर: मुखर";
+                                                                } else {
+                                                                    $tone_text = "Writing tone: assertive";
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            }
+        
+        } else {
+            
+            if ( $wpai_writing_tone == "cheer" ) {
+                
+                if ( $wpai_language == "en" ) {
+                    $tone_text = "Writing tone: cheerful";
+                } else {
+                    
+                    if ( $wpai_language == "es" ) {
+                        $tone_text = "Tono de escritura: alegre";
+                    } else {
+                        
+                        if ( $wpai_language == "fr" ) {
+                            $tone_text = "Ton d'écriture: joyeux";
+                        } else {
+                            
+                            if ( $wpai_language == "de" ) {
+                                $tone_text = "Schreibton: fröhlich";
+                            } else {
+                                
+                                if ( $wpai_language == "it" ) {
+                                    $tone_text = "Tono di scrittura: allegro";
+                                } else {
+                                    
+                                    if ( $wpai_language == "pt" ) {
+                                        $tone_text = "Tom de escrita: alegre";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "nl" ) {
+                                            $tone_text = "Schrijftoon: vrolijk";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "ru" ) {
+                                                $tone_text = "Тональность текста: веселая";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "ja" ) {
+                                                    $tone_text = "文章の雰囲気: 楽しい";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "zh" ) {
+                                                        $tone_text = "写作氛围: 欢乐";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ko" ) {
+                                                            $tone_text = "글의 분위기: 기쁨";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "id" ) {
+                                                                $tone_text = "Tingkah laku menulis: ceria";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "tr" ) {
+                                                                    $tone_text = "Yazım tonu: neşeli";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "hi" ) {
+                                                                        $tone_text = "लेखन स्वर: हर्षित";
+                                                                    } else {
+                                                                        $tone_text = "Writing tone: cheerful";
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            } else {
+                
+                if ( $wpai_writing_tone == "humor" ) {
+                    
+                    if ( $wpai_language == "en" ) {
+                        $tone_text = "Writing tone: humorous";
+                    } else {
+                        
+                        if ( $wpai_language == "es" ) {
+                            $tone_text = "Tono de escritura: humorístico";
+                        } else {
+                            
+                            if ( $wpai_language == "fr" ) {
+                                $tone_text = "Ton d'écriture: humoristique";
+                            } else {
+                                
+                                if ( $wpai_language == "de" ) {
+                                    $tone_text = "Schreibton: humorvoll";
+                                } else {
+                                    
+                                    if ( $wpai_language == "it" ) {
+                                        $tone_text = "Tono di scrittura: umoristico";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "pt" ) {
+                                            $tone_text = "Tom de escrita: humorístico";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "nl" ) {
+                                                $tone_text = "Schrijftoon: humoristisch";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "ru" ) {
+                                                    $tone_text = "Тональность текста: юмористическая";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "ja" ) {
+                                                        $tone_text = "文章の雰囲気: ユーモア";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "zh" ) {
+                                                            $tone_text = "写作氛围: 幽默";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ko" ) {
+                                                                $tone_text = "글의 분위기: 유머";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "id" ) {
+                                                                    $tone_text = "Tingkah laku menulis: humoris";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "tr" ) {
+                                                                        $tone_text = "Yazım tonu: komik";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "hi" ) {
+                                                                            $tone_text = "लेखन स्वर: विनोदी";
+                                                                        } else {
+                                                                            $tone_text = "Writing tone: humorous";
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                } else {
+                    
+                    if ( $wpai_writing_tone == "inspi" ) {
+                        
+                        if ( $wpai_language == "en" ) {
+                            $tone_text = "Writing tone: inspirational";
+                        } else {
+                            
+                            if ( $wpai_language == "es" ) {
+                                $tone_text = "Tono de escritura: inspirador";
+                            } else {
+                                
+                                if ( $wpai_language == "fr" ) {
+                                    $tone_text = "Ton d'écriture: inspirant";
+                                } else {
+                                    
+                                    if ( $wpai_language == "de" ) {
+                                        $tone_text = "Schreibton: inspirierend";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "it" ) {
+                                            $tone_text = "Tono di scrittura: ispiratore";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "pt" ) {
+                                                $tone_text = "Tom de escrita: inspirador";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "nl" ) {
+                                                    $tone_text = "Schrijftoon: inspirerend";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "ru" ) {
+                                                        $tone_text = "Тональность текста: вдохновляющая";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ja" ) {
+                                                            $tone_text = "文章の雰囲気: 活気ある";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "zh" ) {
+                                                                $tone_text = "写作氛围: 激励";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ko" ) {
+                                                                    $tone_text = "글의 분위기: 영감";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "id" ) {
+                                                                        $tone_text = "Tingkah laku menulis: inspiratif";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "tr" ) {
+                                                                            $tone_text = "Yazım tonu: ilham verici";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "hi" ) {
+                                                                                $tone_text = "लेखन स्वर: प्रेरणादायक";
+                                                                            } else {
+                                                                                $tone_text = "Writing tone: inspirational";
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    } else {
+                        
+                        if ( $wpai_writing_tone == "sarca" ) {
+                            
+                            if ( $wpai_language == "en" ) {
+                                $tone_text = "Writing tone: sarcastic";
+                            } else {
+                                
+                                if ( $wpai_language == "es" ) {
+                                    $tone_text = "Tono de escritura: sarcástico";
+                                } else {
+                                    
+                                    if ( $wpai_language == "fr" ) {
+                                        $tone_text = "Ton d'écriture: sarcastique";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "de" ) {
+                                            $tone_text = "Schreibton: sarkastisch";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "it" ) {
+                                                $tone_text = "Tono di scrittura: sarcastico";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "pt" ) {
+                                                    $tone_text = "Tom de escrita: sarcástico";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "nl" ) {
+                                                        $tone_text = "Schrijftoon: sarcastisch";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "ru" ) {
+                                                            $tone_text = "Тональность текста: саркастическая";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ja" ) {
+                                                                $tone_text = "文章の雰囲気: 皮肉";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "zh" ) {
+                                                                    $tone_text = "写作氛围: 讽刺";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ko" ) {
+                                                                        $tone_text = "글의 분위기: 비꼬는";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "id" ) {
+                                                                            $tone_text = "Tingkah laku menulis: sarkastis";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "tr" ) {
+                                                                                $tone_text = "Yazım tonu: sarkastik";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "hi" ) {
+                                                                                    $tone_text = "लेखन स्वर: व्यंग्यात्मक";
+                                                                                } else {
+                                                                                    $tone_text = "Writing tone: sarcastic";
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        } else {
+                            
+                            if ( $wpai_writing_tone == "informal" ) {
+                                
+                                if ( $wpai_language == "en" ) {
+                                    $tone_text = "Writing tone: informal";
+                                } else {
+                                    
+                                    if ( $wpai_language == "es" ) {
+                                        $tone_text = "Tono de escritura: informal";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "fr" ) {
+                                            $tone_text = "Ton d'écriture: informel";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "de" ) {
+                                                $tone_text = "Schreibton: informell";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "it" ) {
+                                                    $tone_text = "Tono di scrittura: informale";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "pt" ) {
+                                                        $tone_text = "Tom de escrita: informal";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "nl" ) {
+                                                            $tone_text = "Schrijftoon: informeel";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "ru" ) {
+                                                                $tone_text = "Тональность текста: неформальная";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ja" ) {
+                                                                    $tone_text = "文章の雰囲気: 非公式";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "zh" ) {
+                                                                        $tone_text = "写作氛围: 非正式";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ko" ) {
+                                                                            $tone_text = "글의 분위기: 비공식";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "id" ) {
+                                                                                $tone_text = "Tingkah laku menulis: tidak resmi";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "tr" ) {
+                                                                                    $tone_text = "Yazım tonu: resmi olmayan";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "hi" ) {
+                                                                                        $tone_text = "लेखन स्वर: अनौपचारिक";
+                                                                                    } else {
+                                                                                        $tone_text = "Writing tone: informal";
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            } else {
+                                
+                                if ( $wpai_writing_tone == "neutr" ) {
+                                    
+                                    if ( $wpai_language == "en" ) {
+                                        $tone_text = "Writing tone: neutral";
+                                    } else {
+                                        
+                                        if ( $wpai_language == "es" ) {
+                                            $tone_text = "Tono de escritura: neutral";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "fr" ) {
+                                                $tone_text = "Ton d'écriture: neutre";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "de" ) {
+                                                    $tone_text = "Schreibton: neutral";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "it" ) {
+                                                        $tone_text = "Tono di scrittura: neutrale";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "pt" ) {
+                                                            $tone_text = "Tom de escrita: neutro";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "nl" ) {
+                                                                $tone_text = "Schrijftoon: neutraal";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "ru" ) {
+                                                                    $tone_text = "Тональность текста: нейтральная";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ja" ) {
+                                                                        $tone_text = "文章の雰囲気: 中立";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "zh" ) {
+                                                                            $tone_text = "写作氛围: 中性";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ko" ) {
+                                                                                $tone_text = "글의 분위기: 중립";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "id" ) {
+                                                                                    $tone_text = "Tingkah laku menulis: netral";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                        $tone_text = "Yazım tonu: nötr";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                            $tone_text = "राइटिंग टोन: न्यूट्रल";
+                                                                                        } else {
+                                                                                            $tone_text = "Writing tone: neutral";
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                } else {
+                                    
+                                    if ( $wpai_writing_tone == "formal" ) {
+                                        
+                                        if ( $wpai_language == "en" ) {
+                                            $tone_text = "Writing tone: formal";
+                                        } else {
+                                            
+                                            if ( $wpai_language == "es" ) {
+                                                $tone_text = "Tono de escritura: formal";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "fr" ) {
+                                                    $tone_text = "Ton d'écriture: formel";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "de" ) {
+                                                        $tone_text = "Schreibton: formell";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "it" ) {
+                                                            $tone_text = "Tono di scrittura: formale";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "pt" ) {
+                                                                $tone_text = "Tom de escrita: formal";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "nl" ) {
+                                                                    $tone_text = "Schrijftoon: formeel";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "ru" ) {
+                                                                        $tone_text = "Тональность текста: формальная";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ja" ) {
+                                                                            $tone_text = "文章の雰囲気: 正式";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "zh" ) {
+                                                                                $tone_text = "写作氛围: 正式";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ko" ) {
+                                                                                    $tone_text = "글의 분위기: 공식";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "id" ) {
+                                                                                        $tone_text = "Tingkah laku menulis: resmi";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                            $tone_text = "Yazım tonu: resmi";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                $tone_text = "लेखन स्वर: औपचारिक";
+                                                                                            } else {
+                                                                                                $tone_text = "Writing tone: formal";
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    } else {
+                                        
+                                        if ( $wpai_writing_tone == "skept" ) {
+                                            
+                                            if ( $wpai_language == "en" ) {
+                                                $tone_text = "Writing tone: skeptical";
+                                            } else {
+                                                
+                                                if ( $wpai_language == "es" ) {
+                                                    $tone_text = "Tono de escritura: escéptico";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "fr" ) {
+                                                        $tone_text = "Ton d'écriture: sceptique";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "de" ) {
+                                                            $tone_text = "Schreibton: skeptisch";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "it" ) {
+                                                                $tone_text = "Tono di scrittura: scettico";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "pt" ) {
+                                                                    $tone_text = "Tom de escrita: cético";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "nl" ) {
+                                                                        $tone_text = "Schrijftoon: sceptisch";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "ru" ) {
+                                                                            $tone_text = "Тональность текста: скептическая";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ja" ) {
+                                                                                $tone_text = "文章の雰囲気: 思いやりのない";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "zh" ) {
+                                                                                    $tone_text = "写作氛围: 怀疑";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                        $tone_text = "글의 분위기: 의심";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "id" ) {
+                                                                                            $tone_text = "Tingkah laku menulis: skeptis";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "tr" ) {
+                                                                                                $tone_text = "Yazım tonu: şüpheci";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "hi" ) {
+                                                                                                    $tone_text = "लेखन स्वर: संदेहवादी";
+                                                                                                } else {
+                                                                                                    $tone_text = "Writing tone: skeptical";
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        } else {
+                                            
+                                            if ( $wpai_writing_tone == "optim" ) {
+                                                
+                                                if ( $wpai_language == "en" ) {
+                                                    $tone_text = "Writing tone: optimistic";
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "es" ) {
+                                                        $tone_text = "Tono de escritura: optimista";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "fr" ) {
+                                                            $tone_text = "Ton d'écriture: optimiste";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "de" ) {
+                                                                $tone_text = "Schreibton: optimistisch";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "it" ) {
+                                                                    $tone_text = "Tono di scrittura: ottimista";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "pt" ) {
+                                                                        $tone_text = "Tom de escrita: otimista";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "nl" ) {
+                                                                            $tone_text = "Schrijftoon: optimistisch";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "ru" ) {
+                                                                                $tone_text = "Тональность текста: оптимистичная";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ja" ) {
+                                                                                    $tone_text = "文章の雰囲気: 楽観的";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "zh" ) {
+                                                                                        $tone_text = "写作氛围: 乐观";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                            $tone_text = "글의 분위기: 낙관적";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "id" ) {
+                                                                                                $tone_text = "Tingkah laku menulis: optimis";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "tr" ) {
+                                                                                                    $tone_text = "Yazım tonu: umutlu";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "hi" ) {
+                                                                                                        $tone_text = "लेखन स्वर: उम्मीदवादी";
+                                                                                                    } else {
+                                                                                                        $tone_text = "Writing tone: optimistic";
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            } else {
+                                                
+                                                if ( $wpai_writing_tone == "worry" ) {
+                                                    
+                                                    if ( $wpai_language == "en" ) {
+                                                        $tone_text = "Writing tone: worried";
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "es" ) {
+                                                            $tone_text = "Tono de escritura: preocupado";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "fr" ) {
+                                                                $tone_text = "Ton d'écriture: inquiet";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "de" ) {
+                                                                    $tone_text = "Schreibton: besorgt";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "it" ) {
+                                                                        $tone_text = "Tono di scrittura: preoccupato";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "pt" ) {
+                                                                            $tone_text = "Tom de escrita: preocupado";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "nl" ) {
+                                                                                $tone_text = "Schrijftoon: bezorgd";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "ru" ) {
+                                                                                    $tone_text = "Тональность текста: беспокойная";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ja" ) {
+                                                                                        $tone_text = "文章の雰囲気: 心配";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "zh" ) {
+                                                                                            $tone_text = "写作氛围: 忧虑";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                $tone_text = "글의 분위기: 걱정";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "id" ) {
+                                                                                                    $tone_text = "Tingkah laku menulis: khawatir";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                                        $tone_text = "Yazım tonu: endişeli";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                                            $tone_text = "लेखन स्वर: चिंतित";
+                                                                                                        } else {
+                                                                                                            $tone_text = "Writing tone: worried";
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                } else {
+                                                    
+                                                    if ( $wpai_writing_tone == "curio" ) {
+                                                        
+                                                        if ( $wpai_language == "en" ) {
+                                                            $tone_text = "Writing tone: curious";
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "es" ) {
+                                                                $tone_text = "Tono de escritura: curioso";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "fr" ) {
+                                                                    $tone_text = "Ton d'écriture: curieux";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "de" ) {
+                                                                        $tone_text = "Schreibton: neugierig";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "it" ) {
+                                                                            $tone_text = "Tono di scrittura: curioso";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "pt" ) {
+                                                                                $tone_text = "Tom de escrita: curioso";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "nl" ) {
+                                                                                    $tone_text = "Schrijftoon: nieuwsgierig";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "ru" ) {
+                                                                                        $tone_text = "Тональность текста: любопытная";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ja" ) {
+                                                                                            $tone_text = "文章の雰囲気: 好奇心旺盛";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "zh" ) {
+                                                                                                $tone_text = "写作氛围: 好奇心旺盛";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                    $tone_text = "글의 분위기: 호기심 많은";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "id" ) {
+                                                                                                        $tone_text = "Tingkah laku menulis: penasaran";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                                            $tone_text = "Yazım tonu: meraklı";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                                $tone_text = "लेखन स्वर: उत्सुक";
+                                                                                                            } else {
+                                                                                                                $tone_text = "Writing tone: curious";
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    } else {
+                                                        
+                                                        if ( $wpai_writing_tone == "surpr" ) {
+                                                            
+                                                            if ( $wpai_language == "en" ) {
+                                                                $tone_text = "Writing tone: surprised";
+                                                            } else {
+                                                                
+                                                                if ( $wpai_language == "es" ) {
+                                                                    $tone_text = "Tono de escritura: sorprendido";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "fr" ) {
+                                                                        $tone_text = "Ton d'écriture: surpris";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "de" ) {
+                                                                            $tone_text = "Schreibton: überrascht";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "it" ) {
+                                                                                $tone_text = "Tono di scrittura: sorpreso";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "pt" ) {
+                                                                                    $tone_text = "Tom de escrita: surpreso";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "nl" ) {
+                                                                                        $tone_text = "Schrijftoon: verrast";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "ru" ) {
+                                                                                            $tone_text = "Тональность текста: удивлённая";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ja" ) {
+                                                                                                $tone_text = "文章の雰囲気: 驚いた";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "zh" ) {
+                                                                                                    $tone_text = "写作氛围: 惊讶";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                                        $tone_text = "글의 분위기: 놀란";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "id" ) {
+                                                                                                            $tone_text = "Tingkah laku menulis: terkejut";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "tr" ) {
+                                                                                                                $tone_text = "Yazım tonu: şaşırmış";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "hi" ) {
+                                                                                                                    $tone_text = "लेखन स्वर: अच्छा नहीं लगा";
+                                                                                                                } else {
+                                                                                                                    $tone_text = "Writing tone: surprised";
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        } else {
+                                                            
+                                                            if ( $wpai_writing_tone == "encou" ) {
+                                                                
+                                                                if ( $wpai_language == "en" ) {
+                                                                    $tone_text = "Writing tone: encouraging";
+                                                                } else {
+                                                                    
+                                                                    if ( $wpai_language == "es" ) {
+                                                                        $tone_text = "Tono de escritura: alentador";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "fr" ) {
+                                                                            $tone_text = "Ton d'écriture: encourageant";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "de" ) {
+                                                                                $tone_text = "Schreibton: ermutigend";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "it" ) {
+                                                                                    $tone_text = "Tono di scrittura: incoraggiante";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "pt" ) {
+                                                                                        $tone_text = "Tom de escrita: encorajador";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "nl" ) {
+                                                                                            $tone_text = "Schrijftoon: aanmoedigend";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "ru" ) {
+                                                                                                $tone_text = "Тональность текста: поддерживающая";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ja" ) {
+                                                                                                    $tone_text = "文章の雰囲気: 勇気づける";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "zh" ) {
+                                                                                                        $tone_text = "写作氛围: 鼓励";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ko" ) {
+                                                                                                            $tone_text = "글의 분위기: 격려하는";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "id" ) {
+                                                                                                                $tone_text = "Tingkah laku menulis: menggalakkan";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "tr" ) {
+                                                                                                                    $tone_text = "Yazım tonu: cesaretlendirici";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "hi" ) {
+                                                                                                                        $tone_text = "लेखन स्वर: प्रेरणादायक";
+                                                                                                                    } else {
+                                                                                                                        $tone_text = "Writing tone: encouraging";
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            } else {
+                                                                
+                                                                if ( $wpai_writing_tone == "disap" ) {
+                                                                    
+                                                                    if ( $wpai_language == "en" ) {
+                                                                        $tone_text = "Writing tone: disappointed";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "es" ) {
+                                                                            $tone_text = "Tono de escritura: decepcionado";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "fr" ) {
+                                                                                $tone_text = "Ton d'écriture: déçu";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "de" ) {
+                                                                                    $tone_text = "Schreibton: enttäuscht";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "it" ) {
+                                                                                        $tone_text = "Tono di scrittura: deluso";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "pt" ) {
+                                                                                            $tone_text = "Tom de escrita: desapontado";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "nl" ) {
+                                                                                                $tone_text = "Schrijftoon: teleurgesteld";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ru" ) {
+                                                                                                    $tone_text = "Тональность текста: расстроенная";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ja" ) {
+                                                                                                        $tone_text = "文章の雰囲気: 気の毒";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "zh" ) {
+                                                                                                            $tone_text = "写作氛围: 失望";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                                $tone_text = "글의 분위기: 실망한";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "id" ) {
+                                                                                                                    $tone_text = "Tingkah laku menulis: kecewa";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                                                        $tone_text = "Yazım tonu: hayal kırıklığına uğramış";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                                                            $tone_text = "लेखन स्वर: निराशा";
+                                                                                                                        } else {
+                                                                                                                            $tone_text = "Writing tone: disappointed";
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                } else {
+                                                                    // formal
+                                                                    
+                                                                    if ( $wpai_language == "en" ) {
+                                                                        $tone_text = "Writing tone: formal";
+                                                                    } else {
+                                                                        
+                                                                        if ( $wpai_language == "es" ) {
+                                                                            $tone_text = "Tono de escritura: formal";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "fr" ) {
+                                                                                $tone_text = "Ton d'écriture: formel";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "de" ) {
+                                                                                    $tone_text = "Schreibton: formell";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "it" ) {
+                                                                                        $tone_text = "Tono di scrittura: formale";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "pt" ) {
+                                                                                            $tone_text = "Tom de escrita: formal";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "nl" ) {
+                                                                                                $tone_text = "Schrijftoon: formeel";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "ru" ) {
+                                                                                                    $tone_text = "Тональность текста: формальная";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ja" ) {
+                                                                                                        $tone_text = "文章の雰囲気: 正式";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "zh" ) {
+                                                                                                            $tone_text = "写作氛围: 正式";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                                $tone_text = "글의 분위기: 공식";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "id" ) {
+                                                                                                                    $tone_text = "Tingkah laku menulis: resmi";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "tr" ) {
+                                                                                                                        $tone_text = "Yazım tonu: resmi";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "hi" ) {
+                                                                                                                            $tone_text = "लेखन स्वर: औपचारिक";
+                                                                                                                        } else {
+                                                                                                                            $tone_text = "Writing tone: formal";
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    }
+                                                                
+                                                                }
+                                                            
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            }
+        
+        }
+        
+        // if language is english, set the prompt text
+        
+        if ( $wpai_language == "en" ) {
+            $prompt_text = " blog topics about ";
+            $intro_text = "Write an introduction about ";
+            $conclusion_text = "Write a conclusion about ";
+            $introduction = "Introduction";
+            $conclusion = "Conclusion";
+            $style_text = "Writing style: " . $writing_style . ".";
+            
+            if ( empty($wpai_keywords) ) {
+                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+            } else {
+                $keyword_text = ". Keywords: " . $wpai_keywords . ".";
+                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+            }
+            
+            $myintro = $intro_text . $wpai_preview_title;
+            $myconclusion = $conclusion_text . $wpai_preview_title;
+        } else {
+            
+            if ( $wpai_language == "de" ) {
+                $prompt_text = " blog-Themen über ";
+                $intro_text = "Schreiben Sie eine Einführung über ";
+                $conclusion_text = "Schreiben Sie ein Fazit über ";
+                $introduction = "Einführung";
+                $conclusion = "Fazit";
+                $style_text = "Schreibstil: " . $writing_style . ".";
+                
+                if ( empty($wpai_keywords) ) {
+                    $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                } else {
+                    $keyword_text = ". Schlüsselwörter: " . $wpai_keywords . ".";
+                    $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                }
+                
+                $myintro = $intro_text . $wpai_preview_title;
+                $myconclusion = $conclusion_text . $wpai_preview_title;
+            } else {
+                
+                if ( $wpai_language == "fr" ) {
+                    $prompt_text = " sujets de blog sur ";
+                    $intro_text = "Écrivez une introduction sur ";
+                    $conclusion_text = "Écrivez une conclusion sur ";
+                    $introduction = "Introduction";
+                    $conclusion = "Conclusion";
+                    $style_text = "Style d'écriture: " . $writing_style . ".";
+                    
+                    if ( empty($wpai_keywords) ) {
+                        $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                    } else {
+                        $keyword_text = ". Mots clés: " . $wpai_keywords . ".";
+                        $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                    }
+                    
+                    $myintro = $intro_text . $wpai_preview_title;
+                    $myconclusion = $conclusion_text . $wpai_preview_title;
+                } else {
+                    
+                    if ( $wpai_language == "es" ) {
+                        $prompt_text = " temas de blog sobre ";
+                        $intro_text = "Escribe una introducción sobre ";
+                        $conclusion_text = "Escribe una conclusión sobre ";
+                        $introduction = "Introducción";
+                        $conclusion = "Conclusión";
+                        $style_text = "Estilo de escritura: " . $writing_style . ".";
+                        
+                        if ( empty($wpai_keywords) ) {
+                            $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                        } else {
+                            $keyword_text = ". Palabras clave: " . $wpai_keywords . ".";
+                            $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                        }
+                        
+                        $myintro = $intro_text . $wpai_preview_title;
+                        $myconclusion = $conclusion_text . $wpai_preview_title;
+                    } else {
+                        
+                        if ( $wpai_language == "it" ) {
+                            $prompt_text = " argomenti di blog su ";
+                            $intro_text = "Scrivi un'introduzione su ";
+                            $conclusion_text = "Scrivi una conclusione su ";
+                            $introduction = "Introduzione";
+                            $conclusion = "Conclusione";
+                            $style_text = "Stile di scrittura: " . $writing_style . ".";
+                            
+                            if ( empty($wpai_keywords) ) {
+                                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                            } else {
+                                $keyword_text = ". Parole chiave: " . $wpai_keywords . ".";
+                                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                            }
+                            
+                            $myintro = $intro_text . $wpai_preview_title;
+                            $myconclusion = $conclusion_text . $wpai_preview_title;
+                        } else {
+                            
+                            if ( $wpai_language == "pt" ) {
+                                $prompt_text = " tópicos de blog sobre ";
+                                $intro_text = "Escreva uma introdução sobre ";
+                                $conclusion_text = "Escreva uma conclusão sobre ";
+                                $introduction = "Introdução";
+                                $conclusion = "Conclusão";
+                                $style_text = "Estilo de escrita: " . $writing_style . ".";
+                                
+                                if ( empty($wpai_keywords) ) {
+                                    $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                } else {
+                                    $keyword_text = ". Palavras-chave: " . $wpai_keywords . ".";
+                                    $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                }
+                                
+                                $myintro = $intro_text . $wpai_preview_title;
+                                $myconclusion = $conclusion_text . $wpai_preview_title;
+                            } else {
+                                
+                                if ( $wpai_language == "nl" ) {
+                                    $prompt_text = " blogonderwerpen over ";
+                                    $intro_text = "Schrijf een inleiding over ";
+                                    $conclusion_text = "Schrijf een conclusie over ";
+                                    $introduction = "Inleiding";
+                                    $conclusion = "Conclusie";
+                                    $style_text = "Schrijfstijl: " . $writing_style . ".";
+                                    
+                                    if ( empty($wpai_keywords) ) {
+                                        $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                    } else {
+                                        $keyword_text = ". Trefwoorden: " . $wpai_keywords . ".";
+                                        $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                    }
+                                    
+                                    $myintro = $intro_text . $wpai_preview_title;
+                                    $myconclusion = $conclusion_text . $wpai_preview_title;
+                                } else {
+                                    
+                                    if ( $wpai_language == "ru" ) {
+                                        $prompt_text = "Перечислите ";
+                                        $prompt_last = " идей блога о ";
+                                        $intro_text = "Напишите введение о ";
+                                        $conclusion_text = "Напишите заключение о ";
+                                        $introduction = "Введение";
+                                        $conclusion = "Заключение";
+                                        $style_text = "Стиль написания: " . $writing_style . ".";
+                                        
+                                        if ( empty($wpai_keywords) ) {
+                                            $myprompt = $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $wpai_preview_title . ".";
+                                        } else {
+                                            $keyword_text = ". Ключевые слова: " . $wpai_keywords . ".";
+                                            $myprompt = $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $wpai_preview_title . $keyword_text;
+                                        }
+                                        
+                                        $myintro = $intro_text . $wpai_preview_title;
+                                        $myconclusion = $conclusion_text . $wpai_preview_title;
+                                    } else {
+                                        
+                                        if ( $wpai_language == "ja" ) {
+                                            $prompt_text = " に関するブログのアイデアを ";
+                                            $prompt_last = " つ挙げてください";
+                                            $intro_text = " について紹介文を書く";
+                                            $conclusion_text = " についての結論を書く";
+                                            $introduction = "序章";
+                                            $conclusion = "結論";
+                                            $style_text = "書き方: " . $writing_style . ".";
+                                            
+                                            if ( empty($wpai_keywords) ) {
+                                                $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . ".";
+                                            } else {
+                                                $keyword_text = ". キーワード: " . $wpai_keywords . ".";
+                                                $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $keyword_text;
+                                            }
+                                            
+                                            $myintro = $wpai_preview_title . $intro_text;
+                                            $myconclusion = $wpai_preview_title . $conclusion_text;
+                                        } else {
+                                            
+                                            if ( $wpai_language == "zh" ) {
+                                                $prompt_text = " 关于 ";
+                                                $of_text = " 的 ";
+                                                $piece_text = " 个博客创意";
+                                                $intro_text = "写一篇关于 ";
+                                                $intro_last = " 的介绍";
+                                                $conclusion_text = "写一篇关于 ";
+                                                $conclusion_last = " 的结论";
+                                                $introduction = "介绍";
+                                                $conclusion = "结论";
+                                                $style_text = "写作风格: " . $writing_style . ".";
+                                                
+                                                if ( empty($wpai_keywords) ) {
+                                                    $myprompt = $prompt_text . $wpai_preview_title . $of_text . strval( $wpai_number_of_heading ) . $piece_text . ".";
+                                                } else {
+                                                    $keyword_text = ". 关键字: " . $wpai_keywords . ".";
+                                                    $myprompt = $prompt_text . $wpai_preview_title . $of_text . strval( $wpai_number_of_heading ) . $piece_text . $keyword_text;
+                                                }
+                                                
+                                                $myintro = $intro_text . $wpai_preview_title . $intro_last;
+                                                $myconclusion = $conclusion_text . $wpai_preview_title . $conclusion_last;
+                                            } else {
+                                                
+                                                if ( $wpai_language == "ko" ) {
+                                                    $prompt_text = " 다음과 관련된 ";
+                                                    $prompt_last = "가지 블로그 아이디어: ";
+                                                    $intro_text = "블로그 토픽에 대한 소개를 작성하십시오 ";
+                                                    $conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
+                                                    $introduction = "소개";
+                                                    $conclusion = "결론";
+                                                    $style_text = "작성 스타일: " . $writing_style . ".";
+                                                    
+                                                    if ( empty($wpai_keywords) ) {
+                                                        $myprompt = $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $wpai_preview_title . ".";
+                                                    } else {
+                                                        $keyword_text = ". 키워드: " . $wpai_keywords . ".";
+                                                        $myprompt = $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $wpai_preview_title . $keyword_text;
+                                                    }
+                                                    
+                                                    $myintro = $intro_text . $wpai_preview_title;
+                                                    $myconclusion = $conclusion_text . $wpai_preview_title;
+                                                } else {
+                                                    
+                                                    if ( $wpai_language == "id" ) {
+                                                        $prompt_text = " topik blog tentang ";
+                                                        $intro_text = "Tulis pengantar tentang ";
+                                                        $conclusion_text = "Tulis kesimpulan tentang ";
+                                                        $introduction = "Pengantar";
+                                                        $conclusion = "Kesimpulan";
+                                                        $style_text = "Gaya penulisan: " . $writing_style . ".";
+                                                        
+                                                        if ( empty($wpai_keywords) ) {
+                                                            $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                                        } else {
+                                                            $keyword_text = ". Kata kunci: " . $wpai_keywords . ".";
+                                                            $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                        }
+                                                        
+                                                        $myintro = $intro_text . $wpai_preview_title;
+                                                        $myconclusion = $conclusion_text . $wpai_preview_title;
+                                                    } else {
+                                                        
+                                                        if ( $wpai_language == "tr" ) {
+                                                            $prompt_text = " hakkında ";
+                                                            $prompt_last = " blog başlığı listele.";
+                                                            $intro_text = " ile ilgili bir giriş yazısı yaz.";
+                                                            $conclusion_text = " ile ilgili bir sonuç yazısı yaz.";
+                                                            $introduction = "Giriş";
+                                                            $conclusion = "Sonuç";
+                                                            $style_text = "Yazı stili: " . $writing_style . ".";
+                                                            
+                                                            if ( empty($wpai_keywords) ) {
+                                                                $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . ".";
+                                                            } else {
+                                                                $keyword_text = ". Anahtar kelimeler: " . $wpai_keywords . ".";
+                                                                $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $keyword_text;
+                                                            }
+                                                            
+                                                            $myintro = $wpai_preview_title . $intro_text;
+                                                            $myconclusion = $wpai_preview_title . $conclusion_text;
+                                                        } else {
+                                                            
+                                                            if ( $wpai_language == "hi" ) {
+                                                                $prompt_text = " के बारे में ";
+                                                                $prompt_last = " ब्लॉग विषय सूचीबद्ध करें.";
+                                                                $intro_text = "का परिचय लिखिए ";
+                                                                $conclusion_text = "के बारे में निष्कर्ष लिखिए ";
+                                                                $introduction = "प्रस्तावना";
+                                                                $conclusion = "निष्कर्ष";
+                                                                $style_text = "लेखन शैली: " . $writing_style . ".";
+                                                                
+                                                                if ( empty($wpai_keywords) ) {
+                                                                    $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . ".";
+                                                                } else {
+                                                                    $keyword_text = ". कीवर्ड: " . $wpai_keywords . ".";
+                                                                    $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $keyword_text;
+                                                                }
+                                                                
+                                                                $myintro = $intro_text . $wpai_preview_title;
+                                                                $myconclusion = $conclusion_text . $wpai_preview_title;
+                                                            } else {
+                                                                $prompt_text = " blog topics about ";
+                                                                $intro_text = "Write an introduction about ";
+                                                                $conclusion_text = "Write a conclusion about ";
+                                                                $introduction = "Introduction";
+                                                                $conclusion = "Conclusion";
+                                                                $style_text = "Writing style: " . $writing_style . ".";
+                                                                
+                                                                if ( empty($wpai_keywords) ) {
+                                                                    $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                                                } else {
+                                                                    $keyword_text = ". Keywords: " . $wpai_keywords . ".";
+                                                                    $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                                }
+                                                                
+                                                                $myintro = $intro_text . $wpai_preview_title;
+                                                                $myconclusion = $conclusion_text . $wpai_preview_title;
+                                                            }
+                                                        
+                                                        }
+                                                    
+                                                    }
+                                                
+                                                }
+                                            
+                                            }
+                                        
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            }
+        
+        }
+        
+        // echo esc_html($myprompt);
+        // echo esc_html($myintro);
+        // echo esc_html($myconclusion);
+        // echo esc_html($style_text);
+        // echo esc_html($tone_text);
+        // // echo keywords
+        // echo esc_html($keywords_text);
+        $complete = $open_ai->completion( [
+            'model'             => 'text-davinci-003',
+            'prompt'            => $myprompt,
+            'temperature'       => $temperature,
+            'max_tokens'        => $max_tokens,
+            'frequency_penalty' => $frequency_penalty,
+            'presence_penalty'  => $presence_penalty,
+            'top_p'             => $top_p,
+            'best_of'           => $best_of,
+        ] );
+        $complete = json_decode( $complete );
+        // we need to catch the error here
+        
+        if ( isset( $complete->error ) ) {
+            $complete = $complete->error->message;
+            // exit
+            echo  esc_html( $complete ) ;
+            exit;
+        } else {
+            $complete = $complete->choices[0]->text;
+        }
+        
+        // trim the text
+        $complete = trim( $complete );
+        $mylist = array();
+        $mylist = preg_split( "/\r\n|\n|\r/", $complete );
+        // delete 1. 2. 3. etc from beginning of the line
+        $mylist = preg_replace( '/^\\d+\\.\\s/', '', $mylist );
+        $allresults = "";
+        foreach ( $mylist as $key => $value ) {
+            $withstyle = $value . '. ' . $style_text . ', ' . $tone_text . '.';
+            $complete = $open_ai->completion( [
+                'model'             => 'text-davinci-003',
+                'prompt'            => $withstyle,
+                'temperature'       => $temperature,
+                'max_tokens'        => $max_tokens,
+                'frequency_penalty' => $frequency_penalty,
+                'presence_penalty'  => $presence_penalty,
+                'top_p'             => $top_p,
+                'best_of'           => $best_of,
+            ] );
+            $complete = json_decode( $complete );
+            $complete = $complete->choices[0]->text;
+            // trim the text
+            $complete = trim( $complete );
+            $result = "<h1>" . $value . "</h1>" . $complete;
+            $allresults = $allresults . $result;
+        }
+        //if myintro is not empty,calls the openai api
+        
+        if ( $wpai_add_intro == "1" ) {
+            $completeintro = $open_ai->completion( [
+                'model'             => 'text-davinci-003',
+                'prompt'            => $myintro,
+                'temperature'       => $temperature,
+                'max_tokens'        => $max_tokens,
+                'frequency_penalty' => $frequency_penalty,
+                'presence_penalty'  => $presence_penalty,
+                'top_p'             => $top_p,
+                'best_of'           => $best_of,
+            ] );
+            $completeintro = json_decode( $completeintro );
+            // we need to catch the error here
+            
+            if ( isset( $completeintro->error ) ) {
+                $completeintro = $completeintro->error->message;
+                // exit
+                echo  esc_html( $completeintro ) ;
+                exit;
+            } else {
+                $completeintro = $completeintro->choices[0]->text;
+                // trim the text
+                $completeintro = trim( $completeintro );
+                // add <h1>Introuction</h1> to the beginning of the text
+                $completeintro = "<h1>" . $introduction . "</h1>" . $completeintro;
+                // add intro to the beginning of the text
+                $allresults = $completeintro . $allresults;
+            }
+        
+        }
+        
+        //if myconclusion is not empty,calls the openai api
+        
+        if ( $wpai_add_conclusion == "1" ) {
+            $completeconclusion = $open_ai->completion( [
+                'model'             => 'text-davinci-003',
+                'prompt'            => $myconclusion,
+                'temperature'       => $temperature,
+                'max_tokens'        => $max_tokens,
+                'frequency_penalty' => $frequency_penalty,
+                'presence_penalty'  => $presence_penalty,
+                'top_p'             => $top_p,
+                'best_of'           => $best_of,
+            ] );
+            $completeconclusion = json_decode( $completeconclusion );
+            // we need to catch the error here
+            
+            if ( isset( $completeconclusion->error ) ) {
+                $completeconclusion = $completeconclusion->error->message;
+                // exit
+                echo  esc_html( $completeconclusion ) ;
+                exit;
+            } else {
+                $completeconclusion = $completeconclusion->choices[0]->text;
+                // trim the text
+                $completeconclusion = trim( $completeconclusion );
+                // add <h1>Conclusion</h1> to the beginning of the text
+                $completeconclusion = "<h1>" . $conclusion . "</h1>" . $completeconclusion;
+                // add intro to the beginning of the text
+                $allresults = $allresults . $completeconclusion;
+            }
+        
+        }
+        
+        // if add image is checked then we should send api request to get image
+        
+        if ( $wpai_add_img == "1" ) {
+            $imgresult = $open_ai->image( [
+                "prompt"          => $wpai_preview_title,
+                "n"               => 1,
+                "size"            => $img_size,
+                "response_format" => "url",
+            ] );
+            // we need to get url from above string.
+            $imgresult = json_decode( $imgresult );
+            $imgresult = $imgresult->data[0]->url;
+            $imgresult = "<img src='" . $imgresult . "' alt='" . $wpai_preview_title . "' />";
+            // get half of wpai_number_of_heading and insert image in the middle
+            $half = intval( $wpai_number_of_heading ) / 2;
+            $half = round( $half );
+            $half = $half - 1;
+            $allresults = explode( "</h1>", $allresults );
+            $allresults[$half] = $allresults[$half] . $imgresult;
+            $allresults = implode( "</h1>", $allresults );
+            print_r( $allresults );
+            die;
+        } else {
+            print_r( $allresults );
+            die;
+        }
+    
+    }
+    
+    function wpaicg_load_db_vaule_js()
+    {
+        global  $post ;
+        ?>
 
 		<script type="text/javascript">
 			jQuery(document).ready(function($) {
@@ -1859,7 +3659,9 @@ class Wp_Ai_Content_Generator_Admin
 					timer();
 					var data = {
 						'action': 'wpaicg_load_values',
-						'ai_post_id': '<?php echo esc_html($post->ID); ?>',
+						'ai_post_id': '<?php 
+        echo  esc_html( $post->ID ) ;
+        ?>',
 						'wpai_preview_title': wpai_preview_title,
 						'wpai_number_of_heading': wpai_number_of_heading,
 						'wpai_add_img': wpai_add_img,
@@ -1910,21 +3712,37 @@ class Wp_Ai_Content_Generator_Admin
 			.lds-ellipsis div {
 				display: none;
 			}
-		</style><?php
-			}
-			public function wpaicg_options_page()
-			{
-				add_menu_page(__('GPT3 AI Content Generator', 'wp-ai-content-generator'), 'GPT3 AI Content Generator', 'manage_options', 'wpaicg', array($this, 'wpaicg_api_settings'), 'dashicons-megaphone', 6);
-			}
-
-			public function wpaicg_help_menu()
-			{
-				add_submenu_page('wpaicg', 'Help', 'Help', 'manage_options', 'wpaicg_help', array($this, 'wpaicg_help_page'));
-			}
-
-			public function wpaicg_help_page()
-			{
-				?>
+		</style><?php 
+    }
+    
+    public function wpaicg_options_page()
+    {
+        add_menu_page(
+            __( 'GPT3 AI Content Generator', 'wp-ai-content-generator' ),
+            'GPT3 AI Content Generator',
+            'manage_options',
+            'wpaicg',
+            array( $this, 'wpaicg_api_settings' ),
+            'dashicons-megaphone',
+            6
+        );
+    }
+    
+    public function wpaicg_help_menu()
+    {
+        add_submenu_page(
+            'wpaicg',
+            'Help',
+            'Help',
+            'manage_options',
+            'wpaicg_help',
+            array( $this, 'wpaicg_help_page' )
+        );
+    }
+    
+    public function wpaicg_help_page()
+    {
+        ?>
 		<div class="wrap">
 			<h1>Help</h1>
 
@@ -1968,343 +3786,437 @@ class Wp_Ai_Content_Generator_Admin
 </ol>
 <p>If disabling Cloudflare or your proxy settings does not fix the issue, you may need to contact your hosting provider or network administrator for further assistance.</p>
 		</div>
-	<?php
-			}
-
-			public function wpaicg_api_settings()
-			{
-				$flag		= true;
-				$errors		= '';
-				if (isset($_POST['wpaicg_submit'])) {
-
-					global $wpdb;
-					$table 		= $wpdb->prefix . 'wpaicg';
-					$result 	= $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE name = %s", 'wpaicg_settings'));
-					$newData	= [];
-					extract($_POST['wpaicg_settings']);
-
-					if (empty(floatval($temperature)) || empty(intval($max_tokens)) || empty(floatval($top_p)) || empty(intval($best_of)) || empty(floatval($frequency_penalty)) || empty($api_key) || empty($img_size) || empty(floatval($presence_penalty))) {
-						$errors 	= "*please fill all details";
-						$flag		= false;
-					}
-
-					$data = [
-						'name'				=> 'wpaicg_settings',
-						'temperature' 		=> $temperature,
-						'max_tokens' 		=> $max_tokens,
-						'top_p' 			=> $top_p,
-						'best_of' 			=> $best_of,
-						'frequency_penalty' => $frequency_penalty,
-						'presence_penalty' 	=> $presence_penalty,
-						'img_size' 			=> $img_size,
-						'api_key' 			=> $api_key,
-						'added_date' 		=> date('Y-m-d H:i:s'),
-						'modified_date' 	=> date('Y-m-d H:i:s')
-
-					];
-
-
-					if ($flag == true) {
-						if (!empty($result->name)) {
-							$wpdb->update(
-								$table,
-								$data,
-								[
-									'name'			=> 'wpaicg_settings'
-								],
-								[
-									'%s',
-									'%s',
-									'%s',
-									'%s'
-								],
-								[
-									'%s'
-								]
-							);
-						} else {
-							$wpdb->insert(
-								$table,
-								$data,
-								[
-									'%s',
-									'%s',
-									'%s',
-									'%s'
-								]
-							);
-						}
-
-						$message = "Records successfully updated!";
-					}
-				}
-	?>
+	<?php 
+    }
+    
+    public function wpaicg_api_settings()
+    {
+        $flag = true;
+        $errors = '';
+        
+        if ( isset( $_POST['wpaicg_submit'] ) ) {
+            global  $wpdb ;
+            $table = $wpdb->prefix . 'wpaicg';
+            $result = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE name = %s", 'wpaicg_settings' ) );
+            $newData = [];
+            extract( $_POST['wpaicg_settings'] );
+            
+            if ( empty(floatval( $temperature )) || empty(intval( $max_tokens )) || empty(floatval( $top_p )) || empty(intval( $best_of )) || empty(floatval( $frequency_penalty )) || empty($api_key) || empty($img_size) || empty(floatval( $presence_penalty )) ) {
+                $errors = "*please fill all details";
+                $flag = false;
+            }
+            
+            $data = [
+                'name'              => 'wpaicg_settings',
+                'temperature'       => $temperature,
+                'max_tokens'        => $max_tokens,
+                'top_p'             => $top_p,
+                'best_of'           => $best_of,
+                'frequency_penalty' => $frequency_penalty,
+                'presence_penalty'  => $presence_penalty,
+                'img_size'          => $img_size,
+                'api_key'           => $api_key,
+                'added_date'        => date( 'Y-m-d H:i:s' ),
+                'modified_date'     => date( 'Y-m-d H:i:s' ),
+            ];
+            
+            if ( $flag == true ) {
+                
+                if ( !empty($result->name) ) {
+                    $wpdb->update(
+                        $table,
+                        $data,
+                        [
+                        'name' => 'wpaicg_settings',
+                    ],
+                        [
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s'
+                    ],
+                        [ '%s' ]
+                    );
+                } else {
+                    $wpdb->insert( $table, $data, [
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s'
+                    ] );
+                }
+                
+                $message = "Records successfully updated!";
+            }
+        
+        }
+        
+        ?>
 		<div class="wrap" id="titlediv">
-			<form action="<?php echo esc_url($_SERVER['REQUEST_URI']); ?>" method="post">
+			<form action="<?php 
+        echo  esc_url( $_SERVER['REQUEST_URI'] ) ;
+        ?>" method="post">
 				<table class="form-table">
 					<tr>
-						<h1><?php echo esc_html(__("WP-AI Settings", "wp-ai-content-generator")); ?></h1>
+						<h1><?php 
+        echo  esc_html( __( "WP-AI Settings", "wp-ai-content-generator" ) ) ;
+        ?></h1>
 					</tr>
 					<tr>
-						<?php
-						if (!empty($message) && $flag == true) :
-							echo "<h4 style='color:green;'>" . esc_html($message) . "</h4>";
-						else :
-							echo "<h4 style='color:red;'>" . esc_html($errors) . "</h4>";
-						endif;
-						?>
+						<?php 
+        
+        if ( !empty($message) && $flag == true ) {
+            echo  "<h4 style='color:green;'>" . esc_html( $message ) . "</h4>" ;
+        } else {
+            echo  "<h4 style='color:red;'>" . esc_html( $errors ) . "</h4>" ;
+        }
+        
+        ?>
 					</tr>
-					<?php
-					global $wpdb;
-					$table 			= $wpdb->prefix . 'wpaicg';
-					$existingValue 	= $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE name = %s", 'wpaicg_settings'), ARRAY_A);
-
-					$fieldsArray = ['temperature', 'max_tokens', 'top_p', 'best_of', 'frequency_penalty', 'presence_penalty', 'api_key', 'img_size'];
-					foreach ($fieldsArray as $key => $name) : ?>
+					<?php 
+        global  $wpdb ;
+        $table = $wpdb->prefix . 'wpaicg';
+        $existingValue = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE name = %s", 'wpaicg_settings' ), ARRAY_A );
+        $fieldsArray = [
+            'temperature',
+            'max_tokens',
+            'top_p',
+            'best_of',
+            'frequency_penalty',
+            'presence_penalty',
+            'api_key',
+            'img_size'
+        ];
+        foreach ( $fieldsArray as $key => $name ) {
+            ?>
 						<tr>
 							<th scope="row">
-								<label style="text-transform: capitalize;" for="label_<?php echo esc_html($key); ?>">
-									<?php echo esc_html(__(str_replace('_', ' ', $name) . ":", "wp-ai-content-generator")); ?>
+								<label style="text-transform: capitalize;" for="label_<?php 
+            echo  esc_html( $key ) ;
+            ?>">
+									<?php 
+            echo  esc_html( __( str_replace( '_', ' ', $name ) . ":", "wp-ai-content-generator" ) ) ;
+            ?>
 								</label>
 							</th>
 							<td>
-								<input type="text" id="label_<?php echo esc_html($key); ?>" value="<?php echo esc_html($existingValue[$name]); ?>" class="regular-text" name="wpaicg_settings[<?php echo esc_html($name); ?>]" />
+								<input type="text" id="label_<?php 
+            echo  esc_html( $key ) ;
+            ?>" value="<?php 
+            echo  esc_html( $existingValue[$name] ) ;
+            ?>" class="regular-text" name="wpaicg_settings[<?php 
+            echo  esc_html( $name ) ;
+            ?>]" />
 							</td>
 						</tr>
-					<?php endforeach; ?>
+					<?php 
+        }
+        ?>
 					<tr>
 						<!-- add link to get api key from openai website -->
-						<td><a href="https://beta.openai.com/account/api-keys" target="_blank"><?php echo esc_html(__("Get API Key", "wp-ai-content-generator")); ?></a></td>
+						<td><a href="https://beta.openai.com/account/api-keys" target="_blank"><?php 
+        echo  esc_html( __( "Get API Key", "wp-ai-content-generator" ) ) ;
+        ?></a></td>
 					<tr>
 						<td style="padding:0;">
 							<p class="submit">
-								<button type="submit" value="save" name="wpaicg_submit" class="button button-primary button-large"><span><em><?php echo esc_html(__("Save", "wp-ai-content-generator")); ?></em></span></button>
+								<button type="submit" value="save" name="wpaicg_submit" class="button button-primary button-large"><span><em><?php 
+        echo  esc_html( __( "Save", "wp-ai-content-generator" ) ) ;
+        ?></em></span></button>
 							</p>
 						</td>
 					</tr>
 				</table>
 			</form>
 		</div>
-	<?php
-			}
-
-			public static function add_wp_ai_metabox()
-			{
-				$screens = ['post', 'wporg_cpt'];
-				foreach ($screens as $screen) {
-					add_meta_box(
-						'wpaicg_preview',
-						__('GPT-3 Content Generator', 'wwu-api'),
-						[self::class, 'html'],
-						$screen,
-						'advanced',
-						'high'
-					);
-				}
-			}
-
-			/**
-			 * Save the meta box selections.
-			 *
-			 * @param int $post_id  The post ID.
-			 */
-			public static function save(int $post_id)
-			{
-				if (array_key_exists('wpaicg_settings', $_POST)) {
-					update_post_meta(
-						$post_id,
-						'_wporg_meta_key',
-						$_POST['wpaicg_settings']
-					);
-				}
-			}
-
-			/**
-			 * Display the meta box HTML to the user.
-			 *
-			 * @param WP_Post $post   Post object.
-			 */
-			public static function html($post)
-			{
-				$value = get_post_meta($post->ID, '_wporg_meta_key', true);
-				$_wporg_preview_title = get_post_meta($post->ID, '_wporg_preview_title', true);
-				$_wporg_number_of_heading = get_post_meta($post->ID, '_wporg_number_of_heading', true);
-				$_wporg_add_img = get_post_meta($post->ID, '_wporg_add_img', true);
-				$_wporg_language = get_post_meta($post->ID, '_wporg_language', true);
-				$_wporg_add_intro = get_post_meta($post->ID, '_wporg_add_intro', true);
-				$_wporg_add_conclusion = get_post_meta($post->ID, '_wporg_add_conclusion', true);
-				$_wporg_writing_style = get_post_meta($post->ID, '_wporg_writing_style', true);
-				$_wporg_writing_tone = get_post_meta($post->ID, '_wporg_writing_tone', true);
-				$wpai_keywords = get_post_meta($post->ID, '_wporg_keywords', true);
-	?>
+	<?php 
+    }
+    
+    public static function add_wp_ai_metabox()
+    {
+        $screens = [ 'post', 'wporg_cpt' ];
+        foreach ( $screens as $screen ) {
+            add_meta_box(
+                'wpaicg_preview',
+                __( 'GPT-3 Content Generator', 'wwu-api' ),
+                [ self::class, 'html' ],
+                $screen,
+                'advanced',
+                'high'
+            );
+        }
+    }
+    
+    /**
+     * Save the meta box selections.
+     *
+     * @param int $post_id  The post ID.
+     */
+    public static function save( int $post_id )
+    {
+        if ( array_key_exists( 'wpaicg_settings', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_meta_key', $_POST['wpaicg_settings'] );
+        }
+    }
+    
+    /**
+     * Display the meta box HTML to the user.
+     *
+     * @param WP_Post $post   Post object.
+     */
+    public static function html( $post )
+    {
+        $value = get_post_meta( $post->ID, '_wporg_meta_key', true );
+        $_wporg_preview_title = get_post_meta( $post->ID, '_wporg_preview_title', true );
+        $_wporg_number_of_heading = get_post_meta( $post->ID, '_wporg_number_of_heading', true );
+        $_wporg_add_img = get_post_meta( $post->ID, '_wporg_add_img', true );
+        $_wporg_language = get_post_meta( $post->ID, '_wporg_language', true );
+        $_wporg_add_intro = get_post_meta( $post->ID, '_wporg_add_intro', true );
+        $_wporg_add_conclusion = get_post_meta( $post->ID, '_wporg_add_conclusion', true );
+        $_wporg_writing_style = get_post_meta( $post->ID, '_wporg_writing_style', true );
+        $_wporg_writing_tone = get_post_meta( $post->ID, '_wporg_writing_tone', true );
+        $wpai_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
+        ?>
 
 		<table width="100%">
 			<tr>
-				<td><label for="label_title"><?php echo esc_html(__("Language", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_title"><?php 
+        echo  esc_html( __( "Language", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 				<td>
 					<select name="_wporg_language" id="wpai_language">
-						<option value="en" <?php echo ($_wporg_language == 'en') ? 'selected' : ''; ?>>English</option>
-						<option value="nl" <?php echo ($_wporg_language == 'nl') ? 'selected' : ''; ?>>Dutch</option>
-						<option value="fr" <?php echo ($_wporg_language == 'fr') ? 'selected' : ''; ?>>French</option>
-						<option value="de" <?php echo ($_wporg_language == 'de') ? 'selected' : ''; ?>>German</option>
-						<option value="hi" <?php echo ($_wporg_language == 'hi') ? 'selected' : ''; ?>>Hindi</option>
-						<option value="id" <?php echo ($_wporg_language == 'id') ? 'selected' : ''; ?>>Indonesian</option>
-						<option value="it" <?php echo ($_wporg_language == 'it') ? 'selected' : ''; ?>>Italian</option>
-						<option value="ja" <?php echo ($_wporg_language == 'ja') ? 'selected' : ''; ?>>Japanese</option>
-						<option value="zh" <?php echo ($_wporg_language == 'zh') ? 'selected' : ''; ?>>Chinese</option>
-						<option value="ko" <?php echo ($_wporg_language == 'ko') ? 'selected' : ''; ?>>Korean</option>
-						<option value="pt" <?php echo ($_wporg_language == 'pt') ? 'selected' : ''; ?>>Portuguese</option>
-						<option value="ru" <?php echo ($_wporg_language == 'ru') ? 'selected' : ''; ?>>Russian</option>
-						<option value="es" <?php echo ($_wporg_language == 'es') ? 'selected' : ''; ?>>Spanish</option>
-						<option value="tr" <?php echo ($_wporg_language == 'tr') ? 'selected' : ''; ?>>Turkish</option>
+						<option value="en" <?php 
+        echo  ( $_wporg_language == 'en' ? 'selected' : '' ) ;
+        ?>>English</option>
+						<option value="nl" <?php 
+        echo  ( $_wporg_language == 'nl' ? 'selected' : '' ) ;
+        ?>>Dutch</option>
+						<option value="fr" <?php 
+        echo  ( $_wporg_language == 'fr' ? 'selected' : '' ) ;
+        ?>>French</option>
+						<option value="de" <?php 
+        echo  ( $_wporg_language == 'de' ? 'selected' : '' ) ;
+        ?>>German</option>
+						<option value="hi" <?php 
+        echo  ( $_wporg_language == 'hi' ? 'selected' : '' ) ;
+        ?>>Hindi</option>
+						<option value="id" <?php 
+        echo  ( $_wporg_language == 'id' ? 'selected' : '' ) ;
+        ?>>Indonesian</option>
+						<option value="it" <?php 
+        echo  ( $_wporg_language == 'it' ? 'selected' : '' ) ;
+        ?>>Italian</option>
+						<option value="ja" <?php 
+        echo  ( $_wporg_language == 'ja' ? 'selected' : '' ) ;
+        ?>>Japanese</option>
+						<option value="zh" <?php 
+        echo  ( $_wporg_language == 'zh' ? 'selected' : '' ) ;
+        ?>>Chinese</option>
+						<option value="ko" <?php 
+        echo  ( $_wporg_language == 'ko' ? 'selected' : '' ) ;
+        ?>>Korean</option>
+						<option value="pt" <?php 
+        echo  ( $_wporg_language == 'pt' ? 'selected' : '' ) ;
+        ?>>Portuguese</option>
+						<option value="ru" <?php 
+        echo  ( $_wporg_language == 'ru' ? 'selected' : '' ) ;
+        ?>>Russian</option>
+						<option value="es" <?php 
+        echo  ( $_wporg_language == 'es' ? 'selected' : '' ) ;
+        ?>>Spanish</option>
+						<option value="tr" <?php 
+        echo  ( $_wporg_language == 'tr' ? 'selected' : '' ) ;
+        ?>>Turkish</option>
 					</select>
 				</td>
 			<tr>
-				<td><label for="label_title"><?php echo esc_html(__("Title", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_title"><?php 
+        echo  esc_html( __( "Title", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php echo esc_html($_wporg_preview_title); ?>"></td>
+				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php 
+        echo  esc_html( $_wporg_preview_title ) ;
+        ?>"></td>
 			</tr>
-			<?php
-    		// This "if" block will be auto removed from the Free version.
-    		if ( wpaicg_gacg_fs()->is__premium_only() ) {
-			?>
-			
-			<tr>
-				<td><label for="label_keywords"><?php echo esc_html(__("Add Keywords? (Use comma to seperate keywords)", "wp-ai-content-generator")); ?></label></td>
-			</tr>
-			<tr>
-			<td>
-				<input type="text" id="wpai_keywords" placeholder="battery life, cost, user friendliness" class="wpai-content-title-input" name="_wporg_keywords" value="<?php echo esc_html($wpai_keywords); ?>"></td>
-			</tr>
-			<?php
-						}
-						else { ?>
+			<?php 
+        ?>
 									<tr>
-				<td><label for="label_keywords"><?php echo esc_html(__("Add Keywords? (Use comma to seperate keywords)", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_keywords"><?php 
+        echo  esc_html( __( "Add Keywords? (Use comma to seperate keywords)", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 			<td>
 				<input type="text" disabled placeholder="Upgrade your plan to use this feature"></td>
 			</tr>
-			<?php
-						}
-					?>
+			<?php 
+        ?>
 
 
 			<tr>
-				<td><label for="label_title"><?php echo esc_html(__("How many headings?", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_title"><?php 
+        echo  esc_html( __( "How many headings?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="number" placeholder="5" id="wpai_number_of_heading" rows="20" cols="20" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php echo esc_html($_wporg_number_of_heading); ?>">
+				<td><input type="number" placeholder="5" id="wpai_number_of_heading" rows="20" cols="20" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php 
+        echo  esc_html( $_wporg_number_of_heading ) ;
+        ?>">
 				</td>
 			</tr>
 			<tr>
-				<td><label for="label_style"><?php echo esc_html(__("Writing Style", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_style"><?php 
+        echo  esc_html( __( "Writing Style", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 				<td>
 					<select name="_wporg_writing_style" id="wpai_writing_style">
-						<option value="infor" <?php echo ($_wporg_writing_style == 'infor') ? 'selected' : ''; ?>>Informative</option>
-						<option value="descr" <?php echo ($_wporg_writing_style == 'descr') ? 'selected' : ''; ?>>Descriptive</option>
-						<option value="creat" <?php echo ($_wporg_writing_style == 'creat') ? 'selected' : ''; ?>>Creative</option>
-						<option value="narra" <?php echo ($_wporg_writing_style == 'narra') ? 'selected' : ''; ?>>Narrative</option>
-						<option value="persu" <?php echo ($_wporg_writing_style == 'persu') ? 'selected' : ''; ?>>Persuasive</option>
-						<option value="expos" <?php echo ($_wporg_writing_style == 'expos') ? 'selected' : ''; ?>>Expository</option>
-						<option value="refle" <?php echo ($_wporg_writing_style == 'refle') ? 'selected' : ''; ?>>Reflective</option>
-						<option value="argum" <?php echo ($_wporg_writing_style == 'argum') ? 'selected' : ''; ?>>Argumentative</option>
-						<option value="analy" <?php echo ($_wporg_writing_style == 'analy') ? 'selected' : ''; ?>>Analytical</option>
-						<option value="criti" <?php echo ($_wporg_writing_style == 'criti') ? 'selected' : ''; ?>>Critical</option>
-						<option value="evalu" <?php echo ($_wporg_writing_style == 'evalu') ? 'selected' : ''; ?>>Evaluative</option>
-						<option value="journ" <?php echo ($_wporg_writing_style == 'journ') ? 'selected' : ''; ?>>Journalistic</option>
-						<option value="techn" <?php echo ($_wporg_writing_style == 'techn') ? 'selected' : ''; ?>>Technical</option>
-						<?php
-    		// This "if" block will be auto removed from the Free version.
-    		if ( wpaicg_gacg_fs()->is__premium_only() ) {
-			?>
-						<option value="repor" <?php echo ($_wporg_writing_style == 'repor') ? 'selected' : ''; ?>>Report</option>
-						<option value="resea" <?php echo ($_wporg_writing_style == 'resea') ? 'selected' : ''; ?>>Research</option>
-
-						<?php
-						}
-						else { ?>
+						<option value="infor" <?php 
+        echo  ( $_wporg_writing_style == 'infor' ? 'selected' : '' ) ;
+        ?>>Informative</option>
+						<option value="descr" <?php 
+        echo  ( $_wporg_writing_style == 'descr' ? 'selected' : '' ) ;
+        ?>>Descriptive</option>
+						<option value="creat" <?php 
+        echo  ( $_wporg_writing_style == 'creat' ? 'selected' : '' ) ;
+        ?>>Creative</option>
+						<option value="narra" <?php 
+        echo  ( $_wporg_writing_style == 'narra' ? 'selected' : '' ) ;
+        ?>>Narrative</option>
+						<option value="persu" <?php 
+        echo  ( $_wporg_writing_style == 'persu' ? 'selected' : '' ) ;
+        ?>>Persuasive</option>
+						<option value="expos" <?php 
+        echo  ( $_wporg_writing_style == 'expos' ? 'selected' : '' ) ;
+        ?>>Expository</option>
+						<option value="refle" <?php 
+        echo  ( $_wporg_writing_style == 'refle' ? 'selected' : '' ) ;
+        ?>>Reflective</option>
+						<option value="argum" <?php 
+        echo  ( $_wporg_writing_style == 'argum' ? 'selected' : '' ) ;
+        ?>>Argumentative</option>
+						<option value="analy" <?php 
+        echo  ( $_wporg_writing_style == 'analy' ? 'selected' : '' ) ;
+        ?>>Analytical</option>
+						<option value="criti" <?php 
+        echo  ( $_wporg_writing_style == 'criti' ? 'selected' : '' ) ;
+        ?>>Critical</option>
+						<option value="evalu" <?php 
+        echo  ( $_wporg_writing_style == 'evalu' ? 'selected' : '' ) ;
+        ?>>Evaluative</option>
+						<option value="journ" <?php 
+        echo  ( $_wporg_writing_style == 'journ' ? 'selected' : '' ) ;
+        ?>>Journalistic</option>
+						<option value="techn" <?php 
+        echo  ( $_wporg_writing_style == 'techn' ? 'selected' : '' ) ;
+        ?>>Technical</option>
+						<?php 
+        ?>
 							<!-- add text PREMIUM FEATURES -->
 							<option disabled> -- PREMIUM FEATURES -- </option>
 							<option disabled>Report</option>
 							<option disabled>Research</option>
-						<?php
-						}
-						?>
+						<?php 
+        ?>
 					</select>
 				</td>
 			<tr>
 			<tr>
-				<td><label for="label_tone"><?php echo esc_html(__("Writing Tone", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_tone"><?php 
+        echo  esc_html( __( "Writing Tone", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 				<td>
 					<select name="_wporg_writing_tone" id="wpai_writing_tone">
-						<option value="formal" <?php echo ($_wporg_writing_tone == 'formal') ? 'selected' : ''; ?>>Formal</option>
-						<option value="neutr" <?php echo ($_wporg_writing_tone == 'neutr') ? 'selected' : ''; ?>>Neutral</option>
-						<option value="asser" <?php echo ($_wporg_writing_tone == 'asser') ? 'selected' : ''; ?>>Assertive</option>
-						<option value="cheer" <?php echo ($_wporg_writing_tone == 'cheer') ? 'selected' : ''; ?>>Cheerful</option>
-						<option value="humor" <?php echo ($_wporg_writing_tone == 'humor') ? 'selected' : ''; ?>>Humorous</option>
-						<option value="informal" <?php echo ($_wporg_writing_tone == 'informal') ? 'selected' : ''; ?>>Informal</option>
-						<option value="inspi" <?php echo ($_wporg_writing_tone == 'inspi') ? 'selected' : ''; ?>>Inspirational</option>
-						<option value="sarca" <?php echo ($_wporg_writing_tone == 'sarca') ? 'selected' : ''; ?>>Sarcastic</option>
-						<option value="skept" <?php echo ($_wporg_writing_tone == 'skept') ? 'selected' : ''; ?>>Skeptical</option>
-						<?php
-    		// This "if" block will be auto removed from the Free version.
-    		if ( wpaicg_gacg_fs()->is__premium_only() ) {
-			?>
-						<option value="optim" <?php echo ($_wporg_writing_tone == 'optim') ? 'selected' : ''; ?>>Optimistic</option>
-						<option value="worry" <?php echo ($_wporg_writing_tone == 'worry') ? 'selected' : ''; ?>>Worried</option>
-						<option value="curio" <?php echo ($_wporg_writing_tone == 'curio') ? 'selected' : ''; ?>>Curious</option>
-						<option value="surpr" <?php echo ($_wporg_writing_tone == 'surpr') ? 'selected' : ''; ?>>Surprised</option>
-						<option value="encou" <?php echo ($_wporg_writing_tone == 'encou') ? 'selected' : ''; ?>>Encouraging</option>
-						<option value="disap" <?php echo ($_wporg_writing_tone == 'disap') ? 'selected' : ''; ?>>Disappointed</option>
-						
-						<?php
-						}
-						else { ?>
+						<option value="formal" <?php 
+        echo  ( $_wporg_writing_tone == 'formal' ? 'selected' : '' ) ;
+        ?>>Formal</option>
+						<option value="neutr" <?php 
+        echo  ( $_wporg_writing_tone == 'neutr' ? 'selected' : '' ) ;
+        ?>>Neutral</option>
+						<option value="asser" <?php 
+        echo  ( $_wporg_writing_tone == 'asser' ? 'selected' : '' ) ;
+        ?>>Assertive</option>
+						<option value="cheer" <?php 
+        echo  ( $_wporg_writing_tone == 'cheer' ? 'selected' : '' ) ;
+        ?>>Cheerful</option>
+						<option value="humor" <?php 
+        echo  ( $_wporg_writing_tone == 'humor' ? 'selected' : '' ) ;
+        ?>>Humorous</option>
+						<option value="informal" <?php 
+        echo  ( $_wporg_writing_tone == 'informal' ? 'selected' : '' ) ;
+        ?>>Informal</option>
+						<option value="inspi" <?php 
+        echo  ( $_wporg_writing_tone == 'inspi' ? 'selected' : '' ) ;
+        ?>>Inspirational</option>
+						<option value="sarca" <?php 
+        echo  ( $_wporg_writing_tone == 'sarca' ? 'selected' : '' ) ;
+        ?>>Sarcastic</option>
+						<option value="skept" <?php 
+        echo  ( $_wporg_writing_tone == 'skept' ? 'selected' : '' ) ;
+        ?>>Skeptical</option>
+						<?php 
+        ?>
 							<!-- add text PREMIUM FEATURES -->
 							<option disabled> -- PREMIUM FEATURES -- </option>
-							<option value="optim" disabled <?php echo ($_wporg_writing_tone == 'optim') ? 'selected' : ''; ?>>Optimistic</option>
-							<option value="worry" disabled <?php echo ($_wporg_writing_tone == 'worry') ? 'selected' : ''; ?>>Worried</option>
-							<option value="curio" disabled <?php echo ($_wporg_writing_tone == 'curio') ? 'selected' : ''; ?>>Curious</option>
-							<option value="surpr" disabled <?php echo ($_wporg_writing_tone == 'surpr') ? 'selected' : ''; ?>>Surprised</option>
-							<option value="encou" disabled <?php echo ($_wporg_writing_tone == 'encou') ? 'selected' : ''; ?>>Encouraging</option>
-							<option value="disap" disabled <?php echo ($_wporg_writing_tone == 'disap') ? 'selected' : ''; ?>>Disappointed</option>
-						<?php
-						}
-						?>
+							<option value="optim" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'optim' ? 'selected' : '' ) ;
+        ?>>Optimistic</option>
+							<option value="worry" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'worry' ? 'selected' : '' ) ;
+        ?>>Worried</option>
+							<option value="curio" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'curio' ? 'selected' : '' ) ;
+        ?>>Curious</option>
+							<option value="surpr" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'surpr' ? 'selected' : '' ) ;
+        ?>>Surprised</option>
+							<option value="encou" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'encou' ? 'selected' : '' ) ;
+        ?>>Encouraging</option>
+							<option value="disap" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'disap' ? 'selected' : '' ) ;
+        ?>>Disappointed</option>
+						<?php 
+        ?>
 
 							
 					</select>
 				</td>
 			<tr>
 			<tr>
-				<td><label for="label_img"><?php echo esc_html(__("Add Image?", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_img"><?php 
+        echo  esc_html( __( "Add Image?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_img" class="wpai-content-title-input" name="_wporg_add_img" value="1"></td>
 			</tr>
 			<tr>
-				<td><label for="label_intro"><?php echo esc_html(__("Add Introduction?", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_intro"><?php 
+        echo  esc_html( __( "Add Introduction?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_intro" class="wpai-content-title-input" name="_wporg_add_intro" value="1"></td>
 			</tr>
 			<tr>
-				<td><label for="label_conclusion"><?php echo esc_html(__("Add Conclusion?", "wp-ai-content-generator")); ?></label></td>
+				<td><label for="label_conclusion"><?php 
+        echo  esc_html( __( "Add Conclusion?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_conclusion" class="wpai-content-title-input" name="_wporg_add_conclusion" value="1"></td>
 			</tr>
 			<tr>
-				<td><textarea id="preview_box" rows="20" cols="20" class="wpai-content-generator-textarea"><?php echo esc_html($value); ?></textarea></td>
+				<td><textarea id="preview_box" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
+        echo  esc_html( $value ) ;
+        ?></textarea></td>
 			</tr>
 			<tr>
 				<td><button type="submit" name="get_preview" id="load_plugin_settings" class="button button-primary button-large">Generate</button></td>
@@ -2316,9 +4228,9 @@ class Wp_Ai_Content_Generator_Admin
 			<div></div>
 			<div></div>
 		</div>
-<?php
-			}
-		}
+<?php 
+    }
 
-		add_action('add_meta_boxes', ['Wp_Ai_Content_Generator_Admin', 'add_wp_ai_metabox']);
-		add_action('save_post', ['Wp_Ai_Content_Generator_Admin', 'save']);
+}
+add_action( 'add_meta_boxes', [ 'Wp_Ai_Content_Generator_Admin', 'add_wp_ai_metabox' ] );
+add_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
