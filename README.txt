@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.17
+Stable tag: 1.4.18
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -34,7 +34,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 == Features ==
 
 * Generate high-quality, longer articles using OpenAI's GPT-3 language model (text-davinci-003).
-* Support for 14 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, Indonesian, Turkish, Polish and Ukrainian.
+* Support for 15 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, Indonesian, Turkish, Polish, Ukrainian and Arabic.
 * Customize the generated content with options for temperature, maximum tokens, top p, best of, frequency penalty, and presence penalty.
 * Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, journalistic and technical.
 * Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, sarcastic and skeptical.
@@ -106,6 +106,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.18 =
+* Arabic langauge support added.
 
 = 1.4.17 =
 * Bug fix.

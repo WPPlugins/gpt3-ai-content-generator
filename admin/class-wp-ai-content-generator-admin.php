@@ -197,7 +197,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                             if ( $wpai_language == "uk" ) {
                                                                                 $writing_style = "описовий";
                                                                             } else {
-                                                                                $writing_style = "descriptive";
+                                                                                
+                                                                                if ( $wpai_language == "ar" ) {
+                                                                                    $writing_style = "وصفي";
+                                                                                } else {
+                                                                                    $writing_style = "descriptive";
+                                                                                }
+                                                                            
                                                                             }
                                                                         
                                                                         }
@@ -303,7 +309,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                 if ( $wpai_language == "uk" ) {
                                                                                     $writing_style = "творчий";
                                                                                 } else {
-                                                                                    $writing_style = "creative";
+                                                                                    
+                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                        $writing_style = "إبداعي";
+                                                                                    } else {
+                                                                                        $writing_style = "creative";
+                                                                                    }
+                                                                                
                                                                                 }
                                                                             
                                                                             }
@@ -409,7 +421,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                     if ( $wpai_language == "uk" ) {
                                                                                         $writing_style = "розповідь";
                                                                                     } else {
-                                                                                        $writing_style = "narrative";
+                                                                                        
+                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                            $writing_style = "قصة";
+                                                                                        } else {
+                                                                                            $writing_style = "narrative";
+                                                                                        }
+                                                                                    
                                                                                     }
                                                                                 
                                                                                 }
@@ -515,7 +533,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                         if ( $wpai_language == "uk" ) {
                                                                                             $writing_style = "переконливий";
                                                                                         } else {
-                                                                                            $writing_style = "persuasive";
+                                                                                            
+                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                $writing_style = "مقنع";
+                                                                                            } else {
+                                                                                                $writing_style = "persuasive";
+                                                                                            }
+                                                                                        
                                                                                         }
                                                                                     
                                                                                     }
@@ -621,7 +645,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                             if ( $wpai_language == "uk" ) {
                                                                                                 $writing_style = "описовий";
                                                                                             } else {
-                                                                                                $writing_style = "expository";
+                                                                                                
+                                                                                                if ( $wpai_language == "ar" ) {
+                                                                                                    $writing_style = "وصفي";
+                                                                                                } else {
+                                                                                                    $writing_style = "expository";
+                                                                                                }
+                                                                                            
                                                                                             }
                                                                                         
                                                                                         }
@@ -727,7 +757,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                     $writing_style = "інформативний";
                                                                                                 } else {
-                                                                                                    $writing_style = "informative";
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                        $writing_style = "معلوماتي";
+                                                                                                    } else {
+                                                                                                        $writing_style = "informative";
+                                                                                                    }
+                                                                                                
                                                                                                 }
                                                                                             
                                                                                             }
@@ -834,7 +870,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                     if ( $wpai_language == "uk" ) {
                                                                                                         $writing_style = "рефлексивний";
                                                                                                     } else {
-                                                                                                        $writing_style = "reflective";
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                            $writing_style = "مرئي";
+                                                                                                        } else {
+                                                                                                            $writing_style = "reflective";
+                                                                                                        }
+                                                                                                    
                                                                                                     }
                                                                                                 
                                                                                                 }
@@ -941,7 +983,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                         if ( $wpai_language == "uk" ) {
                                                                                                             $writing_style = "аргументативний";
                                                                                                         } else {
-                                                                                                            $writing_style = "argumentative";
+                                                                                                            
+                                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                                $writing_style = "مناقشة";
+                                                                                                            } else {
+                                                                                                                $writing_style = "argumentative";
+                                                                                                            }
+                                                                                                        
                                                                                                         }
                                                                                                     
                                                                                                     }
@@ -1047,7 +1095,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                             if ( $wpai_language == "uk" ) {
                                                                                                                 $writing_style = "аналітичний";
                                                                                                             } else {
-                                                                                                                $writing_style = "analytical";
+                                                                                                                
+                                                                                                                if ( $wpai_language == "ar" ) {
+                                                                                                                    $writing_style = "تحليلي";
+                                                                                                                } else {
+                                                                                                                    $writing_style = "analytical";
+                                                                                                                }
+                                                                                                            
                                                                                                             }
                                                                                                         
                                                                                                         }
@@ -1153,7 +1207,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                                     $writing_style = "критичний";
                                                                                                                 } else {
-                                                                                                                    $writing_style = "critical";
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                                        $writing_style = "حريص";
+                                                                                                                    } else {
+                                                                                                                        $writing_style = "critical";
+                                                                                                                    }
+                                                                                                                
                                                                                                                 }
                                                                                                             
                                                                                                             }
@@ -1259,7 +1319,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                     if ( $wpai_language == "uk" ) {
                                                                                                                         $writing_style = "оцінювальний";
                                                                                                                     } else {
-                                                                                                                        $writing_style = "evaluative";
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                                            $writing_style = "تقييمي";
+                                                                                                                        } else {
+                                                                                                                            $writing_style = "evaluative";
+                                                                                                                        }
+                                                                                                                    
                                                                                                                     }
                                                                                                                 
                                                                                                                 }
@@ -1365,7 +1431,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                         if ( $wpai_language == "uk" ) {
                                                                                                                             $writing_style = "журналістський";
                                                                                                                         } else {
-                                                                                                                            $writing_style = "journalistic";
+                                                                                                                            
+                                                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                                                $writing_style = "صحفي";
+                                                                                                                            } else {
+                                                                                                                                $writing_style = "journalistic";
+                                                                                                                            }
+                                                                                                                        
                                                                                                                         }
                                                                                                                     
                                                                                                                     }
@@ -1471,7 +1543,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                             if ( $wpai_language == "uk" ) {
                                                                                                                                 $writing_style = "технічний";
                                                                                                                             } else {
-                                                                                                                                $writing_style = "technical";
+                                                                                                                                
+                                                                                                                                if ( $wpai_language == "ar" ) {
+                                                                                                                                    $writing_style = "فني";
+                                                                                                                                } else {
+                                                                                                                                    $writing_style = "technical";
+                                                                                                                                }
+                                                                                                                            
                                                                                                                             }
                                                                                                                         
                                                                                                                         }
@@ -1577,7 +1655,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                                                     $writing_style = "звіт";
                                                                                                                                 } else {
-                                                                                                                                    $writing_style = "report";
+                                                                                                                                    
+                                                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                                                        $writing_style = "تقرير";
+                                                                                                                                    } else {
+                                                                                                                                        $writing_style = "report";
+                                                                                                                                    }
+                                                                                                                                
                                                                                                                                 }
                                                                                                                             
                                                                                                                             }
@@ -1683,7 +1767,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                                     if ( $wpai_language == "uk" ) {
                                                                                                                                         $writing_style = "дослідження";
                                                                                                                                     } else {
-                                                                                                                                        $writing_style = "research";
+                                                                                                                                        
+                                                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                                                            $writing_style = "بحث";
+                                                                                                                                        } else {
+                                                                                                                                            $writing_style = "research";
+                                                                                                                                        }
+                                                                                                                                    
                                                                                                                                     }
                                                                                                                                 
                                                                                                                                 }
@@ -1788,7 +1878,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                                     if ( $wpai_language == "uk" ) {
                                                                                                                                         $writing_style = "інформативний";
                                                                                                                                     } else {
-                                                                                                                                        $writing_style = "informative";
+                                                                                                                                        
+                                                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                                                            $writing_style = "معلوماتي";
+                                                                                                                                        } else {
+                                                                                                                                            $writing_style = "informative";
+                                                                                                                                        }
+                                                                                                                                    
                                                                                                                                     }
                                                                                                                                 
                                                                                                                                 }
@@ -1920,7 +2016,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                         if ( $wpai_language == "uk" ) {
                                                                             $tone_text = "Тон письма: напористий";
                                                                         } else {
-                                                                            $tone_text = "Writing tone: assertive";
+                                                                            
+                                                                            if ( $wpai_language == "ar" ) {
+                                                                                $tone_text = "نغمة الكتابة: حازمة";
+                                                                            } else {
+                                                                                $tone_text = "Writing tone: assertive";
+                                                                            }
+                                                                        
                                                                         }
                                                                     
                                                                     }
@@ -2020,7 +2122,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                             if ( $wpai_language == "uk" ) {
                                                                                 $tone_text = "Тон письма: веселий";
                                                                             } else {
-                                                                                $tone_text = "Writing tone: cheerful";
+                                                                                
+                                                                                if ( $wpai_language == "ar" ) {
+                                                                                    $tone_text = "نغمة الكتابة: مرح";
+                                                                                } else {
+                                                                                    $tone_text = "Writing tone: cheerful";
+                                                                                }
+                                                                            
                                                                             }
                                                                         
                                                                         }
@@ -2120,7 +2228,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                 if ( $wpai_language == "uk" ) {
                                                                                     $tone_text = "Тон письма: гумористичний";
                                                                                 } else {
-                                                                                    $tone_text = "Writing tone: humorous";
+                                                                                    
+                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                        $tone_text = "نغمة الكتابة: روح الدعابة";
+                                                                                    } else {
+                                                                                        $tone_text = "Writing tone: humorous";
+                                                                                    }
+                                                                                
                                                                                 }
                                                                             
                                                                             }
@@ -2220,7 +2334,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                     if ( $wpai_language == "uk" ) {
                                                                                         $tone_text = "Тон письма: надихаючий";
                                                                                     } else {
-                                                                                        $tone_text = "Writing tone: inspirational";
+                                                                                        
+                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                            $tone_text = "نغمة الكتابة: ملهمة";
+                                                                                        } else {
+                                                                                            $tone_text = "Writing tone: inspirational";
+                                                                                        }
+                                                                                    
                                                                                     }
                                                                                 
                                                                                 }
@@ -2320,7 +2440,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                         if ( $wpai_language == "uk" ) {
                                                                                             $tone_text = "Тон письма: саркастичний";
                                                                                         } else {
-                                                                                            $tone_text = "Writing tone: sarcastic";
+                                                                                            
+                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                $tone_text = "نغمة الكتابة: ساخرة";
+                                                                                            } else {
+                                                                                                $tone_text = "Writing tone: sarcastic";
+                                                                                            }
+                                                                                        
                                                                                         }
                                                                                     
                                                                                     }
@@ -2420,7 +2546,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                             if ( $wpai_language == "uk" ) {
                                                                                                 $tone_text = "Тон письма: неформальний";
                                                                                             } else {
-                                                                                                $tone_text = "Writing tone: informal";
+                                                                                                
+                                                                                                if ( $wpai_language == "ar" ) {
+                                                                                                    $tone_text = "لهجة الكتابة: غير رسمية";
+                                                                                                } else {
+                                                                                                    $tone_text = "Writing tone: informal";
+                                                                                                }
+                                                                                            
                                                                                             }
                                                                                         
                                                                                         }
@@ -2520,7 +2652,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                     $tone_text = "Тон письма: нейтральний";
                                                                                                 } else {
-                                                                                                    $tone_text = "Writing tone: neutral";
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                        $tone_text = "نغمة الكتابة: محايدة";
+                                                                                                    } else {
+                                                                                                        $tone_text = "Writing tone: neutral";
+                                                                                                    }
+                                                                                                
                                                                                                 }
                                                                                             
                                                                                             }
@@ -2620,7 +2758,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                     if ( $wpai_language == "uk" ) {
                                                                                                         $tone_text = "Тон письма: формальний";
                                                                                                     } else {
-                                                                                                        $tone_text = "Writing tone: formal";
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                            $tone_text = "نغمة الكتابة: رسمية";
+                                                                                                        } else {
+                                                                                                            $tone_text = "Writing tone: formal";
+                                                                                                        }
+                                                                                                    
                                                                                                     }
                                                                                                 
                                                                                                 }
@@ -2720,7 +2864,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                         if ( $wpai_language == "uk" ) {
                                                                                                             $tone_text = "Тон письма: скептичний";
                                                                                                         } else {
-                                                                                                            $tone_text = "Writing tone: skeptical";
+                                                                                                            
+                                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                                $tone_text = "لهجة الكتابة: متشكك";
+                                                                                                            } else {
+                                                                                                                $tone_text = "Writing tone: skeptical";
+                                                                                                            }
+                                                                                                        
                                                                                                         }
                                                                                                     
                                                                                                     }
@@ -2820,7 +2970,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                             if ( $wpai_language == "uk" ) {
                                                                                                                 $tone_text = "Тон письма: оптимістичний";
                                                                                                             } else {
-                                                                                                                $tone_text = "Writing tone: optimistic";
+                                                                                                                
+                                                                                                                if ( $wpai_language == "ar" ) {
+                                                                                                                    $tone_text = "نغمة الكتابة: متفائلة";
+                                                                                                                } else {
+                                                                                                                    $tone_text = "Writing tone: optimistic";
+                                                                                                                }
+                                                                                                            
                                                                                                             }
                                                                                                         
                                                                                                         }
@@ -2920,7 +3076,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                                     $tone_text = "Тон письма: хвилюваний";
                                                                                                                 } else {
-                                                                                                                    $tone_text = "Writing tone: worried";
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                                        $tone_text = "نغمة الكتابة: قلق";
+                                                                                                                    } else {
+                                                                                                                        $tone_text = "Writing tone: worried";
+                                                                                                                    }
+                                                                                                                
                                                                                                                 }
                                                                                                             
                                                                                                             }
@@ -3020,7 +3182,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                     if ( $wpai_language == "uk" ) {
                                                                                                                         $tone_text = "Тон письма: цікавий";
                                                                                                                     } else {
-                                                                                                                        $tone_text = "Writing tone: curious";
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                                            $tone_text = "نغمة الكتابة: فضولي";
+                                                                                                                        } else {
+                                                                                                                            $tone_text = "Writing tone: curious";
+                                                                                                                        }
+                                                                                                                    
                                                                                                                     }
                                                                                                                 
                                                                                                                 }
@@ -3120,7 +3288,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                         if ( $wpai_language == "uk" ) {
                                                                                                                             $tone_text = "Тон письма: здивований";
                                                                                                                         } else {
-                                                                                                                            $tone_text = "Writing tone: surprised";
+                                                                                                                            
+                                                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                                                $tone_text = "نغمة الكتابة: مندهش";
+                                                                                                                            } else {
+                                                                                                                                $tone_text = "Writing tone: surprised";
+                                                                                                                            }
+                                                                                                                        
                                                                                                                         }
                                                                                                                     
                                                                                                                     }
@@ -3220,7 +3394,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                             if ( $wpai_language == "uk" ) {
                                                                                                                                 $tone_text = "Тон письма: підтримуючий";
                                                                                                                             } else {
-                                                                                                                                $tone_text = "Writing tone: encouraging";
+                                                                                                                                
+                                                                                                                                if ( $wpai_language == "ar" ) {
+                                                                                                                                    $tone_text = "نغمة الكتابة: مشجعة";
+                                                                                                                                } else {
+                                                                                                                                    $tone_text = "Writing tone: encouraging";
+                                                                                                                                }
+                                                                                                                            
                                                                                                                             }
                                                                                                                         
                                                                                                                         }
@@ -3320,7 +3500,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                                                     $tone_text = "Тон письма: розчарований";
                                                                                                                                 } else {
-                                                                                                                                    $tone_text = "Writing tone: disappointed";
+                                                                                                                                    
+                                                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                                                        $tone_text = "لهجة الكتابة: محبط";
+                                                                                                                                    } else {
+                                                                                                                                        $tone_text = "Writing tone: disappointed";
+                                                                                                                                    }
+                                                                                                                                
                                                                                                                                 }
                                                                                                                             
                                                                                                                             }
@@ -3419,7 +3605,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                                                 if ( $wpai_language == "uk" ) {
                                                                                                                                     $tone_text = "Тон письма: формальний";
                                                                                                                                 } else {
-                                                                                                                                    $tone_text = "Writing tone: formal";
+                                                                                                                                    
+                                                                                                                                    if ( $wpai_language == "ar" ) {
+                                                                                                                                        $tone_text = "نغمة الكتابة: رسمية";
+                                                                                                                                    } else {
+                                                                                                                                        $tone_text = "Writing tone: formal";
+                                                                                                                                    }
+                                                                                                                                
                                                                                                                                 }
                                                                                                                             
                                                                                                                             }
@@ -3796,22 +3988,43 @@ class Wp_Ai_Content_Generator_Admin
                                                                         $myintro = $intro_text . $wpai_preview_title;
                                                                         $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                     } else {
-                                                                        $prompt_text = " blog topics about ";
-                                                                        $intro_text = "Write an introduction about ";
-                                                                        $conclusion_text = "Write a conclusion about ";
-                                                                        $introduction = "Introduction";
-                                                                        $conclusion = "Conclusion";
-                                                                        $style_text = "Writing style: " . $writing_style . ".";
                                                                         
-                                                                        if ( empty($wpai_keywords) ) {
-                                                                            $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                                                        if ( $wpai_language == "ar" ) {
+                                                                            $prompt_text = " موضوعات المدونات على ";
+                                                                            $intro_text = "اكتب مقدمة عن: ";
+                                                                            $conclusion_text = "اكتب استنتاجًا عن: ";
+                                                                            $introduction = "مقدمة";
+                                                                            $conclusion = "استنتاج";
+                                                                            $style_text = "نمط الكتابة: " . $writing_style . ".";
+                                                                            
+                                                                            if ( empty($wpai_keywords) ) {
+                                                                                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                                                            } else {
+                                                                                $keyword_text = ". الكلمات الدالة: " . $wpai_keywords . ".";
+                                                                                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                                            }
+                                                                            
+                                                                            $myintro = $intro_text . $wpai_preview_title;
+                                                                            $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                         } else {
-                                                                            $keyword_text = ". Keywords: " . $wpai_keywords . ".";
-                                                                            $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                                            $prompt_text = " blog topics about ";
+                                                                            $intro_text = "Write an introduction about ";
+                                                                            $conclusion_text = "Write a conclusion about ";
+                                                                            $introduction = "Introduction";
+                                                                            $conclusion = "Conclusion";
+                                                                            $style_text = "Writing style: " . $writing_style . ".";
+                                                                            
+                                                                            if ( empty($wpai_keywords) ) {
+                                                                                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . ".";
+                                                                            } else {
+                                                                                $keyword_text = ". Keywords: " . $wpai_keywords . ".";
+                                                                                $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                                            }
+                                                                            
+                                                                            $myintro = $intro_text . $wpai_preview_title;
+                                                                            $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                         }
-                                                                        
-                                                                        $myintro = $intro_text . $wpai_preview_title;
-                                                                        $myconclusion = $conclusion_text . $wpai_preview_title;
+                                                                    
                                                                     }
                                                                 
                                                                 }
@@ -4471,6 +4684,9 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="ja" <?php 
         echo  ( $_wporg_language == 'ja' ? 'selected' : '' ) ;
         ?>>Japanese</option>
+						<option value="ar" <?php 
+        echo  ( $_wporg_language == 'ar' ? 'selected' : '' ) ;
+        ?>>Arabic</option>
 						<option value="zh" <?php 
         echo  ( $_wporg_language == 'zh' ? 'selected' : '' ) ;
         ?>>Chinese</option>
