@@ -108,6 +108,7 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_writing_style = sanitize_text_field( $_REQUEST["wpai_writing_style"] );
         $wpai_writing_tone = sanitize_text_field( $_REQUEST["wpai_writing_tone"] );
         $wpai_keywords = sanitize_text_field( $_REQUEST["wpai_keywords"] );
+        $wpai_add_keywords_bold = intval( $_REQUEST["wpai_add_keywords_bold"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -3964,6 +3965,27 @@ class Wp_Ai_Content_Generator_Admin
         
         }
         
+        // if wpai_add_keywords_bold is checked then then find all keywords and bold them. keywords are separated by comma
+        if ( $wpai_add_keywords_bold == "1" ) {
+            // check to see at least one keyword is entered
+            
+            if ( $wpai_keywords != "" ) {
+                // split keywords by comma if there are more than one but if there is only one then it will not split
+                
+                if ( strpos( $wpai_keywords, ',' ) !== false ) {
+                    $keywords = explode( ",", $wpai_keywords );
+                } else {
+                    $keywords = array( $wpai_keywords );
+                }
+                
+                // loop through keywords and bold them
+                foreach ( $keywords as $keyword ) {
+                    $keyword = trim( $keyword );
+                    $allresults = str_replace( $keyword, "<strong>" . $keyword . "</strong>", $allresults );
+                }
+            }
+        
+        }
         // if add image is checked then we should send api request to get image
         
         if ( $wpai_add_img == "1" ) {
@@ -4047,6 +4069,7 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_writing_style = $("#wpai_writing_style").val();
 					var wpai_writing_tone = $("#wpai_writing_tone").val();
 					var wpai_keywords = $("#wpai_keywords").val();
+					var wpai_add_keywords_bold = $("#wpai_add_keywords_bold").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -4069,6 +4092,14 @@ class Wp_Ai_Content_Generator_Admin
 						wpai_add_conclusion = 0;
 						console.log("conclusion not checked")
 					}
+					if ($('#wpai_add_keywords_bold').is(':checked')) {
+						wpai_add_keywords_bold = 1;
+						console.log("keywords bold checked")
+					} else {
+						wpai_add_keywords_bold = 0;
+						console.log("keywords bold not checked")
+					}
+
 
 					console.log("prompt input", wpai_preview_title)
 					console.log("number of heading", wpai_number_of_heading)
@@ -4079,6 +4110,7 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("writing style", wpai_writing_style)
 					console.log("writing tone", wpai_writing_tone)
 					console.log("keywords", wpai_keywords)
+					console.log("keyword bold: ", $("#wpai_add_keywords_bold").val())
 					e.preventDefault();
 
 					jQuery('.lds-ellipsis').show();
@@ -4097,6 +4129,7 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_writing_style': wpai_writing_style,
 						'wpai_writing_tone': wpai_writing_tone,
 						'wpai_keywords': wpai_keywords,
+						'wpai_add_keywords_bold': wpai_add_keywords_bold,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -4199,18 +4232,18 @@ class Wp_Ai_Content_Generator_Admin
 
 			<h2>Contact</h2>
 			<p> If you have any questions, please contact me at <a href="mailto:support@laykalot.com">support@laykalot.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
-			
+
 			<h2>Known Issues</h2>
 			<p>If you are encountering situations where the plugin appears to be unresponsive, even after waiting for several minutes. In some cases, this may be due to network settings that are preventing the plugin from receiving a response from OpenAI.</p>
-<p>To fix this issue, try disabling any Cloudflare or proxy settings that you may have enabled on your website. This will allow the plugin to communicate directly with OpenAI, which should resolve the issue and allow the plugin to generate content as expected.</p>
-<p>To disable Cloudflare or proxy settings, follow these steps:</p>
-<ol>
-<li>Log in to your website's control panel or administration dashboard.</li>
-<li>Navigate to the settings or configuration page for Cloudflare or your proxy service.</li>
-<li>Locate the option to disable or turn off the service. This may be labeled as "disable," "off," or something similar.</li>
-<li>Save your changes and refresh the page where the plugin is being used.</li>
-</ol>
-<p>If disabling Cloudflare or your proxy settings does not fix the issue, you may need to contact your hosting provider or network administrator for further assistance.</p>
+			<p>To fix this issue, try disabling any Cloudflare or proxy settings that you may have enabled on your website. This will allow the plugin to communicate directly with OpenAI, which should resolve the issue and allow the plugin to generate content as expected.</p>
+			<p>To disable Cloudflare or proxy settings, follow these steps:</p>
+			<ol>
+				<li>Log in to your website's control panel or administration dashboard.</li>
+				<li>Navigate to the settings or configuration page for Cloudflare or your proxy service.</li>
+				<li>Locate the option to disable or turn off the service. This may be labeled as "disable," "off," or something similar.</li>
+				<li>Save your changes and refresh the page where the plugin is being used.</li>
+			</ol>
+			<p>If disabling Cloudflare or your proxy settings does not fix the issue, you may need to contact your hosting provider or network administrator for further assistance.</p>
 		</div>
 	<?php 
     }
@@ -4402,11 +4435,12 @@ class Wp_Ai_Content_Generator_Admin
         $_wporg_writing_style = get_post_meta( $post->ID, '_wporg_writing_style', true );
         $_wporg_writing_tone = get_post_meta( $post->ID, '_wporg_writing_tone', true );
         $wpai_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
+        $_wporg_add_keywords_bold = get_post_meta( $post->ID, '_wporg_add_keywords_bold', true );
         ?>
 
 		<table width="100%">
 			<tr>
-				<td><label for="label_title"><?php 
+				<td><label style="font-weight: bold;" for="label_title"><?php 
         echo  esc_html( __( "Language", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4464,7 +4498,7 @@ class Wp_Ai_Content_Generator_Admin
 					</select>
 				</td>
 			<tr>
-				<td><label for="label_title"><?php 
+				<td><label style="font-weight: bold;" for="label_title"><?php 
         echo  esc_html( __( "Title", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4475,21 +4509,31 @@ class Wp_Ai_Content_Generator_Admin
 			</tr>
 			<?php 
         ?>
-									<tr>
-				<td><label for="label_keywords"><?php 
+				<tr>
+					<td><label style="font-weight: bold;" for="label_keywords"><?php 
         echo  esc_html( __( "Add Keywords? (Use comma to seperate keywords)", "wp-ai-content-generator" ) ) ;
         ?></label></td>
-			</tr>
-			<tr>
-			<td>
-				<input type="text" disabled placeholder="Upgrade your plan to use this feature"></td>
-			</tr>
+				</tr>
+				<tr>
+					<td>
+						<input type="text" disabled placeholder="Available in Premium">
+					</td>
+				</tr>
+				<tr>
+					<td><label style="font-weight: bold;" for="label_keywords_bold"><?php 
+        echo  esc_html( __( "Make Keywords Bold?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+				</tr>
+				<tr>
+				<td>
+						<input type="checkbox" disabled id="wpai_add_keywords_bold" class="wpai-content-title-input" name="_wporg_add_keywords_bold" value="0">Available in Premium</td>
+				</tr>
 			<?php 
         ?>
 
 
 			<tr>
-				<td><label for="label_title"><?php 
+				<td><label style="font-weight: bold;" for="label_title"><?php 
         echo  esc_html( __( "How many headings?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4500,7 +4544,7 @@ class Wp_Ai_Content_Generator_Admin
 				</td>
 			</tr>
 			<tr>
-				<td><label for="label_style"><?php 
+				<td><label style="font-weight: bold;" for="label_style"><?php 
         echo  esc_html( __( "Writing Style", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4558,7 +4602,7 @@ class Wp_Ai_Content_Generator_Admin
 				</td>
 			<tr>
 			<tr>
-				<td><label for="label_tone"><?php 
+				<td><label style="font-weight: bold;" for="label_tone"><?php 
         echo  esc_html( __( "Writing Tone", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4617,12 +4661,12 @@ class Wp_Ai_Content_Generator_Admin
 						<?php 
         ?>
 
-							
+
 					</select>
 				</td>
 			<tr>
 			<tr>
-				<td><label for="label_img"><?php 
+				<td><label style="font-weight: bold;" for="label_img"><?php 
         echo  esc_html( __( "Add Image?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4630,7 +4674,7 @@ class Wp_Ai_Content_Generator_Admin
 				<td><input type="checkbox" id="wpai_add_img" class="wpai-content-title-input" name="_wporg_add_img" value="1"></td>
 			</tr>
 			<tr>
-				<td><label for="label_intro"><?php 
+				<td><label style="font-weight: bold;" for="label_intro"><?php 
         echo  esc_html( __( "Add Introduction?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
@@ -4638,7 +4682,7 @@ class Wp_Ai_Content_Generator_Admin
 				<td><input type="checkbox" id="wpai_add_intro" class="wpai-content-title-input" name="_wporg_add_intro" value="1"></td>
 			</tr>
 			<tr>
-				<td><label for="label_conclusion"><?php 
+				<td><label style="font-weight: bold;" for="label_conclusion"><?php 
         echo  esc_html( __( "Add Conclusion?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
