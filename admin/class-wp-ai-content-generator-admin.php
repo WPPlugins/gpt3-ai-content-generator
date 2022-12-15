@@ -110,6 +110,7 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_keywords = sanitize_text_field( $_REQUEST["wpai_keywords"] );
         $wpai_add_keywords_bold = intval( $_REQUEST["wpai_add_keywords_bold"] );
         $wpai_heading_tag = sanitize_text_field( $_REQUEST["wpai_heading_tag"] );
+        $wpai_words_to_avoid = sanitize_text_field( $_REQUEST["wpai_words_to_avoid"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -3696,6 +3697,13 @@ class Wp_Ai_Content_Generator_Admin
                 $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
             }
             
+            // if $wpai_words_to_avoid is not empty, add it to the prompt
+            
+            if ( !empty($wpai_words_to_avoid) ) {
+                $avoid_text = " Exclude following keywords: " . $wpai_words_to_avoid . ".";
+                $myprompt = $myprompt . $avoid_text;
+            }
+            
             $myintro = $intro_text . $wpai_preview_title;
             $myconclusion = $conclusion_text . $wpai_preview_title;
         } else {
@@ -3713,6 +3721,13 @@ class Wp_Ai_Content_Generator_Admin
                 } else {
                     $keyword_text = ". Schlüsselwörter: " . $wpai_keywords . ".";
                     $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                }
+                
+                // if $wpai_words_to_avoid is not empty, add it to the prompt
+                
+                if ( !empty($wpai_words_to_avoid) ) {
+                    $avoid_text = " Ausschließen folgende Schlüsselwörter: " . $wpai_words_to_avoid . ".";
+                    $myprompt = $myprompt . $avoid_text;
                 }
                 
                 $myintro = $intro_text . $wpai_preview_title;
@@ -3734,6 +3749,13 @@ class Wp_Ai_Content_Generator_Admin
                         $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
                     }
                     
+                    // if $wpai_words_to_avoid is not empty, add it to the prompt
+                    
+                    if ( !empty($wpai_words_to_avoid) ) {
+                        $avoid_text = " Exclure les mots-clés suivants: " . $wpai_words_to_avoid . ".";
+                        $myprompt = $myprompt . $avoid_text;
+                    }
+                    
                     $myintro = $intro_text . $wpai_preview_title;
                     $myconclusion = $conclusion_text . $wpai_preview_title;
                 } else {
@@ -3751,6 +3773,13 @@ class Wp_Ai_Content_Generator_Admin
                         } else {
                             $keyword_text = ". Palabras clave: " . $wpai_keywords . ".";
                             $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                        }
+                        
+                        // if $wpai_words_to_avoid is not empty, add it to the prompt
+                        
+                        if ( !empty($wpai_words_to_avoid) ) {
+                            $avoid_text = " Excluir las siguientes palabras clave: " . $wpai_words_to_avoid . ".";
+                            $myprompt = $myprompt . $avoid_text;
                         }
                         
                         $myintro = $intro_text . $wpai_preview_title;
@@ -3772,6 +3801,13 @@ class Wp_Ai_Content_Generator_Admin
                                 $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
                             }
                             
+                            // if $wpai_words_to_avoid is not empty, add it to the prompt
+                            
+                            if ( !empty($wpai_words_to_avoid) ) {
+                                $avoid_text = " Escludere le seguenti parole chiave: " . $wpai_words_to_avoid . ".";
+                                $myprompt = $myprompt . $avoid_text;
+                            }
+                            
                             $myintro = $intro_text . $wpai_preview_title;
                             $myconclusion = $conclusion_text . $wpai_preview_title;
                         } else {
@@ -3791,6 +3827,13 @@ class Wp_Ai_Content_Generator_Admin
                                     $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
                                 }
                                 
+                                // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                
+                                if ( !empty($wpai_words_to_avoid) ) {
+                                    $avoid_text = " Excluir as seguintes palavras-chave: " . $wpai_words_to_avoid . ".";
+                                    $myprompt = $myprompt . $avoid_text;
+                                }
+                                
                                 $myintro = $intro_text . $wpai_preview_title;
                                 $myconclusion = $conclusion_text . $wpai_preview_title;
                             } else {
@@ -3808,6 +3851,13 @@ class Wp_Ai_Content_Generator_Admin
                                     } else {
                                         $keyword_text = ". Trefwoorden: " . $wpai_keywords . ".";
                                         $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                    }
+                                    
+                                    // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                    
+                                    if ( !empty($wpai_words_to_avoid) ) {
+                                        $avoid_text = " Sluit de volgende trefwoorden uit: " . $wpai_words_to_avoid . ".";
+                                        $myprompt = $myprompt . $avoid_text;
                                     }
                                     
                                     $myintro = $intro_text . $wpai_preview_title;
@@ -3830,6 +3880,13 @@ class Wp_Ai_Content_Generator_Admin
                                             $myprompt = $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $wpai_preview_title . $keyword_text;
                                         }
                                         
+                                        // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                        
+                                        if ( !empty($wpai_words_to_avoid) ) {
+                                            $avoid_text = " Исключите следующие ключевые слова: " . $wpai_words_to_avoid . ".";
+                                            $myprompt = $myprompt . $avoid_text;
+                                        }
+                                        
                                         $myintro = $intro_text . $wpai_preview_title;
                                         $myconclusion = $conclusion_text . $wpai_preview_title;
                                     } else {
@@ -3848,6 +3905,13 @@ class Wp_Ai_Content_Generator_Admin
                                             } else {
                                                 $keyword_text = ". キーワード: " . $wpai_keywords . ".";
                                                 $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $keyword_text;
+                                            }
+                                            
+                                            // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                            
+                                            if ( !empty($wpai_words_to_avoid) ) {
+                                                $avoid_text = " 次のキーワードを除外します。 " . $wpai_words_to_avoid . ".";
+                                                $myprompt = $myprompt . $avoid_text;
                                             }
                                             
                                             $myintro = $wpai_preview_title . $intro_text;
@@ -3873,6 +3937,13 @@ class Wp_Ai_Content_Generator_Admin
                                                     $myprompt = $prompt_text . $wpai_preview_title . $of_text . strval( $wpai_number_of_heading ) . $piece_text . $keyword_text;
                                                 }
                                                 
+                                                // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                
+                                                if ( !empty($wpai_words_to_avoid) ) {
+                                                    $avoid_text = " 排除以下关键字：" . $wpai_words_to_avoid . ".";
+                                                    $myprompt = $myprompt . $avoid_text;
+                                                }
+                                                
                                                 $myintro = $intro_text . $wpai_preview_title . $intro_last;
                                                 $myconclusion = $conclusion_text . $wpai_preview_title . $conclusion_last;
                                             } else {
@@ -3893,6 +3964,13 @@ class Wp_Ai_Content_Generator_Admin
                                                         $myprompt = $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $wpai_preview_title . $keyword_text;
                                                     }
                                                     
+                                                    // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                    
+                                                    if ( !empty($wpai_words_to_avoid) ) {
+                                                        $avoid_text = " 다음 키워드를 제외하십시오. " . $wpai_words_to_avoid . ".";
+                                                        $myprompt = $myprompt . $avoid_text;
+                                                    }
+                                                    
                                                     $myintro = $intro_text . $wpai_preview_title;
                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                 } else {
@@ -3910,6 +3988,13 @@ class Wp_Ai_Content_Generator_Admin
                                                         } else {
                                                             $keyword_text = ". Kata kunci: " . $wpai_keywords . ".";
                                                             $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                        }
+                                                        
+                                                        // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                        
+                                                        if ( !empty($wpai_words_to_avoid) ) {
+                                                            $avoid_text = " Hindari kata kunci berikut: " . $wpai_words_to_avoid . ".";
+                                                            $myprompt = $myprompt . $avoid_text;
                                                         }
                                                         
                                                         $myintro = $intro_text . $wpai_preview_title;
@@ -3932,6 +4017,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                 $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $keyword_text;
                                                             }
                                                             
+                                                            // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                            
+                                                            if ( !empty($wpai_words_to_avoid) ) {
+                                                                $avoid_text = " Bu anahtar kelimeleri kullanma: " . $wpai_words_to_avoid . ".";
+                                                                $myprompt = $myprompt . $avoid_text;
+                                                            }
+                                                            
                                                             $myintro = $wpai_preview_title . $intro_text;
                                                             $myconclusion = $wpai_preview_title . $conclusion_text;
                                                         } else {
@@ -3950,6 +4042,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                 } else {
                                                                     $keyword_text = ". कीवर्ड: " . $wpai_keywords . ".";
                                                                     $myprompt = $wpai_preview_title . $prompt_text . strval( $wpai_number_of_heading ) . $prompt_last . $keyword_text;
+                                                                }
+                                                                
+                                                                // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                                
+                                                                if ( !empty($wpai_words_to_avoid) ) {
+                                                                    $avoid_text = " निम्नलिखित खोजशब्दों को बाहर करें: " . $wpai_words_to_avoid . ".";
+                                                                    $myprompt = $myprompt . $avoid_text;
                                                                 }
                                                                 
                                                                 $myintro = $intro_text . $wpai_preview_title;
@@ -3971,6 +4070,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                         $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text . ".";
                                                                     }
                                                                     
+                                                                    // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                                    
+                                                                    if ( !empty($wpai_words_to_avoid) ) {
+                                                                        $avoid_text = " Wyklucz następujące słowa kluczowe: " . $wpai_words_to_avoid . ".";
+                                                                        $myprompt = $myprompt . $avoid_text;
+                                                                    }
+                                                                    
                                                                     $myintro = $intro_text . $wpai_preview_title;
                                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                 } else {
@@ -3988,6 +4094,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                         } else {
                                                                             $keyword_text = ". Ключові слова: " . $wpai_keywords . ".";
                                                                             $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                                        }
+                                                                        
+                                                                        // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                                        
+                                                                        if ( !empty($wpai_words_to_avoid) ) {
+                                                                            $avoid_text = " Виключіть такі ключові слова: " . $wpai_words_to_avoid . ".";
+                                                                            $myprompt = $myprompt . $avoid_text;
                                                                         }
                                                                         
                                                                         $myintro = $intro_text . $wpai_preview_title;
@@ -4009,6 +4122,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                 $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
                                                                             }
                                                                             
+                                                                            // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                                            
+                                                                            if ( !empty($wpai_words_to_avoid) ) {
+                                                                                $avoid_text = " تجنب الكلمات التالية: " . $wpai_words_to_avoid . ".";
+                                                                                $myprompt = $myprompt . $avoid_text;
+                                                                            }
+                                                                            
                                                                             $myintro = $intro_text . $wpai_preview_title;
                                                                             $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                         } else {
@@ -4024,6 +4144,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                             } else {
                                                                                 $keyword_text = ". Keywords: " . $wpai_keywords . ".";
                                                                                 $myprompt = strval( $wpai_number_of_heading ) . $prompt_text . $wpai_preview_title . $keyword_text;
+                                                                            }
+                                                                            
+                                                                            // if $wpai_words_to_avoid is not empty, add it to the prompt
+                                                                            
+                                                                            if ( !empty($wpai_words_to_avoid) ) {
+                                                                                $avoid_text = " Exclude the following keywords: " . $wpai_words_to_avoid . ".";
+                                                                                $myprompt = $myprompt . $avoid_text;
                                                                             }
                                                                             
                                                                             $myintro = $intro_text . $wpai_preview_title;
@@ -4069,6 +4196,10 @@ class Wp_Ai_Content_Generator_Admin
         // echo esc_html($tone_text);
         // // echo keywords
         // echo esc_html($keywords_text);
+        // // echo number of heading
+        // echo esc_html($number_of_heading_text);
+        // // echo $avoid_text
+        // echo esc_html($avoid_text);
         $complete = $open_ai->completion( [
             'model'             => 'text-davinci-003',
             'prompt'            => $myprompt,
@@ -4100,6 +4231,10 @@ class Wp_Ai_Content_Generator_Admin
         $allresults = "";
         foreach ( $mylist as $key => $value ) {
             $withstyle = $value . '. ' . $style_text . ', ' . $tone_text . '.';
+            // if avoid is not empty add it to the prompt
+            if ( !empty(${$wpai_words_to_avoid}) ) {
+                $withstyle = $value . '. ' . $style_text . ', ' . $tone_text . ', ' . $avoid_text . '.';
+            }
             $complete = $open_ai->completion( [
                 'model'             => 'text-davinci-003',
                 'prompt'            => $withstyle,
@@ -4308,6 +4443,7 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_keywords = $("#wpai_keywords").val();
 					var wpai_add_keywords_bold = $("#wpai_add_keywords_bold").val();
 					var wpai_heading_tag = $("#wpai_heading_tag").val();
+					var wpai_words_to_avoid = $("#wpai_words_to_avoid").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -4350,6 +4486,7 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("keywords", wpai_keywords)
 					console.log("keyword bold: ", $("#wpai_add_keywords_bold").val())
 					console.log("heading tag: ", $("#wpai_heading_tag").val())
+					console.log("words to avoid: ", $("#wpai_words_to_avoid").val())
 					
 					e.preventDefault();
 
@@ -4371,6 +4508,7 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_keywords': wpai_keywords,
 						'wpai_add_keywords_bold': wpai_add_keywords_bold,
 						'wpai_heading_tag': wpai_heading_tag,
+						'wpai_words_to_avoid': wpai_words_to_avoid,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -4678,6 +4816,7 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
         $_wporg_add_keywords_bold = get_post_meta( $post->ID, '_wporg_add_keywords_bold', true );
         $_wporg_heading_tag = get_post_meta( $post->ID, '_wporg_heading_tag', true );
+        $_wporg_words_to_avoid = get_post_meta( $post->ID, '_wporg_words_to_avoid', true );
         ?>
 
 		<table width="100%">
@@ -4773,6 +4912,17 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
 						<input type="checkbox" disabled id="wpai_add_keywords_bold" class="wpai-content-title-input" name="_wporg_add_keywords_bold" value="0">Available in Premium</td>
 				</tr>
+				<tr>
+					<td><label style="font-weight: bold;" for="label_words_to_avoid"><?php 
+        echo  esc_html( __( "Keywords to Avoid? (Use comma to seperate keywords)", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+				</tr>
+				<tr>
+					<td>
+						<input type="text" disabled placeholder="Available in Premium">
+					</td>
+				</tr>
+
 			<?php 
         ?>
 
