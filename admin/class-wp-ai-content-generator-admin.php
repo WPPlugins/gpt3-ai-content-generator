@@ -109,6 +109,7 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_writing_tone = sanitize_text_field( $_REQUEST["wpai_writing_tone"] );
         $wpai_keywords = sanitize_text_field( $_REQUEST["wpai_keywords"] );
         $wpai_add_keywords_bold = intval( $_REQUEST["wpai_add_keywords_bold"] );
+        $wpai_heading_tag = sanitize_text_field( $_REQUEST["wpai_heading_tag"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -124,6 +125,10 @@ class Wp_Ai_Content_Generator_Admin
         // if writing tone is not set, set it to assertive
         if ( empty($wpai_writing_tone) ) {
             $wpai_writing_tone = "formal";
+        }
+        // if heading tag is not set, set it to h2
+        if ( empty($wpai_heading_tag) ) {
+            $wpai_heading_tag = "h2";
         }
         // Analytical, Critical, Evaluative, Journalistic
         // if writing style is descriptive, set the prompt text
@@ -4109,7 +4114,24 @@ class Wp_Ai_Content_Generator_Admin
             $complete = $complete->choices[0]->text;
             // trim the text
             $complete = trim( $complete );
-            $result = "<h1>" . $value . "</h1>" . $complete;
+            // we will add h tag if the user wants to
+            
+            if ( $wpai_heading_tag == "h1" ) {
+                $result = "<h1>" . $value . "</h1>" . $complete;
+            } elseif ( $wpai_heading_tag == "h2" ) {
+                $result = "<h2>" . $value . "</h2>" . $complete;
+            } elseif ( $wpai_heading_tag == "h3" ) {
+                $result = "<h3>" . $value . "</h3>" . $complete;
+            } elseif ( $wpai_heading_tag == "h4" ) {
+                $result = "<h4>" . $value . "</h4>" . $complete;
+            } elseif ( $wpai_heading_tag == "h5" ) {
+                $result = "<h5>" . $value . "</h5>" . $complete;
+            } elseif ( $wpai_heading_tag == "h6" ) {
+                $result = "<h6>" . $value . "</h6>" . $complete;
+            } else {
+                $result = "<h2>" . $value . "</h2>" . $complete;
+            }
+            
             $allresults = $allresults . $result;
         }
         //if myintro is not empty,calls the openai api
@@ -4194,7 +4216,8 @@ class Wp_Ai_Content_Generator_Admin
                 // loop through keywords and bold them
                 foreach ( $keywords as $keyword ) {
                     $keyword = trim( $keyword );
-                    $allresults = str_replace( $keyword, "<strong>" . $keyword . "</strong>", $allresults );
+                    // replace keyword with bold keyword but make sure exact match is found. for example if the keyword is "the" then it should not replace "there" with "there".. capital dont matter
+                    $allresults = preg_replace( '/\\b' . $keyword . '\\b/', '<strong>' . $keyword . '</strong>', $allresults );
                 }
             }
         
@@ -4216,9 +4239,10 @@ class Wp_Ai_Content_Generator_Admin
             $half = intval( $wpai_number_of_heading ) / 2;
             $half = round( $half );
             $half = $half - 1;
-            $allresults = explode( "</h1>", $allresults );
+            // use wpai_heading_tag to add heading tag to image
+            $allresults = explode( "</" . $wpai_heading_tag . ">", $allresults );
             $allresults[$half] = $allresults[$half] . $imgresult;
-            $allresults = implode( "</h1>", $allresults );
+            $allresults = implode( "</" . $wpai_heading_tag . ">", $allresults );
             print_r( $allresults );
             die;
         } else {
@@ -4283,6 +4307,7 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_writing_tone = $("#wpai_writing_tone").val();
 					var wpai_keywords = $("#wpai_keywords").val();
 					var wpai_add_keywords_bold = $("#wpai_add_keywords_bold").val();
+					var wpai_heading_tag = $("#wpai_heading_tag").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -4324,6 +4349,8 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("writing tone", wpai_writing_tone)
 					console.log("keywords", wpai_keywords)
 					console.log("keyword bold: ", $("#wpai_add_keywords_bold").val())
+					console.log("heading tag: ", $("#wpai_heading_tag").val())
+					
 					e.preventDefault();
 
 					jQuery('.lds-ellipsis').show();
@@ -4343,6 +4370,7 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_writing_tone': wpai_writing_tone,
 						'wpai_keywords': wpai_keywords,
 						'wpai_add_keywords_bold': wpai_add_keywords_bold,
+						'wpai_heading_tag': wpai_heading_tag,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -4649,6 +4677,7 @@ class Wp_Ai_Content_Generator_Admin
         $_wporg_writing_tone = get_post_meta( $post->ID, '_wporg_writing_tone', true );
         $wpai_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
         $_wporg_add_keywords_bold = get_post_meta( $post->ID, '_wporg_add_keywords_bold', true );
+        $_wporg_heading_tag = get_post_meta( $post->ID, '_wporg_heading_tag', true );
         ?>
 
 		<table width="100%">
@@ -4757,6 +4786,35 @@ class Wp_Ai_Content_Generator_Admin
 				<td><input type="number" placeholder="5" id="wpai_number_of_heading" rows="20" cols="20" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php 
         echo  esc_html( $_wporg_number_of_heading ) ;
         ?>">
+				</td>
+			</tr>
+			<tr>
+				<td><label style="font-weight: bold;" for="label_title"><?php 
+        echo  esc_html( __( "Heading tag?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<tr>
+				<td>
+					<select name="_wporg_heading_tag" id="wpai_heading_tag">
+						<option value="h1" <?php 
+        echo  ( $_wporg_heading_tag == 'h1' ? 'selected' : '' ) ;
+        ?>>h1</option>
+						<option value="h2" <?php 
+        echo  ( $_wporg_heading_tag == 'h2' ? 'selected' : '' ) ;
+        ?>>h2</option>
+						<option value="h3" <?php 
+        echo  ( $_wporg_heading_tag == 'h3' ? 'selected' : '' ) ;
+        ?>>h3</option>
+						<option value="h4" <?php 
+        echo  ( $_wporg_heading_tag == 'h4' ? 'selected' : '' ) ;
+        ?>>h4</option>
+						<option value="h5" <?php 
+        echo  ( $_wporg_heading_tag == 'h5' ? 'selected' : '' ) ;
+        ?>>h5</option>
+						<option value="h6" <?php 
+        echo  ( $_wporg_heading_tag == 'h6' ? 'selected' : '' ) ;
+        ?>>h6</option>
+					</select>
 				</td>
 			</tr>
 			<tr>
