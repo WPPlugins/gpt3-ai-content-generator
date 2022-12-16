@@ -112,6 +112,7 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_heading_tag = sanitize_text_field( $_REQUEST["wpai_heading_tag"] );
         $wpai_words_to_avoid = sanitize_text_field( $_REQUEST["wpai_words_to_avoid"] );
         $wpai_add_tagline = intval( $_REQUEST["wpai_add_tagline"] );
+        $wpai_add_faq = intval( $_REQUEST["wpai_add_faq"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -3690,6 +3691,8 @@ class Wp_Ai_Content_Generator_Admin
             $tagline_text = "Write a tagline about ";
             $introduction = "Introduction";
             $conclusion = "Conclusion";
+            $faq_text = strval( $wpai_number_of_heading ) . " questions and aswers about " . $wpai_preview_title . ".";
+            $faq_heading = "Q&A";
             $style_text = "Writing style: " . $writing_style . ".";
             
             if ( empty($wpai_keywords) ) {
@@ -3718,6 +3721,8 @@ class Wp_Ai_Content_Generator_Admin
                 $tagline_text = "Schreiben Sie eine Tagline über ";
                 $introduction = "Einführung";
                 $conclusion = "Fazit";
+                $faq_text = strval( $wpai_number_of_heading ) . " Fragen und Antworten über " . $wpai_preview_title . ".";
+                $faq_heading = "Fragen und Antworten";
                 $style_text = "Schreibstil: " . $writing_style . ".";
                 
                 if ( empty($wpai_keywords) ) {
@@ -3746,6 +3751,8 @@ class Wp_Ai_Content_Generator_Admin
                     $tagline_text = "Rédigez un slogan sur ";
                     $introduction = "Introduction";
                     $conclusion = "Conclusion";
+                    $faq_text = strval( $wpai_number_of_heading ) . " questions et réponses sur " . $wpai_preview_title . ".";
+                    $faq_heading = "Questions et réponses";
                     $style_text = "Style d'écriture: " . $writing_style . ".";
                     
                     if ( empty($wpai_keywords) ) {
@@ -3764,6 +3771,7 @@ class Wp_Ai_Content_Generator_Admin
                     
                     $myintro = $intro_text . $wpai_preview_title;
                     $myconclusion = $conclusion_text . $wpai_preview_title;
+                    $mytagline = $tagline_text . $wpai_preview_title;
                 } else {
                     
                     if ( $wpai_language == "es" ) {
@@ -3773,6 +3781,8 @@ class Wp_Ai_Content_Generator_Admin
                         $tagline_text = "Escribe una eslogan sobre ";
                         $introduction = "Introducción";
                         $conclusion = "Conclusión";
+                        $faq_text = strval( $wpai_number_of_heading ) . " preguntas y respuestas sobre " . $wpai_preview_title . ".";
+                        $faq_heading = "Preguntas y respuestas";
                         $style_text = "Estilo de escritura: " . $writing_style . ".";
                         
                         if ( empty($wpai_keywords) ) {
@@ -3801,6 +3811,8 @@ class Wp_Ai_Content_Generator_Admin
                             $tagline_text = "Scrivi un slogan su ";
                             $introduction = "Introduzione";
                             $conclusion = "Conclusione";
+                            $faq_text = strval( $wpai_number_of_heading ) . " domande e risposte su " . $wpai_preview_title . ".";
+                            $faq_heading = "Domande e risposte";
                             $style_text = "Stile di scrittura: " . $writing_style . ".";
                             
                             if ( empty($wpai_keywords) ) {
@@ -3829,6 +3841,8 @@ class Wp_Ai_Content_Generator_Admin
                                 $tagline_text = "Escreva um slogan sobre ";
                                 $introduction = "Introdução";
                                 $conclusion = "Conclusão";
+                                $faq_text = strval( $wpai_number_of_heading ) . " perguntas e respostas sobre " . $wpai_preview_title . ".";
+                                $faq_heading = "Perguntas e respostas";
                                 $style_text = "Estilo de escrita: " . $writing_style . ".";
                                 
                                 if ( empty($wpai_keywords) ) {
@@ -3857,6 +3871,8 @@ class Wp_Ai_Content_Generator_Admin
                                     $tagline_text = "Schrijf een slogan over ";
                                     $introduction = "Inleiding";
                                     $conclusion = "Conclusie";
+                                    $faq_text = strval( $wpai_number_of_heading ) . " vragen en antwoorden over " . $wpai_preview_title . ".";
+                                    $faq_heading = "Vragen en antwoorden";
                                     $style_text = "Schrijfstijl: " . $writing_style . ".";
                                     
                                     if ( empty($wpai_keywords) ) {
@@ -3886,6 +3902,8 @@ class Wp_Ai_Content_Generator_Admin
                                         $tagline_text = "Напишите слоган о ";
                                         $introduction = "Введение";
                                         $conclusion = "Заключение";
+                                        $faq_text = strval( $wpai_number_of_heading ) . " вопросов и ответов о " . $wpai_preview_title . ".";
+                                        $faq_heading = "Вопросы и ответы";
                                         $style_text = "Стиль написания: " . $writing_style . ".";
                                         
                                         if ( empty($wpai_keywords) ) {
@@ -3915,6 +3933,8 @@ class Wp_Ai_Content_Generator_Admin
                                             $tagline_text = " についてのスローガンを書く";
                                             $introduction = "序章";
                                             $conclusion = "結論";
+                                            $faq_text = $wpai_preview_title . " に関する " . strval( $wpai_number_of_heading ) . " の質問と回答.";
+                                            $faq_heading = "よくある質問";
                                             $style_text = "書き方: " . $writing_style . ".";
                                             
                                             if ( empty($wpai_keywords) ) {
@@ -3948,6 +3968,8 @@ class Wp_Ai_Content_Generator_Admin
                                                 $conclusion_last = " 的结论";
                                                 $introduction = "介绍";
                                                 $conclusion = "结论";
+                                                $faq_text = $wpai_preview_title . " 的 " . strval( $wpai_number_of_heading ) . " 个问题和答案.";
+                                                $faq_heading = "常见问题";
                                                 $style_text = "写作风格: " . $writing_style . ".";
                                                 
                                                 if ( empty($wpai_keywords) ) {
@@ -3976,6 +3998,8 @@ class Wp_Ai_Content_Generator_Admin
                                                     $conclusion_text = "블로그 토픽에 대한 결론을 작성하십시오 ";
                                                     $introduction = "소개";
                                                     $conclusion = "결론";
+                                                    $faq_text = $wpai_preview_title . "에 대한 " . strval( $wpai_number_of_heading ) . "개의 질문과 답변.";
+                                                    $faq_heading = "자주 묻는 질문";
                                                     // write a tagline about
                                                     $tagline_text = "에 대한 태그라인 작성 ";
                                                     $style_text = "작성 스타일: " . $writing_style . ".";
@@ -4005,6 +4029,8 @@ class Wp_Ai_Content_Generator_Admin
                                                         $conclusion_text = "Tulis kesimpulan tentang ";
                                                         $introduction = "Pengantar";
                                                         $conclusion = "Kesimpulan";
+                                                        $faq_text = strval( $wpai_number_of_heading ) . " pertanyaan dan jawaban tentang " . $wpai_preview_title . ".";
+                                                        $faq_heading = "Pertanyaan dan jawaban";
                                                         // write a tagline about
                                                         $tagline_text = "Tulis tagline tentang ";
                                                         $style_text = "Gaya penulisan: " . $writing_style . ".";
@@ -4035,6 +4061,8 @@ class Wp_Ai_Content_Generator_Admin
                                                             $conclusion_text = " ile ilgili bir sonuç yazısı yaz.";
                                                             $introduction = "Giriş";
                                                             $conclusion = "Sonuç";
+                                                            $faq_text = $wpai_preview_title . " hakkında " . strval( $wpai_number_of_heading ) . " soru ve cevap.";
+                                                            $faq_heading = "SSS";
                                                             // write a tagline about
                                                             $tagline_text = " ile ilgili bir slogan yaz.";
                                                             $style_text = "Yazı stili: " . $writing_style . ".";
@@ -4065,6 +4093,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                 $conclusion_text = "के बारे में निष्कर्ष लिखिए ";
                                                                 $introduction = "प्रस्तावना";
                                                                 $conclusion = "निष्कर्ष";
+                                                                $faq_text = $wpai_preview_title . " के बारे में " . strval( $wpai_number_of_heading ) . " प्रश्न और उत्तर.";
+                                                                $faq_heading = "सामान्य प्रश्न";
                                                                 // write a tagline about
                                                                 $tagline_text = " के बारे में एक नारा लिखिए";
                                                                 $style_text = "लेखन शैली: " . $writing_style . ".";
@@ -4094,6 +4124,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                     $conclusion_text = "Napisz konkluzja o ";
                                                                     $introduction = "Wstęp";
                                                                     $conclusion = "Konkluzja";
+                                                                    $faq_text = "Napisz " . strval( $wpai_number_of_heading ) . " pytania i odpowiedzi o " . $wpai_preview_title . ".";
+                                                                    $faq_heading = "Pytania i odpowiedzi";
                                                                     // write a tagline about
                                                                     $tagline_text = "Napisz slogan o ";
                                                                     $style_text = "Styl pisania: " . $writing_style . ".";
@@ -4123,6 +4155,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                         $conclusion_text = "Напишіть висновок про ";
                                                                         $introduction = "Вступ";
                                                                         $conclusion = "Висновок";
+                                                                        $faq_text = "Напишіть " . strval( $wpai_number_of_heading ) . " питання та відповіді про " . $wpai_preview_title . ".";
+                                                                        $faq_heading = "Питання та відповіді";
                                                                         // write a tagline about
                                                                         $tagline_text = "Напишіть слоган про ";
                                                                         $style_text = "Стиль письма: " . $writing_style . ".";
@@ -4152,6 +4186,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                             $conclusion_text = "اكتب استنتاجًا عن: ";
                                                                             $introduction = "مقدمة";
                                                                             $conclusion = "استنتاج";
+                                                                            $faq_text = "اكتب " . strval( $wpai_number_of_heading ) . " أسئلة وأجوبة عن " . $wpai_preview_title . ".";
+                                                                            $faq_heading = "الأسئلة الشائعة";
                                                                             // write a tagline about اكتب شعارًا عن
                                                                             $tagline_text = " اكتب شعارًا عن ";
                                                                             $style_text = "نمط الكتابة: " . $writing_style . ".";
@@ -4179,6 +4215,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                             $conclusion_text = "Write a conclusion about ";
                                                                             $introduction = "Introduction";
                                                                             $conclusion = "Conclusion";
+                                                                            $faq_text = "Write " . strval( $wpai_number_of_heading ) . " questions and answers about " . $wpai_preview_title . ".";
+                                                                            $faq_heading = "Q&A";
                                                                             // write a tagline about
                                                                             $tagline_text = "Write a tagline about ";
                                                                             $style_text = "Writing style: " . $writing_style . ".";
@@ -4343,6 +4381,39 @@ class Wp_Ai_Content_Generator_Admin
                 $completeintro = "<h1>" . $introduction . "</h1>" . $completeintro;
                 // add intro to the beginning of the text
                 $allresults = $completeintro . $allresults;
+            }
+        
+        }
+        
+        // if wpai_add_faq is checked then call api with faq prompt
+        
+        if ( $wpai_add_faq == "1" ) {
+            $completefaq = $open_ai->completion( [
+                'model'             => 'text-davinci-003',
+                'prompt'            => $faq_text,
+                'temperature'       => $temperature,
+                'max_tokens'        => $max_tokens,
+                'frequency_penalty' => $frequency_penalty,
+                'presence_penalty'  => $presence_penalty,
+                'top_p'             => $top_p,
+                'best_of'           => $best_of,
+            ] );
+            $completefaq = json_decode( $completefaq );
+            // we need to catch the error here
+            
+            if ( isset( $completefaq->error ) ) {
+                $completefaq = $completefaq->error->message;
+                // exit
+                echo  esc_html( $completefaq ) ;
+                exit;
+            } else {
+                $completefaq = $completefaq->choices[0]->text;
+                // trim the text
+                $completefaq = trim( $completefaq );
+                // add <h1>FAQ</h1> to the beginning of the text
+                $completefaq = "<h2>" . $faq_heading . "</h2>" . $completefaq;
+                // add intro to the beginning of the text
+                $allresults = $allresults . $completefaq;
             }
         
         }
@@ -4523,6 +4594,7 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_heading_tag = $("#wpai_heading_tag").val();
 					var wpai_words_to_avoid = $("#wpai_words_to_avoid").val();
 					var wpai_add_tagline = $("#wpai_add_tagline").val();
+					var wpai_add_faq = $("#wpai_add_faq").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -4561,6 +4633,14 @@ class Wp_Ai_Content_Generator_Admin
 						console.log("tagline not checked")
 					}
 
+					if ($('#wpai_add_faq').is(':checked')) {
+						wpai_add_faq = 1;
+						console.log("faq checked")
+					} else {
+						wpai_add_faq = 0;
+						console.log("faq not checked")
+					}
+
 
 					console.log("prompt input", wpai_preview_title)
 					console.log("number of heading", wpai_number_of_heading)
@@ -4575,6 +4655,7 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("heading tag: ", $("#wpai_heading_tag").val())
 					console.log("words to avoid: ", $("#wpai_words_to_avoid").val())
 					console.log("add tagline: ", $("#wpai_add_tagline").val())
+					console.log("add faq: ", $("#wpai_add_faq").val())
 					
 					e.preventDefault();
 
@@ -4598,6 +4679,7 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_heading_tag': wpai_heading_tag,
 						'wpai_words_to_avoid': wpai_words_to_avoid,
 						'wpai_add_tagline': wpai_add_tagline,
+						'wpai_add_faq': wpai_add_faq,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -4907,6 +4989,7 @@ class Wp_Ai_Content_Generator_Admin
         $_wporg_heading_tag = get_post_meta( $post->ID, '_wporg_heading_tag', true );
         $_wporg_words_to_avoid = get_post_meta( $post->ID, '_wporg_words_to_avoid', true );
         $_wporg_add_tagline = get_post_meta( $post->ID, '_wporg_add_tagline', true );
+        $_wporg_add_faq = get_post_meta( $post->ID, '_wporg_add_faq', true );
         ?>
 
 		<table width="100%">
@@ -4990,7 +5073,7 @@ class Wp_Ai_Content_Generator_Admin
 				</tr>
 				<tr>
 					<td>
-						<input type="text" disabled placeholder="Available in Premium">
+						<input type="text" disabled placeholder="Available in Pro">
 					</td>
 				</tr>
 				<tr>
@@ -5000,7 +5083,7 @@ class Wp_Ai_Content_Generator_Admin
 				</tr>
 				<tr>
 				<td>
-						<input type="checkbox" disabled id="wpai_add_keywords_bold" class="wpai-content-title-input" name="_wporg_add_keywords_bold" value="0">Available in Premium</td>
+						<input type="checkbox" disabled id="wpai_add_keywords_bold" class="wpai-content-title-input" name="_wporg_add_keywords_bold" value="0">Available in Pro</td>
 				</tr>
 				<tr>
 					<td><label style="font-weight: bold;" for="label_words_to_avoid"><?php 
@@ -5009,7 +5092,7 @@ class Wp_Ai_Content_Generator_Admin
 				</tr>
 				<tr>
 					<td>
-						<input type="text" disabled placeholder="Available in Premium">
+						<input type="text" disabled placeholder="Available in Pro">
 					</td>
 				</tr>
 
@@ -5189,7 +5272,7 @@ class Wp_Ai_Content_Generator_Admin
 			</tr>
 			<tr>
 				<td><label style="font-weight: bold;" for="label_tagline"><?php 
-        echo  esc_html( __( "Add Tagline?", "wp-ai-content-generator" ) ) ;
+        echo  esc_html( __( "Add Tagline? (Will be added at the beginning of the content)", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
 			<tr>
@@ -5203,6 +5286,18 @@ class Wp_Ai_Content_Generator_Admin
 			<tr>
 				<td><input type="checkbox" id="wpai_add_intro" class="wpai-content-title-input" name="_wporg_add_intro" value="1"></td>
 			</tr>
+			<?php 
+        ?>
+			<tr> <!-- add text PREMIUM FEATURES -->
+				<td><label style="font-weight: bold;" for="label_faq"><?php 
+        echo  esc_html( __( "Add Q&A? (Will be added at the end of the content)", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<tr>
+				<td><input type="checkbox" value="0" disabled>Available in Pro</td>
+			</tr>
+			<?php 
+        ?>
 			<tr>
 				<td><label style="font-weight: bold;" for="label_conclusion"><?php 
         echo  esc_html( __( "Add Conclusion?", "wp-ai-content-generator" ) ) ;
