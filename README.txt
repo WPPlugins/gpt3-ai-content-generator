@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, generator
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.22
+Stable tag: 1.4.23
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -41,6 +41,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Automatically generate high-quality images to accompany the generated content using OpenAI's DALL-E engine.
 * Add customizable introductions and conclusions to your generated content.
 * Add customizable heading tags (h1, h2, h3, h4, h5, h6) to your content.
+* Add customizable hyperlink and anchor text to your content.
 * Easily manage and update your OpenAI API key from within the plugin's settings page.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
@@ -112,6 +113,10 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.23 =
+* Added option to add a hyperlink and anchor text to their content.
+* Bug fix.
 
 = 1.4.22 =
 * Bug fix.

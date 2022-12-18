@@ -113,6 +113,8 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_words_to_avoid = sanitize_text_field( $_REQUEST["wpai_words_to_avoid"] );
         $wpai_add_tagline = intval( $_REQUEST["wpai_add_tagline"] );
         $wpai_add_faq = intval( $_REQUEST["wpai_add_faq"] );
+        $wpai_target_url = sanitize_text_field( $_REQUEST["wpai_target_url"] );
+        $wpai_anchor_text = sanitize_text_field( $_REQUEST["wpai_anchor_text"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -4506,6 +4508,16 @@ class Wp_Ai_Content_Generator_Admin
             }
         
         }
+        // if wpai_target_url and wpai_anchor_text is not empty then find wpai_anchor_text in the text and create a link using wpai_target_url
+        if ( $wpai_target_url != "" && $wpai_anchor_text != "" ) {
+            // create a link if anchor text found.. rules: 1. only for first occurance 2. exact match 3. case insensitive 4. if anchor text found inside any h1,h2,h3,h4,h5,h6, a then skip it. 5. use anchor text to create link dont replace it with existing text
+            $allresults = preg_replace(
+                '/(?<!<h[1-6]><a href=")(?<!<a href=")(?<!<h[1-6]>)(?<!<h[1-6]><strong>)(?<!<strong>)(?<!<h[1-6]><em>)(?<!<em>)(?<!<h[1-6]><strong><em>)(?<!<strong><em>)(?<!<h[1-6]><em><strong>)(?<!<em><strong>)\\b' . $wpai_anchor_text . '\\b(?![^<]*<\\/a>)(?![^<]*<\\/h[1-6]>)(?![^<]*<\\/strong>)(?![^<]*<\\/em>)(?![^<]*<\\/strong><\\/em>)(?![^<]*<\\/em><\\/strong>)/i',
+                '<a href="' . $wpai_target_url . '">' . $wpai_anchor_text . '</a>',
+                $allresults,
+                1
+            );
+        }
         // if add image is checked then we should send api request to get image
         
         if ( $wpai_add_img == "1" ) {
@@ -4595,6 +4607,8 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_words_to_avoid = $("#wpai_words_to_avoid").val();
 					var wpai_add_tagline = $("#wpai_add_tagline").val();
 					var wpai_add_faq = $("#wpai_add_faq").val();
+					var wpai_target_url = $("#wpai_target_url").val();
+					var wpai_anchor_text = $("#wpai_anchor_text").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -4656,6 +4670,8 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("words to avoid: ", $("#wpai_words_to_avoid").val())
 					console.log("add tagline: ", $("#wpai_add_tagline").val())
 					console.log("add faq: ", $("#wpai_add_faq").val())
+					console.log("target url: ", $("#wpai_target_url").val())
+					console.log("anchor text: ", $("#wpai_anchor_text").val())
 					
 					e.preventDefault();
 
@@ -4680,6 +4696,8 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_words_to_avoid': wpai_words_to_avoid,
 						'wpai_add_tagline': wpai_add_tagline,
 						'wpai_add_faq': wpai_add_faq,
+						'wpai_target_url': wpai_target_url,
+						'wpai_anchor_text': wpai_anchor_text,
 					};
 					jQuery.post(ajaxurl, data, function(response) {
 
@@ -4984,12 +5002,14 @@ class Wp_Ai_Content_Generator_Admin
         $_wporg_add_conclusion = get_post_meta( $post->ID, '_wporg_add_conclusion', true );
         $_wporg_writing_style = get_post_meta( $post->ID, '_wporg_writing_style', true );
         $_wporg_writing_tone = get_post_meta( $post->ID, '_wporg_writing_tone', true );
-        $wpai_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
+        $_wporg_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
         $_wporg_add_keywords_bold = get_post_meta( $post->ID, '_wporg_add_keywords_bold', true );
         $_wporg_heading_tag = get_post_meta( $post->ID, '_wporg_heading_tag', true );
         $_wporg_words_to_avoid = get_post_meta( $post->ID, '_wporg_words_to_avoid', true );
         $_wporg_add_tagline = get_post_meta( $post->ID, '_wporg_add_tagline', true );
         $_wporg_add_faq = get_post_meta( $post->ID, '_wporg_add_faq', true );
+        $_wporg_target_url = get_post_meta( $post->ID, '_wporg_target_url', true );
+        $_wporg_anchor_text = get_post_meta( $post->ID, '_wporg_anchor_text', true );
         ?>
 
 		<table width="100%">
@@ -5060,7 +5080,7 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php 
+				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="e.g. Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php 
         echo  esc_html( $_wporg_preview_title ) ;
         ?>"></td>
 			</tr>
@@ -5106,7 +5126,7 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="number" placeholder="5" id="wpai_number_of_heading" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php 
+				<td><input type="number" placeholder="e.g. 5" id="wpai_number_of_heading" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php 
         echo  esc_html( $_wporg_number_of_heading ) ;
         ?>">
 				</td>
@@ -5305,6 +5325,29 @@ class Wp_Ai_Content_Generator_Admin
 			</tr>
 			<tr>
 				<td><input type="checkbox" id="wpai_add_conclusion" class="wpai-content-title-input" name="_wporg_add_conclusion" value="1"></td>
+			</tr>
+			<tr>			
+			<tr>
+				<td><label style="font-weight: bold;" for="label_anchor_text"><?php 
+        echo  esc_html( __( "Anchor Text? (Note: A hyperlink will be created for the first occurance IF the text is found in the response. Enter only one.)", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<td>
+				<input type="text" id="wpai_anchor_text" placeholder="e.g. battery life" class="wpai-content-title-input" name="_wporg_anchor_text" value="<?php 
+        echo  esc_html( $_wporg_anchor_text ) ;
+        ?>">
+			</td>
+			</tr>
+			<tr>
+				<td><label style="font-weight: bold;" for="label_target_url"><?php 
+        echo  esc_html( __( "Target URL?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<td>
+				<input type="url" id="wpai_target_url" placeholder="https://..." class="wpai-content-title-input" name="_wporg_target_url" value="<?php 
+        echo  esc_html( $_wporg_target_url ) ;
+        ?>">
+			</td>
 			</tr>
 			<tr>
 				<td><textarea id="preview_box" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
