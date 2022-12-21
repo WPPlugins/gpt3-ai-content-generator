@@ -29,4 +29,31 @@
 	 * practising this, we should strive to set a better example in our own work.
 	 */
 
+ $( window ).load(function() {
+	 $('button.components-button[aria-label="Save draft"]').addClass("editor-post-save-draft is-tertiary");
+ });
+
+
+	$( document ).on("click", "#load_draft_settings", function(event) {
+		event.preventDefault();
+		var wpai_preview_title = $("#wpai_preview_title").val();
+		$(".editor-post-title").text(wpai_preview_title); 
+		$("input#title").val(wpai_preview_title);  		
+		//setTimeout(function(){ 
+			jQuery('.editor-post-title').focus();
+			//jQuery('textarea#preview_box').focus();
+			setTimeout(function(){ 
+				$("input#save-post").click();  
+				$(".editor-post-save-draft").click(); 
+				setTimeout(function(){
+					location.reload(true); 
+				}, 1000); 
+			}, 500);  
+// 			setTimeout(function(){
+// 				location.reload(true); 
+// 			}, 3000); 
+		//}, 1000);  
+	});
+	
+// 	input#title
 })( jQuery );

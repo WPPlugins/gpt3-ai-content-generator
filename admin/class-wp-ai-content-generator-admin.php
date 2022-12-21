@@ -4767,6 +4767,74 @@ class Wp_Ai_Content_Generator_Admin
         );
     }
     
+    public function wpaicg_logs_menu()
+    {
+        add_submenu_page(
+            'wpaicg',
+            'Logs',
+            'Logs',
+            'manage_options',
+            'wpaicg_logs',
+            array( $this, 'wpaicg_logs_page' )
+        );
+    }
+    
+    public function wpaicg_logs_page()
+    {
+        global  $wpdb ;
+        $result = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}wpaicg_log", OBJECT );
+        $reversedArray = array_reverse( $result );
+        ?>           
+				
+				<div class="wrap">
+					<h1>GPT3 Logs</h1> 
+					<div class="table-responsive">
+						<table class="table">
+							<thead>
+								<tr>
+									<td scope="col">ID</td>
+									<td scope="col">Title</td>
+									<td scope="col">Date</td>
+									<td scope="col">Action</td> 
+								</tr>
+							</thead>
+							<tbody>
+								<?php 
+        $counter = 1;
+        foreach ( $reversedArray as $results ) {
+            ?>
+									<tr>
+										<td><?php 
+            echo  $counter ;
+            ?></td>
+										<td><a href="<?php 
+            echo  get_edit_post_link( $results->post_id ) ;
+            ?>"><?php 
+            echo  $results->title ;
+            ?></a></td>
+										<td><?php 
+            echo  $results->added_date ;
+            ?></td>
+										<td>
+											<a href="<?php 
+            echo  get_edit_post_link( $results->post_id ) ;
+            ?>">
+												<span class="dashicons dashicons-edit-page"></span>
+											</a> 
+										</td>
+									</tr>
+								<?php 
+            $counter++;
+        }
+        ?>
+							</tbody>
+						</table>
+					</div>
+		
+				</div>
+			<?php 
+    }
+    
     public function wpaicg_help_page()
     {
         ?>
@@ -4799,7 +4867,7 @@ class Wp_Ai_Content_Generator_Admin
 			</ol>
 
 			<h2>Contact</h2>
-			<p> If you have any questions, please contact me at <a href="mailto:support@laykalot.com">support@laykalot.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
+			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
 
 			<h2>Known Issues</h2>
 			<p>If you are encountering situations where the plugin appears to be unresponsive, even after waiting for several minutes. In some cases, this may be due to network settings that are preventing the plugin from receiving a response from OpenAI.</p>
@@ -4981,8 +5049,96 @@ class Wp_Ai_Content_Generator_Admin
      */
     public static function save( int $post_id )
     {
+        global  $wpdb ;
+        $tablename = $wpdb->prefix . 'wpaicg_log';
+        if ( array_key_exists( '_wporg_preview_title', $_POST ) ) {
+            
+            if ( !empty($_POST["_wporg_preview_title"]) && !empty($_POST["_wporg_generated_text"]) ) {
+                $select_row = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}wpaicg_log", OBJECT );
+                $insert_post_id = "";
+                foreach ( $select_row as $selectData ) {
+                    $insert_post_id = $selectData->post_id;
+                }
+                
+                if ( $insert_post_id == $post_id ) {
+                    $wpdb->update( $tablename, array(
+                        'title'      => $_POST['_wporg_preview_title'],
+                        'added_date' => date( 'Y-m-d H:i:s' ),
+                        'post_id'    => $post_id,
+                    ), array( '%s', '%s', '%s' ) );
+                } else {
+                    $get_post_name = get_post_type( $post_id );
+                    echo  $get_post_name ;
+                    if ( $get_post_name == "post" ) {
+                        $wpdb->insert( $tablename, array(
+                            'title'      => $_POST['_wporg_preview_title'],
+                            'added_date' => date( 'Y-m-d H:i:s' ),
+                            'post_id'    => $post_id,
+                        ), array( '%s', '%s', '%s' ) );
+                    }
+                }
+            
+            }
+        
+        }
         if ( array_key_exists( 'wpaicg_settings', $_POST ) ) {
             update_post_meta( $post_id, '_wporg_meta_key', $_POST['wpaicg_settings'] );
+        }
+        if ( array_key_exists( '_wporg_language', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_language', $_POST['_wporg_language'] );
+        }
+        if ( array_key_exists( '_wporg_preview_title', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_preview_title', $_POST['_wporg_preview_title'] );
+        }
+        if ( array_key_exists( '_wporg_number_of_heading', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_number_of_heading', $_POST['_wporg_number_of_heading'] );
+        }
+        if ( array_key_exists( '_wporg_heading_tag', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_heading_tag', $_POST['_wporg_heading_tag'] );
+        }
+        if ( array_key_exists( '_wporg_writing_style', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_writing_style', $_POST['_wporg_writing_style'] );
+        }
+        if ( array_key_exists( '_wporg_writing_tone', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_writing_tone', $_POST['_wporg_writing_tone'] );
+        }
+        if ( array_key_exists( '_wporg_add_img', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_add_img', $_POST['_wporg_add_img'] );
+        }
+        if ( array_key_exists( '_wporg_add_tagline', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_add_tagline', $_POST['_wporg_add_tagline'] );
+        }
+        if ( array_key_exists( '_wporg_add_intro', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_add_intro', $_POST['_wporg_add_intro'] );
+        }
+        if ( array_key_exists( '_wporg_add_conclusion', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_add_conclusion', $_POST['_wporg_add_conclusion'] );
+        }
+        if ( array_key_exists( '_wporg_anchor_text', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_anchor_text', $_POST['_wporg_anchor_text'] );
+        }
+        if ( array_key_exists( '_wporg_target_url', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_target_url', $_POST['_wporg_target_url'] );
+        }
+        if ( array_key_exists( '_wporg_generated_text', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_generated_text', $_POST['_wporg_generated_text'] );
+        }
+        if ( array_key_exists( '_save_draft', $_POST ) ) {
+            
+            if ( !wp_is_post_revision( $post_id ) ) {
+                // unhook this function so it doesn't loop infinitely
+                remove_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
+                $my_post = array(
+                    'ID'           => $post_id,
+                    'post_title'   => $_POST['_wporg_preview_title'],
+                    'post_content' => $_POST['_wporg_generated_text'],
+                    'post_status'  => 'draft',
+                );
+                wp_update_post( $my_post );
+                // re-hook this function
+                add_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
+            }
+        
         }
     }
     
@@ -5010,6 +5166,7 @@ class Wp_Ai_Content_Generator_Admin
         $_wporg_add_faq = get_post_meta( $post->ID, '_wporg_add_faq', true );
         $_wporg_target_url = get_post_meta( $post->ID, '_wporg_target_url', true );
         $_wporg_anchor_text = get_post_meta( $post->ID, '_wporg_anchor_text', true );
+        $_wporg_generated_text = get_post_meta( $post->ID, '_wporg_generated_text', true );
         ?>
 
 		<table width="100%">
@@ -5350,12 +5507,23 @@ class Wp_Ai_Content_Generator_Admin
 			</td>
 			</tr>
 			<tr>
-				<td><textarea id="preview_box" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
+				<td>
+                    <textarea id="preview_box" name="_wporg_generated_text" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
+        echo  $_wporg_generated_text ;
+        ?>
+                    <?php 
         echo  esc_html( $value ) ;
-        ?></textarea></td>
+        ?></textarea>
+                </td>
 			</tr>
 			<tr>
-				<td><button type="submit" name="get_preview" id="load_plugin_settings" class="button button-primary button-large">Generate</button></td>
+				<td>
+                    <div class="btn-group" style="display:flex; gap:20px;">
+                        <button type="submit" name="get_preview" id="load_plugin_settings" class="button button-primary button-large">Generate</button>
+                        <input type="hidden" name="_save_draft" value="draft">  
+                        <input type="submit" name="action_save_draft" id="load_draft_settings" class="button button-large" value="Save Draft">
+                    </div>
+                </td>                
 			</tr>
 		</table>
 		<div class="lds-ellipsis">

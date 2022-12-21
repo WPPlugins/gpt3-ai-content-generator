@@ -40,6 +40,9 @@ class Wp_Ai_Content_Generator_Deactivator {
 		
 		$wpaicgTable = $wpdb->prefix . 'wpaicg';
 		$wpdb->query( "TRUNCATE TABLE $wpaicgTable" );
+
+		$wpaicgTable2 = $wpdb->prefix . 'wpaicg_log';
+		$wpdb->query( "TRUNCATE TABLE $wpaicgTable2" );
 	}
 }
 

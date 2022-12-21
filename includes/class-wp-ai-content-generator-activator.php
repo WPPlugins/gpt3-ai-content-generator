@@ -110,6 +110,19 @@ class Wp_Ai_Content_Generator_Activator {
 				]
 			);
 		}
+		$wpaicgLogTable = $wpdb->prefix . 'wpaicg_log';
+		if($wpdb->get_var("SHOW TABLES LIKE '$wpaicgLogTable'") != $wpaicgLogTable) { 
+			$charset_collate_new = $wpdb->get_charset_collate();
+			$sql_new = "CREATE TABLE $wpaicgLogTable (
+						ID mediumint(11) NOT NULL AUTO_INCREMENT,
+						title text NOT NULL,
+						post_id text NOT NULL, 
+						added_date datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+						PRIMARY KEY  (ID)
+					) $charset_collate_new;";
+			require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+			dbDelta( $sql_new );
+		}
 	}
 
-}
+} 
