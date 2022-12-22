@@ -4702,6 +4702,7 @@ class Wp_Ai_Content_Generator_Admin
 					jQuery.post(ajaxurl, data, function(response) {
 
 						jQuery('#preview_box').val(response);
+						jQuery('#load_draft_settings').show(); 
 
 
 						jQuery('.lds-ellipsis').hide();
@@ -5123,6 +5124,24 @@ class Wp_Ai_Content_Generator_Admin
         if ( array_key_exists( '_wporg_generated_text', $_POST ) ) {
             update_post_meta( $post_id, '_wporg_generated_text', $_POST['_wporg_generated_text'] );
         }
+        
+        if ( get_post( $post_id )->post_status == 'draft' ) {
+            remove_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
+            $my_post = array(
+                'ID'          => $post_id,
+                'post_status' => 'draft',
+            );
+            if ( isset( $_POST['_wporg_preview_title'] ) && $_POST['_wporg_preview_title'] != '' ) {
+                $my_post['post_title'] = $_POST['_wporg_preview_title'];
+            }
+            if ( isset( $_POST['_wporg_generated_text'] ) && $_POST['_wporg_generated_text'] != '' ) {
+                $my_post['post_content'] = $_POST['_wporg_generated_text'];
+            }
+            wp_update_post( $my_post );
+            // re-hook this function
+            add_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
+        }
+        
         if ( array_key_exists( '_save_draft', $_POST ) ) {
             
             if ( !wp_is_post_revision( $post_id ) ) {
@@ -5132,7 +5151,6 @@ class Wp_Ai_Content_Generator_Admin
                     'ID'           => $post_id,
                     'post_title'   => $_POST['_wporg_preview_title'],
                     'post_content' => $_POST['_wporg_generated_text'],
-                    'post_status'  => 'draft',
                 );
                 wp_update_post( $my_post );
                 // re-hook this function
@@ -5508,9 +5526,10 @@ class Wp_Ai_Content_Generator_Admin
 			</tr>
 			<tr>
 				<td>
-                    <textarea id="preview_box" name="_wporg_generated_text" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
+				<textarea id="preview_box" name="_wporg_generated_text" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
         echo  $_wporg_generated_text ;
-        ?>
+        echo  esc_html( $value ) ;
+        ?></textarea>
                     <?php 
         echo  esc_html( $value ) ;
         ?></textarea>
@@ -5520,8 +5539,8 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
                     <div class="btn-group" style="display:flex; gap:20px;">
                         <button type="submit" name="get_preview" id="load_plugin_settings" class="button button-primary button-large">Generate</button>
-                        <input type="hidden" name="_save_draft" value="draft">  
-                        <input type="submit" name="action_save_draft" id="load_draft_settings" class="button button-large" value="Save Draft">
+                        <!-- <input type="hidden" name="_save_draft" value="draft">   -->
+						<input type="submit" style="display:none;" name="action_save_draft" id="load_draft_settings" class="button button-large" value="Save Draft">
                     </div>
                 </td>                
 			</tr>
