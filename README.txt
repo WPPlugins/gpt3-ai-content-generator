@@ -1,14 +1,14 @@
 === GPT3-AI Content Generator ===
 Contributors: senols
-Tags: ai, openai, gpt-3, generator, writer
+Tags: ai, openai, gpt-3, content generator, ai writer
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.25
+Stable tag: 1.4.26
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
-GPT3-AI Content Generator is a GPT-3 powered content generation plugin. It allows you to create high-quality content with just one click.
+GPT3-AI Content Generator is a GPT-3 powered content generation plugin. It allows you to create high-quality and longer content with just one click.
  
 == Description ==
  
@@ -34,7 +34,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 == Features ==
 
 * Generate high-quality, longer articles using OpenAI's GPT-3 language model (text-davinci-003).
-* Support for 15 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, Indonesian, Turkish, Polish, Ukrainian and Arabic.
+* Support for 23 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, Indonesian, Turkish, Polish, Ukrainian, Arabic, Romanian, Greek, Czech, Bulgarian, Swedish and Hungarian.
 * Customize the generated content with options for temperature, maximum tokens, top p, best of, frequency penalty, and presence penalty.
 * Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, journalistic and technical.
 * Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, sarcastic and skeptical.
@@ -82,6 +82,14 @@ The GPT3-AI Content Generator WordPress plugin is a tool that uses advanced lang
  
 The plugin uses a large language model trained by OpenAI to analyze the input provided by the user and generate relevant and coherent content based on that input.
 
+= I am getting "You exceeded your current quota, please check your plan and billing details". What does it mean? =
+
+The OpenAI API has a quota system in place to ensure that its resources are used fairly and efficiently among all users. If you exceed your current quota, it means that you have used up the allotted amount of API calls or requests for a certain period of time, as defined by your API plan. This can occur if you are making a high volume of requests to the API.
+
+To resolve this issue, you can check your API plan and billing details to see if you have reached the maximum allowed usage for your current plan. You can also try optimizing your API usage by reducing the number of requests you make. If you still need to make a large number of requests, you may need to upgrade to a plan with a higher quota or contact OpenAI to discuss your specific needs.
+
+Currently, OpenAI gives 18$ free trial credit for new users. If you run out of this free credit, you need to purchase more from OpenAI.
+
 = What are the benefits of using the GPT3-AI Content Generator WordPress plugin? =
  
 Some of the benefits of using the plugin include the ability to quickly generate high-quality content without the need for manual writing, the ability to create content in multiple languages, and the ability to customize the content to meet specific requirements.
@@ -115,6 +123,10 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.26 =
+* Six new languages have been added: Romanian, Greek, Czech, Bulgarian, Swedish, and Hungarian.
+* A bug where saving posts in Gutenberg was not functioning properly has been fixed.
 
 = 1.4.25 =
 * Fixed draft/publish issue.

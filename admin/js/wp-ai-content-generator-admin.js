@@ -47,8 +47,20 @@
 				$(".editor-post-save-draft").click(); 
 				setTimeout(function(){
 					if($('#editor').hasClass('block-editor__container')){
-					   location.reload(true); 
-					   }
+					   //location.reload(true); 
+					   var post_id___ = $('#post_ID').val();
+						var con__ = $("#preview_box").val()
+						var data__ = {
+							'action' : 'wpaicg_set_post_content_',
+							'content':con__,
+							'post_id':post_id___
+						}
+						$.post(ajaxurl, data__, function(response__) {
+
+							location.reload(true);
+
+						});
+					}
 					
 				}, 1000); 
 			}, 500);  
