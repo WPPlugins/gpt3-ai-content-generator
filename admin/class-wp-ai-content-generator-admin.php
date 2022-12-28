@@ -66,6 +66,20 @@ class Wp_Ai_Content_Generator_Admin
             $this->version,
             'all'
         );
+        wp_enqueue_style(
+            'jquery-ui',
+            plugin_dir_url( __FILE__ ) . 'css/jquery-ui.css',
+            array(),
+            $this->version,
+            'all'
+        );
+        wp_enqueue_style(
+            'font-awesome',
+            plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css',
+            array(),
+            $this->version,
+            'all'
+        );
     }
     
     /**
@@ -78,6 +92,34 @@ class Wp_Ai_Content_Generator_Admin
         wp_enqueue_script(
             $this->plugin_name,
             plugin_dir_url( __FILE__ ) . 'js/wp-ai-content-generator-admin.js',
+            array( 'jquery' ),
+            $this->version,
+            false
+        );
+        wp_enqueue_script(
+            'jquery.min',
+            plugin_dir_url( __FILE__ ) . 'js/jquery.min.js',
+            array( 'jquery' ),
+            $this->version,
+            false
+        );
+        wp_enqueue_script(
+            'bootstrap.min',
+            plugin_dir_url( __FILE__ ) . 'js/bootstrap.min.js',
+            array( 'jquery' ),
+            $this->version,
+            false
+        );
+        wp_enqueue_script(
+            'jquery-ui',
+            plugin_dir_url( __FILE__ ) . 'js/jquery-ui.js',
+            array( 'jquery' ),
+            $this->version,
+            false
+        );
+        wp_enqueue_script(
+            'jquery.mjs.nestedSortable',
+            plugin_dir_url( __FILE__ ) . 'js/jquery.mjs.nestedSortable.js',
             array( 'jquery' ),
             $this->version,
             false
@@ -4839,13 +4881,19 @@ class Wp_Ai_Content_Generator_Admin
         // if language is english, set the prompt text
         
         if ( $wpai_language == "en" ) {
-            $prompt_text = " blog topics about ";
+            
+            if ( $wpai_number_of_heading == 1 ) {
+                $prompt_text = " blog topic about ";
+            } else {
+                $prompt_text = " blog topics about ";
+            }
+            
             $intro_text = "Write an introduction about ";
             $conclusion_text = "Write a conclusion about ";
             $tagline_text = "Write a tagline about ";
             $introduction = "Introduction";
             $conclusion = "Conclusion";
-            $faq_text = strval( $wpai_number_of_heading ) . " questions and aswers about " . $wpai_preview_title . ".";
+            $faq_text = strval( $wpai_number_of_heading ) . " questions and answers about " . $wpai_preview_title . ".";
             $faq_heading = "Q&A";
             $style_text = "Writing style: " . $writing_style . ".";
             
@@ -5664,6 +5712,26 @@ class Wp_Ai_Content_Generator_Admin
         // delete 1. 2. 3. etc from beginning of the line
         $mylist = preg_replace( '/^\\d+\\.\\s/', '', $mylist );
         $allresults = "";
+        $wpai_heading_tag = sanitize_text_field( $_REQUEST["wpai_heading_tag"] );
+        $wpai_modify_headings = intval( $_REQUEST["wpai_modify_headings"] );
+        $is_generate_continue = intval( $_REQUEST["is_generate_continue"] );
+        $hfHeadings = sanitize_text_field( $_REQUEST["hfHeadings"] );
+        $hfHeadings2 = explode( ",", $hfHeadings );
+        
+        if ( $wpai_modify_headings == 1 && $is_generate_continue == 0 ) {
+            foreach ( $mylist as $key => $value ) {
+                echo  '<' . $wpai_heading_tag . '>' . $value . '</' . $wpai_heading_tag . '>' ;
+            }
+            die;
+        } else {
+            
+            if ( $wpai_modify_headings == 1 && $is_generate_continue == 1 ) {
+                $mylist = $hfHeadings2;
+            } else {
+            }
+        
+        }
+        
         foreach ( $mylist as $key => $value ) {
             $withstyle = $value . '. ' . $style_text . ', ' . $tone_text . '.';
             // if avoid is not empty add it to the prompt
@@ -5684,6 +5752,10 @@ class Wp_Ai_Content_Generator_Admin
             $complete = $complete->choices[0]->text;
             // trim the text
             $complete = trim( $complete );
+            $value = str_replace( '\\/', '', $value );
+            $value = str_replace( '\\', '', $value );
+            // trim value
+            $value = trim( $value );
             // we will add h tag if the user wants to
             
             if ( $wpai_heading_tag == "h1" ) {
@@ -6022,6 +6094,14 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("add faq: ", $("#wpai_add_faq").val())
 					console.log("target url: ", $("#wpai_target_url").val())
 					console.log("anchor text: ", $("#wpai_anchor_text").val())
+
+					var wpai_modify_headings = $('#wpai_modify_headings').val();
+					var is_generate_continue = $('#is_generate_continue').val();
+					var hfHeadings = $("#hfHeadings").val();
+					
+					$('#is_generate_continue').val(0);
+					
+					$('.menu_editor').html('');
 					
 					e.preventDefault();
 
@@ -6048,19 +6128,81 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_add_faq': wpai_add_faq,
 						'wpai_target_url': wpai_target_url,
 						'wpai_anchor_text': wpai_anchor_text,
+						'wpai_modify_headings': wpai_modify_headings,
+						'is_generate_continue': is_generate_continue,
+						'hfHeadings': hfHeadings,
 					};
-					jQuery.post(ajaxurl, data, function(response) {
+					$('#preview_box').text('');
+					$('#preview_box').val('');
+					jQuery.post(ajaxurl, data, function(response)
+					{
 
+						
 						jQuery('#preview_box').val(response);
-						jQuery('#load_draft_settings').show(); 
-
-
 						jQuery('.lds-ellipsis').hide();
 						h1.textContent = "00:00:00";
 						clearTimeout(t);
-						console.log(response)
+						
+						
+						if(wpai_modify_headings == 1 && is_generate_continue == 0)
+						{
+							//console.log('poup');
+							//var str = response;
+							var str = $('#preview_box').val();
+							$('#preview_box').text('');
+							$('#preview_box').val('');
+							var html = $.parseHTML(str);
+							
+							var headings_array = [];
+							$.each( html, function( i, el )
+								   {
+								if(el.nodeName == 'H1' || el.nodeName == 'h1' || el.nodeName == '#H1' || el.nodeName == '#h1' || 
+								  el.nodeName == 'H2' || el.nodeName == 'h2' || el.nodeName == '#H2' || el.nodeName == '#h2' ||
+								  el.nodeName == 'H3' || el.nodeName == 'h3' || el.nodeName == '#H3' || el.nodeName == '#h3' ||
+								   el.nodeName == 'H4' || el.nodeName == 'h4' || el.nodeName == '#H4' || el.nodeName == '#h4' ||
+								   el.nodeName == 'H5' || el.nodeName == 'h5' || el.nodeName == '#H5' || el.nodeName == '#h5' ||
+								   el.nodeName == 'H6' || el.nodeName == 'h6' || el.nodeName == '#H6' || el.nodeName == '#h6')
+								{
+									
+									//if(el.textContent != '')
+										headings_array.push(el.textContent);
+									//headings_array.push(el.nodeName);
+								}
+							});
+							
+							$.each(headings_array, function(key, value)
+							{
 
-					});
+								value = value.replace("'", "&#39;");
+																
+								var randomnum = Math.floor((Math.random() * 100000) + 1);
+								
+								var itemTemplate = "<li><div>";
+								
+								
+								itemTemplate += "<input type='text' id='text' value='" + value + "' style='width: 90%;'/>";
+								
+								
+								itemTemplate += "<span class='sort_heading'><i class='fa fa-bars'></i></span>";
+								
+								itemTemplate += "<span id='remove_heading'><i class='fa fa-trash-o'></i></span>";
+								
+								itemTemplate += "<div style='display: none;'><span id='identifier'>" + randomnum + "</span>";
+								itemTemplate += "</div>";
+
+								itemTemplate += "</div></li>";
+
+								$(".menu_editor").prepend(itemTemplate);
+							});
+							
+							$('#myModal').fadeIn('show');
+							$('.modal-backdrop').show();
+						}
+						else
+						{
+							jQuery('#load_draft_settings').show();
+						}
+					});	
 				});
 
 			});
@@ -6686,6 +6828,20 @@ class Wp_Ai_Content_Generator_Admin
 				</td>
 			</tr>
 			<tr>
+				<td>
+					<br/>
+					<label style="font-weight: bold;" for="wpai_modify_headings">
+						<input type="checkbox" class="wpai-content-title-input" name="_wporg_modify_headings" id="wpai_modify_headings" value="0" />
+						<?php 
+        echo  esc_html( __( "Modify Headings", "wp-ai-content-generator" ) ) ;
+        ?>
+					</label>
+					<br/><br/>
+					<input type="hidden" id="hfHeadings" name="hfHeadings" />
+					<input type="hidden" id="is_generate_continue" name="is_generate_continue" value='0' />
+				</td>
+			</tr>
+			<tr>
 				<td><label style="font-weight: bold;" for="label_title"><?php 
         echo  esc_html( __( "Heading tag?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
@@ -6930,6 +7086,389 @@ class Wp_Ai_Content_Generator_Admin
 			<div></div>
 			<div></div>
 		</div>
+<!--Abu Gosia-->
+  <!-- Modal -->
+  <div class="modal fade" id="myModal" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <!--<button type="button" class="close" data-dismiss="modal">&times;</button>-->
+          <h4 class="modal-title">Modify Headings</h4>
+		  <span>You can modify, sort or delete headings.</span>
+        </div>
+        <div class="modal-body">
+			<ol class="menu_editor"></ol>
+			    <a href="javascript:;" id="add_new_heading">+ Add new heading</a>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="button button-secondary button-large m_close">CANCEL</button>
+			<button type="button" class="button button-primary button-large m_generate">GENERATE</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+
+<script>
+	$(document).ready(function()
+	{
+		//$('#myModal').fadeIn('show');
+		//$('.modal-backdrop').show();
+	});
+$("#wpai_modify_headings").change(function()
+{
+    if(this.checked)
+	{
+		$('#wpai_modify_headings').attr('value', 1);
+    }
+	else
+	{
+		$('#wpai_modify_headings').attr('value', 0);
+	}
+});
+
+	$(".m_generate").on("click", function(e)
+	{
+		var menuholder = new Array();
+		var menuholder2 = new Array();
+
+		var menu_data = $(".menu_editor").children();
+		var firstli = menu_data;
+		
+		firstli.each(function ()
+		{
+			var menus_html = $(this).children();
+
+			var identifier = $(this).find("#identifier").text();
+			var text = $(this).find("#text").val();
+			
+			if(text == '')
+			{
+				menuholder = new Array();
+				menuholder2 = new Array();
+				alert('Heading input can\'t be blank!');
+			}
+			else
+			{
+				var menuObj = new Object();
+				menuObj['Identifier'] = identifier;
+				menuObj['Text'] = text;
+
+				menuholder.push(menuObj);
+				menuholder2.push(text);
+			}
+		});
+		
+		if(menuholder.length > 0)
+		{
+			//console.log($('#hfHeadings_array').val());
+
+			//$('#hfHeadings2').val(JSON.stringify(menuholder2));
+
+			//console.log(menuholder2);
+			//console.log($('#hfHeadings_array').val());
+			
+			$('#wpai_number_of_heading').val(menuholder.length);
+
+			$("#hfHeadings2").val(JSON.stringify(menuholder));
+
+			$("#hfHeadings").val(menuholder2);
+			//$("#hfHeadings").val(JSON.stringify(menuholder2));
+			//console.log($('#hfHeadings').val());
+
+			$("#is_generate_continue").val(1);
+
+			$('#myModal').fadeOut('hide');		
+			$('.modal-backdrop').hide();
+
+			$('#load_plugin_settings').click();
+		}
+		else if(firstli.length == 0)
+		{
+			alert('No heading found.');
+		}		
+	});
+	
+	$(".m_close").on("click", function(e)
+	{
+		$('#myModal').fadeOut('hide');
+		$('.modal-backdrop').hide();
+		e.stopPropagation();
+	});
+	
+	$("#add_new_heading").on("click", function(e)
+	{
+		var randomnum = Math.floor((Math.random() * 100000) + 1);								
+		var itemTemplate = "<li><div>";
+
+		itemTemplate += "<input type='text' id='text' value='' placeholder='Type heading text...' style='width: 90%;'/>";
+		
+		
+		itemTemplate += "<span class='sort_heading'><i class='fa fa-bars'></i></span>";
+		
+		itemTemplate += "<span id='remove_heading'><i class='fa fa-trash-o'></i></span>";
+		
+		itemTemplate += "<div style='display: none;'><span id='identifier'>" + randomnum + "</span>";
+		itemTemplate += "</div>";
+		itemTemplate += "</div></li>";
+		$(".menu_editor").append(itemTemplate);
+	});
+
+	$(document).ready(function ()
+	{
+		var menuHolder = $('.menu_editor');
+		menuHolder.nestedSortable({
+			handle: 'div',
+			items: 'li',
+			toleranceElement: '> div',
+			maxLevels: 2,
+			isTree: true,
+			tolerance: 'pointer'
+		});
+		
+		$("body").on('click', '#remove_heading', function ()
+		{
+			var p = $(this).parent().parent();
+			$(p).remove();
+		});
+	});
+</script>
+
+<style>
+	.hidden {
+    display: none;
+}
+  .open {
+    display: block!important;
+}
+.modal-open {
+  overflow: hidden;
+}
+.modal {
+  display: none;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1050;
+  -webkit-overflow-scrolling: touch;
+  outline: 0;
+  background-color: #00000063;
+  padding-top: 100px;
+}
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 10px;
+}
+.modal-content {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #999999;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  -webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+  -webkit-background-clip: padding-box;
+  background-clip: padding-box;
+  outline: 0;
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  background-color: #000000;
+}
+.modal-header {
+  padding: 15px;
+  border-bottom: 1px solid #e5e5e5;
+  min-height: 16.42857143px;
+}
+.modal-header .close {
+  margin-top: -2px;
+}
+.modal-title {
+  margin: 0;
+  line-height: 1.42857143;
+}
+.modal-body {
+  position: relative;
+  padding: 15px;
+}
+.modal-footer {
+  padding: 15px;
+  text-align: right;
+  border-top: 1px solid #e5e5e5;
+}
+.close {
+  float: right;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  filter: alpha(opacity=20);
+  opacity: .2;
+}
+button.close {
+  -webkit-appearance: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+.close:hover, .close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  filter: alpha(opacity=50);
+  opacity: .5;
+}
+@media (min-width: 768px) {
+  .modal-dialog {
+    width: 600px;
+    margin: 30px auto;
+  }
+  .modal-content {
+    -webkit-box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  }
+  .modal-sm {
+    width: 300px;
+  }
+}
+@media (min-width: 992px) {
+  .modal-lg {
+    width: 900px;
+  }
+}
+[role="button"] {
+  cursor: pointer;
+}
+.hide {
+  display: none !important;
+}
+.show {
+  display: block !important;
+}
+.invisible {
+  visibility: hidden;
+}
+.text-hide {
+  font: 0/0 a;
+  color: transparent;
+  text-shadow: none;
+  background-color: transparent;
+  border: 0;
+}
+.hidden {
+  display: none !important;
+}
+.affix {
+  position: fixed;
+}
+	
+	.modal
+	{    
+		/*top: 100px !important;*/
+		overflow: scroll !important;
+	}
+	.modal-backdrop
+	{    
+         z-index: -999;
+	}
+	body.modal-open {
+      overflow: hidden !important;
+    position: fixed !important;
+}
+</style>
+ <style>
+        #removethis {
+            /*margin-top: 0px !important;*/
+        }
+
+        .menu_editor, .menu_editor ul ul, ol ul, ul ol, ol ol {
+            list-style-type: none;
+        }
+
+        .main_menu_delete {
+            /*color: red !important;*/
+            margin-top: 0px !important;
+        }
+
+        .options_menu {
+            float: right;
+        }
+
+            .options_menu label {
+                font-size: 11px !important;
+            }
+
+            .options_menu a {
+                font-size: 11px !important;
+                margin-left: 7px;
+                margin-top: 2px;
+            }
+	 #remove_heading
+	 {
+		font-size: 19px;
+		vertical-align: middle;
+		cursor: pointer;
+		color: #FF3131;
+		text-decoration: none;
+		 /*font-weight: 700;*/
+		/*margin: 4px !important;*/
+	 }
+	 #remove_heading:hover
+	 {
+		color: #2271b1;
+		text-decoration: underline;
+	 }
+	 #add_new_heading
+	 {
+		color: green;
+		font-size: 15px;
+		font-weight: 500;
+		text-decoration: none;
+		margin: 28px !important;
+	 }
+	 #add_new_heading:hover
+	 {
+		color: #2271b1;
+		text-decoration: underline;
+	 }
+	 .sort_heading
+	 {
+		 color: #000;
+		 font-size: 24px;
+		 vertical-align: middle;
+		 cursor: all-scroll;
+		 margin: 0 5px;
+		 /*width: 27px;
+		 height: 19px !important;
+		 padding-left: 5px;
+		 margin-bottom: -5px;*/
+
+		 /*font-size: 19px;
+		 color: #2271b1;
+		 padding: 10px;
+		 padding-left: 0px;
+		 font-weight: 600;*/
+	 }
+	  .sort_heading:hover
+	 {
+		color: #2271b1;
+	 }
+    </style>
+
 <?php 
     }
 

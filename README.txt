@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, content generator, ai writer
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.26
+Stable tag: 1.4.27
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -45,6 +45,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Easily manage and update your OpenAI API key from within the plugin's settings page.
 * Save as a draft
 * Track logs
+* Edit, delete, sort or add new headings before generating content.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -123,6 +124,10 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.27 =
+* A highly requested feature has been added: the ability to edit headings before generating content. You can now edit, delete, sort, or add new headings before generating content.
+* Bug fixes.
 
 = 1.4.26 =
 * Six new languages have been added: Romanian, Greek, Czech, Bulgarian, Swedish, and Hungarian.
