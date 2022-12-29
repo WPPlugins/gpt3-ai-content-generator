@@ -157,6 +157,8 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_add_faq = intval( $_REQUEST["wpai_add_faq"] );
         $wpai_target_url = sanitize_text_field( $_REQUEST["wpai_target_url"] );
         $wpai_anchor_text = sanitize_text_field( $_REQUEST["wpai_anchor_text"] );
+        $wpai_cta_pos = sanitize_text_field( $_REQUEST["wpai_cta_pos"] );
+        $wpai_target_url_cta = sanitize_text_field( $_REQUEST["wpai_target_url_cta"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -2401,104 +2403,254 @@ class Wp_Ai_Content_Generator_Admin
                                                                     }
                                                                 
                                                                 } else {
-                                                                    // informative
                                                                     
-                                                                    if ( $wpai_language == "en" ) {
-                                                                        $writing_style = "informative";
-                                                                    } else {
+                                                                    if ( $wpai_writing_style == "simpl" ) {
                                                                         
-                                                                        if ( $wpai_language == "de" ) {
-                                                                            $writing_style = "informierend";
+                                                                        if ( $wpai_language == "en" ) {
+                                                                            $writing_style = "simple";
                                                                         } else {
                                                                             
-                                                                            if ( $wpai_language == "fr" ) {
-                                                                                $writing_style = "informatif";
+                                                                            if ( $wpai_language == "de" ) {
+                                                                                $writing_style = "einfach";
                                                                             } else {
                                                                                 
-                                                                                if ( $wpai_language == "es" ) {
-                                                                                    $writing_style = "informativo";
+                                                                                if ( $wpai_language == "fr" ) {
+                                                                                    $writing_style = "simple";
                                                                                 } else {
                                                                                     
-                                                                                    if ( $wpai_language == "it" ) {
+                                                                                    if ( $wpai_language == "es" ) {
+                                                                                        $writing_style = "simple";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "it" ) {
+                                                                                            $writing_style = "semplice";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "pt" ) {
+                                                                                                $writing_style = "simples";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "nl" ) {
+                                                                                                    $writing_style = "eenvoudig";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ru" ) {
+                                                                                                        $writing_style = "простой";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ja" ) {
+                                                                                                            $writing_style = "シンプル";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                                $writing_style = "단순한";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "zh" ) {
+                                                                                                                    $writing_style = "简单";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                                                        $writing_style = "단순한";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "id" ) {
+                                                                                                                            $writing_style = "sederhana";
+                                                                                                                        } else {
+                                                                                                                            
+                                                                                                                            if ( $wpai_language == "tr" ) {
+                                                                                                                                $writing_style = "basit";
+                                                                                                                            } else {
+                                                                                                                                
+                                                                                                                                if ( $wpai_language == "hi" ) {
+                                                                                                                                    $writing_style = "सरल";
+                                                                                                                                } else {
+                                                                                                                                    
+                                                                                                                                    if ( $wpai_language == "pl" ) {
+                                                                                                                                        $writing_style = "prosty";
+                                                                                                                                    } else {
+                                                                                                                                        
+                                                                                                                                        if ( $wpai_language == "uk" ) {
+                                                                                                                                            $writing_style = "простий";
+                                                                                                                                        } else {
+                                                                                                                                            
+                                                                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                                                                $writing_style = "بسيط";
+                                                                                                                                            } else {
+                                                                                                                                                
+                                                                                                                                                if ( $wpai_language == "ro" ) {
+                                                                                                                                                    $writing_style = "simplu";
+                                                                                                                                                } else {
+                                                                                                                                                    
+                                                                                                                                                    if ( $wpai_language == "hu" ) {
+                                                                                                                                                        $writing_style = "egyszerű";
+                                                                                                                                                    } else {
+                                                                                                                                                        
+                                                                                                                                                        if ( $wpai_language == "cs" ) {
+                                                                                                                                                            $writing_style = "jednoduchý";
+                                                                                                                                                        } else {
+                                                                                                                                                            
+                                                                                                                                                            if ( $wpai_language == "el" ) {
+                                                                                                                                                                $writing_style = "απλός";
+                                                                                                                                                            } else {
+                                                                                                                                                                
+                                                                                                                                                                if ( $wpai_language == "bg" ) {
+                                                                                                                                                                    $writing_style = "прост";
+                                                                                                                                                                } else {
+                                                                                                                                                                    
+                                                                                                                                                                    if ( $wpai_language == "sv" ) {
+                                                                                                                                                                        $writing_style = "enkel";
+                                                                                                                                                                    } else {
+                                                                                                                                                                        $writing_style = "simple";
+                                                                                                                                                                    }
+                                                                                                                                                                
+                                                                                                                                                                }
+                                                                                                                                                            
+                                                                                                                                                            }
+                                                                                                                                                        
+                                                                                                                                                        }
+                                                                                                                                                    
+                                                                                                                                                    }
+                                                                                                                                                
+                                                                                                                                                }
+                                                                                                                                            
+                                                                                                                                            }
+                                                                                                                                        
+                                                                                                                                        }
+                                                                                                                                    
+                                                                                                                                    }
+                                                                                                                                
+                                                                                                                                }
+                                                                                                                            
+                                                                                                                            }
+                                                                                                                        
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    } else {
+                                                                        // informative
+                                                                        
+                                                                        if ( $wpai_language == "en" ) {
+                                                                            $writing_style = "informative";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "de" ) {
+                                                                                $writing_style = "informierend";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "fr" ) {
+                                                                                    $writing_style = "informatif";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "es" ) {
                                                                                         $writing_style = "informativo";
                                                                                     } else {
                                                                                         
-                                                                                        if ( $wpai_language == "pt" ) {
+                                                                                        if ( $wpai_language == "it" ) {
                                                                                             $writing_style = "informativo";
                                                                                         } else {
                                                                                             
-                                                                                            if ( $wpai_language == "nl" ) {
-                                                                                                $writing_style = "informatief";
+                                                                                            if ( $wpai_language == "pt" ) {
+                                                                                                $writing_style = "informativo";
                                                                                             } else {
                                                                                                 
-                                                                                                if ( $wpai_language == "ru" ) {
-                                                                                                    $writing_style = "информативный";
+                                                                                                if ( $wpai_language == "nl" ) {
+                                                                                                    $writing_style = "informatief";
                                                                                                 } else {
                                                                                                     
-                                                                                                    if ( $wpai_language == "ja" ) {
-                                                                                                        $writing_style = "情報";
+                                                                                                    if ( $wpai_language == "ru" ) {
+                                                                                                        $writing_style = "информативный";
                                                                                                     } else {
                                                                                                         
-                                                                                                        if ( $wpai_language == "ko" ) {
-                                                                                                            $writing_style = "정보";
+                                                                                                        if ( $wpai_language == "ja" ) {
+                                                                                                            $writing_style = "情報";
                                                                                                         } else {
                                                                                                             
-                                                                                                            if ( $wpai_language == "zh" ) {
-                                                                                                                $writing_style = "信息";
+                                                                                                            if ( $wpai_language == "ko" ) {
+                                                                                                                $writing_style = "정보";
                                                                                                             } else {
                                                                                                                 
-                                                                                                                if ( $wpai_language == "ko" ) {
-                                                                                                                    $writing_style = "정보";
+                                                                                                                if ( $wpai_language == "zh" ) {
+                                                                                                                    $writing_style = "信息";
                                                                                                                 } else {
                                                                                                                     
-                                                                                                                    if ( $wpai_language == "id" ) {
-                                                                                                                        $writing_style = "informasi";
+                                                                                                                    if ( $wpai_language == "ko" ) {
+                                                                                                                        $writing_style = "정보";
                                                                                                                     } else {
                                                                                                                         
-                                                                                                                        if ( $wpai_language == "tr" ) {
-                                                                                                                            $writing_style = "bilgilendirici";
+                                                                                                                        if ( $wpai_language == "id" ) {
+                                                                                                                            $writing_style = "informasi";
                                                                                                                         } else {
                                                                                                                             
-                                                                                                                            if ( $wpai_language == "hi" ) {
-                                                                                                                                $writing_style = "सूचनात्मक";
+                                                                                                                            if ( $wpai_language == "tr" ) {
+                                                                                                                                $writing_style = "bilgilendirici";
                                                                                                                             } else {
                                                                                                                                 
-                                                                                                                                if ( $wpai_language == "pl" ) {
-                                                                                                                                    $writing_style = "informacyjny";
+                                                                                                                                if ( $wpai_language == "hi" ) {
+                                                                                                                                    $writing_style = "सूचनात्मक";
                                                                                                                                 } else {
                                                                                                                                     
-                                                                                                                                    if ( $wpai_language == "uk" ) {
-                                                                                                                                        $writing_style = "інформативний";
+                                                                                                                                    if ( $wpai_language == "pl" ) {
+                                                                                                                                        $writing_style = "informacyjny";
                                                                                                                                     } else {
                                                                                                                                         
-                                                                                                                                        if ( $wpai_language == "ar" ) {
-                                                                                                                                            $writing_style = "معلوماتي";
+                                                                                                                                        if ( $wpai_language == "uk" ) {
+                                                                                                                                            $writing_style = "інформативний";
                                                                                                                                         } else {
                                                                                                                                             
-                                                                                                                                            if ( $wpai_language == "ro" ) {
-                                                                                                                                                $writing_style = "informativ";
+                                                                                                                                            if ( $wpai_language == "ar" ) {
+                                                                                                                                                $writing_style = "معلوماتي";
                                                                                                                                             } else {
                                                                                                                                                 
-                                                                                                                                                if ( $wpai_language == "hu" ) {
-                                                                                                                                                    $writing_style = "információs";
+                                                                                                                                                if ( $wpai_language == "ro" ) {
+                                                                                                                                                    $writing_style = "informativ";
                                                                                                                                                 } else {
                                                                                                                                                     
-                                                                                                                                                    if ( $wpai_language == "cs" ) {
-                                                                                                                                                        $writing_style = "informační";
+                                                                                                                                                    if ( $wpai_language == "hu" ) {
+                                                                                                                                                        $writing_style = "információs";
                                                                                                                                                     } else {
                                                                                                                                                         
-                                                                                                                                                        if ( $wpai_language == "el" ) {
-                                                                                                                                                            $writing_style = "πληροφοριακός";
+                                                                                                                                                        if ( $wpai_language == "cs" ) {
+                                                                                                                                                            $writing_style = "informační";
                                                                                                                                                         } else {
                                                                                                                                                             
-                                                                                                                                                            if ( $wpai_language == "bg" ) {
-                                                                                                                                                                $writing_style = "информативен";
+                                                                                                                                                            if ( $wpai_language == "el" ) {
+                                                                                                                                                                $writing_style = "πληροφοριακός";
                                                                                                                                                             } else {
                                                                                                                                                                 
-                                                                                                                                                                if ( $wpai_language == "sv" ) {
-                                                                                                                                                                    $writing_style = "informativ";
+                                                                                                                                                                if ( $wpai_language == "bg" ) {
+                                                                                                                                                                    $writing_style = "информативен";
                                                                                                                                                                 } else {
-                                                                                                                                                                    $writing_style = "informative";
+                                                                                                                                                                    
+                                                                                                                                                                    if ( $wpai_language == "sv" ) {
+                                                                                                                                                                        $writing_style = "informativ";
+                                                                                                                                                                    } else {
+                                                                                                                                                                        $writing_style = "informative";
+                                                                                                                                                                    }
+                                                                                                                                                                
                                                                                                                                                                 }
                                                                                                                                                             
                                                                                                                                                             }
@@ -4708,100 +4860,244 @@ class Wp_Ai_Content_Generator_Admin
                                                                     }
                                                                 
                                                                 } else {
-                                                                    // formal
                                                                     
-                                                                    if ( $wpai_language == "en" ) {
-                                                                        $tone_text = "Writing tone: formal";
-                                                                    } else {
+                                                                    if ( $wpai_writing_tone == "profe" ) {
                                                                         
-                                                                        if ( $wpai_language == "es" ) {
-                                                                            $tone_text = "Tono de escritura: formal";
+                                                                        if ( $wpai_language == "en" ) {
+                                                                            $tone_text = "Writing tone: professional";
                                                                         } else {
                                                                             
-                                                                            if ( $wpai_language == "fr" ) {
-                                                                                $tone_text = "Ton d'écriture: formel";
+                                                                            if ( $wpai_language == "es" ) {
+                                                                                $tone_text = "Tono de escritura: profesional";
                                                                             } else {
                                                                                 
-                                                                                if ( $wpai_language == "de" ) {
-                                                                                    $tone_text = "Schreibton: formell";
+                                                                                if ( $wpai_language == "fr" ) {
+                                                                                    $tone_text = "Ton d'écriture: professionnel";
                                                                                 } else {
                                                                                     
-                                                                                    if ( $wpai_language == "it" ) {
-                                                                                        $tone_text = "Tono di scrittura: formale";
+                                                                                    if ( $wpai_language == "de" ) {
+                                                                                        $tone_text = "Schreibton: professionell";
                                                                                     } else {
                                                                                         
-                                                                                        if ( $wpai_language == "pt" ) {
-                                                                                            $tone_text = "Tom de escrita: formal";
+                                                                                        if ( $wpai_language == "it" ) {
+                                                                                            $tone_text = "Tono di scrittura: professionale";
                                                                                         } else {
                                                                                             
-                                                                                            if ( $wpai_language == "nl" ) {
-                                                                                                $tone_text = "Schrijftoon: formeel";
+                                                                                            if ( $wpai_language == "pt" ) {
+                                                                                                $tone_text = "Tom de escrita: profissional";
                                                                                             } else {
                                                                                                 
-                                                                                                if ( $wpai_language == "ru" ) {
-                                                                                                    $tone_text = "Тональность текста: формальная";
+                                                                                                if ( $wpai_language == "nl" ) {
+                                                                                                    $tone_text = "Schrijftoon: professioneel";
                                                                                                 } else {
                                                                                                     
-                                                                                                    if ( $wpai_language == "ja" ) {
-                                                                                                        $tone_text = "文章の雰囲気: 正式";
+                                                                                                    if ( $wpai_language == "ru" ) {
+                                                                                                        $tone_text = "Тональность текста: профессиональная";
                                                                                                     } else {
                                                                                                         
-                                                                                                        if ( $wpai_language == "zh" ) {
-                                                                                                            $tone_text = "写作氛围: 正式";
+                                                                                                        if ( $wpai_language == "ja" ) {
+                                                                                                            $tone_text = "文章の雰囲気: プロ";
                                                                                                         } else {
                                                                                                             
-                                                                                                            if ( $wpai_language == "ko" ) {
-                                                                                                                $tone_text = "글의 분위기: 공식";
+                                                                                                            if ( $wpai_language == "zh" ) {
+                                                                                                                $tone_text = "写作氛围: 专业";
                                                                                                             } else {
                                                                                                                 
-                                                                                                                if ( $wpai_language == "id" ) {
-                                                                                                                    $tone_text = "Tingkah laku menulis: resmi";
+                                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                                    $tone_text = "글의 분위기: 전문가";
                                                                                                                 } else {
                                                                                                                     
-                                                                                                                    if ( $wpai_language == "tr" ) {
-                                                                                                                        $tone_text = "Yazım tonu: resmi";
+                                                                                                                    if ( $wpai_language == "id" ) {
+                                                                                                                        $tone_text = "Tingkah laku menulis: profesional";
                                                                                                                     } else {
                                                                                                                         
-                                                                                                                        if ( $wpai_language == "hi" ) {
-                                                                                                                            $tone_text = "लेखन स्वर: औपचारिक";
+                                                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                                                            $tone_text = "Yazım tonu: profesyonel";
                                                                                                                         } else {
                                                                                                                             
-                                                                                                                            if ( $wpai_language == "pl" ) {
-                                                                                                                                $tone_text = "Ton pisania: formalny";
+                                                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                                                $tone_text = "लेखन स्वर: प्रोफेशनल";
                                                                                                                             } else {
                                                                                                                                 
-                                                                                                                                if ( $wpai_language == "uk" ) {
-                                                                                                                                    $tone_text = "Тон письма: формальний";
+                                                                                                                                if ( $wpai_language == "pl" ) {
+                                                                                                                                    $tone_text = "Ton pisania: profesjonalny";
                                                                                                                                 } else {
                                                                                                                                     
-                                                                                                                                    if ( $wpai_language == "ar" ) {
-                                                                                                                                        $tone_text = "نغمة الكتابة: رسمية";
+                                                                                                                                    if ( $wpai_language == "uk" ) {
+                                                                                                                                        $tone_text = "Тон письма: професійний";
                                                                                                                                     } else {
                                                                                                                                         
-                                                                                                                                        if ( $wpai_language == "ro" ) {
-                                                                                                                                            $tone_text = "Tonalitatea scrisului: formal";
+                                                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                                                            $tone_text = "لهجة الكتابة: مهني";
                                                                                                                                         } else {
                                                                                                                                             
-                                                                                                                                            if ( $wpai_language == "cs" ) {
-                                                                                                                                                $tone_text = "Tón psaní: formální";
+                                                                                                                                            if ( $wpai_language == "ro" ) {
+                                                                                                                                                $tone_text = "Tonalitatea scrisului: profesional";
                                                                                                                                             } else {
                                                                                                                                                 
-                                                                                                                                                if ( $wpai_language == "hu" ) {
-                                                                                                                                                    $tone_text = "Írás hangulata: hivatalos";
+                                                                                                                                                if ( $wpai_language == "cs" ) {
+                                                                                                                                                    $tone_text = "Tón psaní: profesionální";
                                                                                                                                                 } else {
                                                                                                                                                     
-                                                                                                                                                    if ( $wpai_language == "el" ) {
-                                                                                                                                                        $tone_text = "Τόνος συγγραφής: επίσημος";
+                                                                                                                                                    if ( $wpai_language == "hu" ) {
+                                                                                                                                                        $tone_text = "Írás hangulata: szakmai";
                                                                                                                                                     } else {
                                                                                                                                                         
-                                                                                                                                                        if ( $wpai_language == "bg" ) {
-                                                                                                                                                            $tone_text = "Тон на писане: формален";
+                                                                                                                                                        if ( $wpai_language == "el" ) {
+                                                                                                                                                            $tone_text = "Τόνος συγγραφής: επαγγελματικός";
                                                                                                                                                         } else {
                                                                                                                                                             
-                                                                                                                                                            if ( $wpai_language == "sv" ) {
-                                                                                                                                                                $tone_text = "Skrivton: formell";
+                                                                                                                                                            if ( $wpai_language == "bg" ) {
+                                                                                                                                                                $tone_text = "Тон на писане: професионален";
                                                                                                                                                             } else {
-                                                                                                                                                                $tone_text = "Writing tone: formal";
+                                                                                                                                                                
+                                                                                                                                                                if ( $wpai_language == "sv" ) {
+                                                                                                                                                                    $tone_text = "Skrivton: professionell";
+                                                                                                                                                                } else {
+                                                                                                                                                                    $tone_text = "Writing tone: professional";
+                                                                                                                                                                }
+                                                                                                                                                            
+                                                                                                                                                            }
+                                                                                                                                                        
+                                                                                                                                                        }
+                                                                                                                                                    
+                                                                                                                                                    }
+                                                                                                                                                
+                                                                                                                                                }
+                                                                                                                                            
+                                                                                                                                            }
+                                                                                                                                        
+                                                                                                                                        }
+                                                                                                                                    
+                                                                                                                                    }
+                                                                                                                                
+                                                                                                                                }
+                                                                                                                            
+                                                                                                                            }
+                                                                                                                        
+                                                                                                                        }
+                                                                                                                    
+                                                                                                                    }
+                                                                                                                
+                                                                                                                }
+                                                                                                            
+                                                                                                            }
+                                                                                                        
+                                                                                                        }
+                                                                                                    
+                                                                                                    }
+                                                                                                
+                                                                                                }
+                                                                                            
+                                                                                            }
+                                                                                        
+                                                                                        }
+                                                                                    
+                                                                                    }
+                                                                                
+                                                                                }
+                                                                            
+                                                                            }
+                                                                        
+                                                                        }
+                                                                    
+                                                                    } else {
+                                                                        // formal
+                                                                        
+                                                                        if ( $wpai_language == "en" ) {
+                                                                            $tone_text = "Writing tone: formal";
+                                                                        } else {
+                                                                            
+                                                                            if ( $wpai_language == "es" ) {
+                                                                                $tone_text = "Tono de escritura: formal";
+                                                                            } else {
+                                                                                
+                                                                                if ( $wpai_language == "fr" ) {
+                                                                                    $tone_text = "Ton d'écriture: formel";
+                                                                                } else {
+                                                                                    
+                                                                                    if ( $wpai_language == "de" ) {
+                                                                                        $tone_text = "Schreibton: formell";
+                                                                                    } else {
+                                                                                        
+                                                                                        if ( $wpai_language == "it" ) {
+                                                                                            $tone_text = "Tono di scrittura: formale";
+                                                                                        } else {
+                                                                                            
+                                                                                            if ( $wpai_language == "pt" ) {
+                                                                                                $tone_text = "Tom de escrita: formal";
+                                                                                            } else {
+                                                                                                
+                                                                                                if ( $wpai_language == "nl" ) {
+                                                                                                    $tone_text = "Schrijftoon: formeel";
+                                                                                                } else {
+                                                                                                    
+                                                                                                    if ( $wpai_language == "ru" ) {
+                                                                                                        $tone_text = "Тональность текста: формальная";
+                                                                                                    } else {
+                                                                                                        
+                                                                                                        if ( $wpai_language == "ja" ) {
+                                                                                                            $tone_text = "文章の雰囲気: 正式";
+                                                                                                        } else {
+                                                                                                            
+                                                                                                            if ( $wpai_language == "zh" ) {
+                                                                                                                $tone_text = "写作氛围: 正式";
+                                                                                                            } else {
+                                                                                                                
+                                                                                                                if ( $wpai_language == "ko" ) {
+                                                                                                                    $tone_text = "글의 분위기: 공식";
+                                                                                                                } else {
+                                                                                                                    
+                                                                                                                    if ( $wpai_language == "id" ) {
+                                                                                                                        $tone_text = "Tingkah laku menulis: resmi";
+                                                                                                                    } else {
+                                                                                                                        
+                                                                                                                        if ( $wpai_language == "tr" ) {
+                                                                                                                            $tone_text = "Yazım tonu: resmi";
+                                                                                                                        } else {
+                                                                                                                            
+                                                                                                                            if ( $wpai_language == "hi" ) {
+                                                                                                                                $tone_text = "लेखन स्वर: औपचारिक";
+                                                                                                                            } else {
+                                                                                                                                
+                                                                                                                                if ( $wpai_language == "pl" ) {
+                                                                                                                                    $tone_text = "Ton pisania: formalny";
+                                                                                                                                } else {
+                                                                                                                                    
+                                                                                                                                    if ( $wpai_language == "uk" ) {
+                                                                                                                                        $tone_text = "Тон письма: формальний";
+                                                                                                                                    } else {
+                                                                                                                                        
+                                                                                                                                        if ( $wpai_language == "ar" ) {
+                                                                                                                                            $tone_text = "نغمة الكتابة: رسمية";
+                                                                                                                                        } else {
+                                                                                                                                            
+                                                                                                                                            if ( $wpai_language == "ro" ) {
+                                                                                                                                                $tone_text = "Tonalitatea scrisului: formal";
+                                                                                                                                            } else {
+                                                                                                                                                
+                                                                                                                                                if ( $wpai_language == "cs" ) {
+                                                                                                                                                    $tone_text = "Tón psaní: formální";
+                                                                                                                                                } else {
+                                                                                                                                                    
+                                                                                                                                                    if ( $wpai_language == "hu" ) {
+                                                                                                                                                        $tone_text = "Írás hangulata: hivatalos";
+                                                                                                                                                    } else {
+                                                                                                                                                        
+                                                                                                                                                        if ( $wpai_language == "el" ) {
+                                                                                                                                                            $tone_text = "Τόνος συγγραφής: επίσημος";
+                                                                                                                                                        } else {
+                                                                                                                                                            
+                                                                                                                                                            if ( $wpai_language == "bg" ) {
+                                                                                                                                                                $tone_text = "Тон на писане: формален";
+                                                                                                                                                            } else {
+                                                                                                                                                                
+                                                                                                                                                                if ( $wpai_language == "sv" ) {
+                                                                                                                                                                    $tone_text = "Skrivton: formell";
+                                                                                                                                                                } else {
+                                                                                                                                                                    $tone_text = "Writing tone: formal";
+                                                                                                                                                                }
+                                                                                                                                                            
                                                                                                                                                             }
                                                                                                                                                         
                                                                                                                                                         }
@@ -4914,6 +5210,7 @@ class Wp_Ai_Content_Generator_Admin
             $myintro = $intro_text . $wpai_preview_title;
             $myconclusion = $conclusion_text . $wpai_preview_title;
             $mytagline = $tagline_text . $wpai_preview_title;
+            $mycta = "Write a Call to action about: " . $wpai_preview_title . " and create a href tag link to: " . $wpai_target_url_cta . ".";
         } else {
             
             if ( $wpai_language == "de" ) {
@@ -4944,6 +5241,7 @@ class Wp_Ai_Content_Generator_Admin
                 $myintro = $intro_text . $wpai_preview_title;
                 $myconclusion = $conclusion_text . $wpai_preview_title;
                 $mytagline = $tagline_text . $wpai_preview_title;
+                $mycta = "Schreiben Sie eine Call to action über: " . $wpai_preview_title . " und erstellen Sie einen href-Tag-Link zu: " . $wpai_target_url_cta . ".";
             } else {
                 
                 if ( $wpai_language == "fr" ) {
@@ -4974,6 +5272,7 @@ class Wp_Ai_Content_Generator_Admin
                     $myintro = $intro_text . $wpai_preview_title;
                     $myconclusion = $conclusion_text . $wpai_preview_title;
                     $mytagline = $tagline_text . $wpai_preview_title;
+                    $mycta = "Écrivez un appel à l'action sur: " . $wpai_preview_title . " et créez un lien href tag vers: " . $wpai_target_url_cta . ".";
                 } else {
                     
                     if ( $wpai_language == "es" ) {
@@ -5004,6 +5303,7 @@ class Wp_Ai_Content_Generator_Admin
                         $myintro = $intro_text . $wpai_preview_title;
                         $myconclusion = $conclusion_text . $wpai_preview_title;
                         $mytagline = $tagline_text . $wpai_preview_title;
+                        $mycta = "Escribe una llamada a la acción sobre: " . $wpai_preview_title . " y cree un enlace de etiqueta html <a href> para: " . $wpai_target_url_cta . ".";
                     } else {
                         
                         if ( $wpai_language == "it" ) {
@@ -5034,6 +5334,7 @@ class Wp_Ai_Content_Generator_Admin
                             $myintro = $intro_text . $wpai_preview_title;
                             $myconclusion = $conclusion_text . $wpai_preview_title;
                             $mytagline = $tagline_text . $wpai_preview_title;
+                            $mycta = "Scrivi un call to action su: " . $wpai_preview_title . " e crea un href tag link a: " . $wpai_target_url_cta . ".";
                         } else {
                             
                             if ( $wpai_language == "pt" ) {
@@ -5064,6 +5365,7 @@ class Wp_Ai_Content_Generator_Admin
                                 $myintro = $intro_text . $wpai_preview_title;
                                 $myconclusion = $conclusion_text . $wpai_preview_title;
                                 $mytagline = $tagline_text . $wpai_preview_title;
+                                $mycta = "Escreva um call to action sobre: " . $wpai_preview_title . " e crie um href tag link para: " . $wpai_target_url_cta . ".";
                             } else {
                                 
                                 if ( $wpai_language == "nl" ) {
@@ -5094,6 +5396,7 @@ class Wp_Ai_Content_Generator_Admin
                                     $myintro = $intro_text . $wpai_preview_title;
                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                     $mytagline = $tagline_text . $wpai_preview_title;
+                                    $mycta = "Schrijf een call to action over: " . $wpai_preview_title . " en maak een href tag link naar: " . $wpai_target_url_cta . ".";
                                 } else {
                                     
                                     if ( $wpai_language == "ru" ) {
@@ -5125,6 +5428,7 @@ class Wp_Ai_Content_Generator_Admin
                                         $myintro = $intro_text . $wpai_preview_title;
                                         $myconclusion = $conclusion_text . $wpai_preview_title;
                                         $mytagline = $tagline_text . $wpai_preview_title;
+                                        $mycta = "Напишите call to action о: " . $wpai_preview_title . " и сделайте href tag link на: " . $wpai_target_url_cta . ".";
                                     } else {
                                         
                                         if ( $wpai_language == "ja" ) {
@@ -5156,6 +5460,8 @@ class Wp_Ai_Content_Generator_Admin
                                             $myintro = $wpai_preview_title . $intro_text;
                                             $myconclusion = $wpai_preview_title . $conclusion_text;
                                             $mytagline = $wpai_preview_title . $tagline_text;
+                                            // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                            $mycta = $wpai_preview_title . " についてのコール・トゥ・アクションを書き、hrefタグリンクを作成します。 " . $wpai_target_url_cta . ".";
                                         } else {
                                             
                                             if ( $wpai_language == "zh" ) {
@@ -5191,6 +5497,8 @@ class Wp_Ai_Content_Generator_Admin
                                                 $myintro = $intro_text . $wpai_preview_title . $intro_last;
                                                 $myconclusion = $conclusion_text . $wpai_preview_title . $conclusion_last;
                                                 $mytagline = $tagline_text . $wpai_preview_title;
+                                                // 写一个关于 123 的号召性用语并创建一个 <a href> html 标签链接到：
+                                                $mycta = "写一个关于 " . $wpai_preview_title . " 的号召性用语并创建一个 <a href> html 标签链接到： " . $wpai_target_url_cta . ".";
                                             } else {
                                                 
                                                 if ( $wpai_language == "ko" ) {
@@ -5223,6 +5531,8 @@ class Wp_Ai_Content_Generator_Admin
                                                     $myintro = $intro_text . $wpai_preview_title;
                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                     $mytagline = $wpai_preview_title . $tagline_text;
+                                                    // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                    $mycta = $wpai_preview_title . "에 대한 호출 행동을 작성하고 href 태그 링크를 만듭니다. " . $wpai_target_url_cta . ".";
                                                 } else {
                                                     
                                                     if ( $wpai_language == "id" ) {
@@ -5254,6 +5564,8 @@ class Wp_Ai_Content_Generator_Admin
                                                         $myintro = $intro_text . $wpai_preview_title;
                                                         $myconclusion = $conclusion_text . $wpai_preview_title;
                                                         $mytagline = $tagline_text . $wpai_preview_title;
+                                                        // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                        $mycta = "Tulis panggilan tindakan tentang " . $wpai_preview_title . " dan buat tautan tag href ke: " . $wpai_target_url_cta . ".";
                                                     } else {
                                                         
                                                         if ( $wpai_language == "tr" ) {
@@ -5286,6 +5598,8 @@ class Wp_Ai_Content_Generator_Admin
                                                             $myintro = $wpai_preview_title . $intro_text;
                                                             $myconclusion = $wpai_preview_title . $conclusion_text;
                                                             $mytagline = $wpai_preview_title . $tagline_text;
+                                                            // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                            $mycta = $wpai_preview_title . " hakkında bir çağrıyı harekete geçir ve bir href etiketi bağlantısı oluştur: " . $wpai_target_url_cta . ".";
                                                         } else {
                                                             
                                                             if ( $wpai_language == "hi" ) {
@@ -5318,6 +5632,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                 $myintro = $intro_text . $wpai_preview_title;
                                                                 $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                 $mytagline = $wpai_preview_title . $tagline_text;
+                                                                // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                                $mycta = $wpai_preview_title . " के बारे में कोई कॉल एक्शन लिखें और एक href टैग लिंक बनाएं: " . $wpai_target_url_cta . ".";
                                                             } else {
                                                                 
                                                                 if ( $wpai_language == "pl" ) {
@@ -5349,6 +5665,7 @@ class Wp_Ai_Content_Generator_Admin
                                                                     $myintro = $intro_text . $wpai_preview_title;
                                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                     $mytagline = $tagline_text . $wpai_preview_title;
+                                                                    $mycta = "Napisz wezwanie do działania dotyczące " . $wpai_preview_title . " i utwórz link tagu HTML <a href> do: " . $wpai_target_url_cta . ".";
                                                                 } else {
                                                                     
                                                                     if ( $wpai_language == "uk" ) {
@@ -5380,6 +5697,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                         $myintro = $intro_text . $wpai_preview_title;
                                                                         $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                         $mytagline = $tagline_text . $wpai_preview_title;
+                                                                        // Напишіть заклик до дії про Google і створіть посилання на тег html <a href> для:
+                                                                        $mycta = "Напишіть заклик до дії про " . $wpai_preview_title . " і створіть посилання на тег html <a href> для: " . $wpai_target_url_cta . ".";
                                                                     } else {
                                                                         
                                                                         if ( $wpai_language == "ar" ) {
@@ -5411,6 +5730,7 @@ class Wp_Ai_Content_Generator_Admin
                                                                             $myintro = $intro_text . $wpai_preview_title;
                                                                             $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                             $mytagline = $wpai_preview_title . $tagline_text;
+                                                                            $mycta = "اكتب عبارة تحث المستخدم على اتخاذ إجراء بشأن " . $wpai_preview_title . " وأنشئ <a href> رابط وسم html من أجل: " . $wpai_target_url_cta . ".";
                                                                         } else {
                                                                             
                                                                             if ( $wpai_language == "ro" ) {
@@ -5442,10 +5762,13 @@ class Wp_Ai_Content_Generator_Admin
                                                                                 $myintro = $intro_text . $wpai_preview_title;
                                                                                 $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                 $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                // Scrieți un îndemn despre Google și creați o etichetă html <a href> link către:
+                                                                                $mycta = "Scrieți un îndemn despre " . $wpai_preview_title . " și creați o etichetă html <a href> link către: " . $wpai_target_url_cta . ".";
                                                                             } else {
                                                                                 
                                                                                 if ( $wpai_language == "hu" ) {
-                                                                                    $prompt_text = " blog témák ";
+                                                                                    // Írj 5 blogtémát a Google-ról
+                                                                                    $prompt_text = " blog témákat a következő témában: ";
                                                                                     $intro_text = "Írj bevezetést ";
                                                                                     $conclusion_text = "Írj következtetést ";
                                                                                     $introduction = "Bevezetés";
@@ -5473,6 +5796,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                                     $myintro = $intro_text . $wpai_preview_title;
                                                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                     $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                    // Írjon cselekvésre ösztönzést a 123-ról, és hozzon létre egy <a href> html címke hivatkozást:
+                                                                                    $mycta = "Írjon cselekvésre ösztönzést a  " . $wpai_preview_title . "-rol, témában, és hozzon létre egy <a href> html címke hivatkozást: " . $wpai_target_url_cta . ".";
                                                                                 } else {
                                                                                     
                                                                                     if ( $wpai_language == "cs" ) {
@@ -5504,6 +5829,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                                         $myintro = $intro_text . $wpai_preview_title;
                                                                                         $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                         $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                        // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                                                        $mycta = "Napi hovor k akci o " . $wpai_preview_title . " a vytvořte href tag link na: " . $wpai_target_url_cta . ".";
                                                                                     } else {
                                                                                         
                                                                                         if ( $wpai_language == "el" ) {
@@ -5535,6 +5862,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                                             $myintro = $intro_text . $wpai_preview_title;
                                                                                             $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                             $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                            // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                                                            $mycta = "Γράψτε μια κλήση σε ενέργεια για " . $wpai_preview_title . " και δημιουργήστε έναν σύνδεσμο href tag στο: " . $wpai_target_url_cta . ".";
                                                                                         } else {
                                                                                             
                                                                                             if ( $wpai_language == "bg" ) {
@@ -5566,6 +5895,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                 $myintro = $intro_text . $wpai_preview_title;
                                                                                                 $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                                 $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                                // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                                                                $mycta = "Напишете действие за " . $wpai_preview_title . " и създайте връзка href tag към: " . $wpai_target_url_cta . ".";
                                                                                             } else {
                                                                                                 
                                                                                                 if ( $wpai_language == "sv" ) {
@@ -5597,6 +5928,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                     $myintro = $intro_text . $wpai_preview_title;
                                                                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                                     $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                                    // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                                                                    $mycta = "Skriv ett åtgärdsförslag om " . $wpai_preview_title . " och skapa en href tag-länk till: " . $wpai_target_url_cta . ".";
                                                                                                 } else {
                                                                                                     $prompt_text = " blog topics about ";
                                                                                                     $intro_text = "Write an introduction about ";
@@ -5626,6 +5959,8 @@ class Wp_Ai_Content_Generator_Admin
                                                                                                     $myintro = $intro_text . $wpai_preview_title;
                                                                                                     $myconclusion = $conclusion_text . $wpai_preview_title;
                                                                                                     $mytagline = $tagline_text . $wpai_preview_title;
+                                                                                                    // Write a call to action about $wpai_preview_title and create a href tag link to: $wpai_target_url_cta.
+                                                                                                    $mycta = "Write a call to action about " . $wpai_preview_title . " and create a href tag link to: " . $wpai_target_url_cta . ".";
                                                                                                 }
                                                                                             
                                                                                             }
@@ -5672,17 +6007,6 @@ class Wp_Ai_Content_Generator_Admin
         
         }
         
-        // echo esc_html($myprompt);
-        // echo esc_html($myintro);
-        // echo esc_html($myconclusion);
-        // echo esc_html($style_text);
-        // echo esc_html($tone_text);
-        // // echo keywords
-        // echo esc_html($keywords_text);
-        // // echo number of heading
-        // echo esc_html($number_of_heading_text);
-        // // echo $avoid_text
-        // echo esc_html($avoid_text);
         $complete = $open_ai->completion( [
             'model'             => 'text-davinci-003',
             'prompt'            => $myprompt,
@@ -5940,6 +6264,50 @@ class Wp_Ai_Content_Generator_Admin
                 1
             );
         }
+        // if wpai_target_url_cta is not empty then call api to get cta text and create a link using wpai_target_url_cta
+        
+        if ( $wpai_target_url_cta != "" ) {
+            // call api to get cta text
+            $completecta = $open_ai->completion( [
+                'model'             => 'text-davinci-003',
+                'prompt'            => $mycta,
+                'temperature'       => $temperature,
+                'max_tokens'        => $max_tokens,
+                'frequency_penalty' => $frequency_penalty,
+                'presence_penalty'  => $presence_penalty,
+                'top_p'             => $top_p,
+                'best_of'           => $best_of,
+            ] );
+            $completecta = json_decode( $completecta );
+            // we need to catch the error here
+            
+            if ( isset( $completecta->error ) ) {
+                $completecta = $completecta->error->message;
+                // exit
+                echo  esc_html( $completecta ) ;
+                exit;
+            } else {
+                $completecta = $completecta->choices[0]->text;
+                // trim the text
+                $completecta = trim( $completecta );
+                // add <p> to the beginning of the text
+                $completecta = "<p>" . $completecta . "</p>";
+                
+                if ( $wpai_cta_pos == "beg" ) {
+                    $allresults = preg_replace(
+                        '/(<h[1-6]>)/',
+                        $completecta . ' $1',
+                        $allresults,
+                        1
+                    );
+                } else {
+                    $allresults = $allresults . $completecta;
+                }
+            
+            }
+        
+        }
+        
         // if add image is checked then we should send api request to get image
         
         if ( $wpai_add_img == "1" ) {
@@ -6031,6 +6399,8 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_add_faq = $("#wpai_add_faq").val();
 					var wpai_target_url = $("#wpai_target_url").val();
 					var wpai_anchor_text = $("#wpai_anchor_text").val();
+					var wpai_target_url_cta = $("#wpai_target_url_cta").val();
+					var wpai_cta_pos = $("#wpai_cta_pos").val();
 					console.log("Style: " + wpai_writing_style);
 					if ($('#wpai_add_img').is(':checked')) {
 						wpai_add_img = 1;
@@ -6094,6 +6464,8 @@ class Wp_Ai_Content_Generator_Admin
 					console.log("add faq: ", $("#wpai_add_faq").val())
 					console.log("target url: ", $("#wpai_target_url").val())
 					console.log("anchor text: ", $("#wpai_anchor_text").val())
+					console.log("target url cta: ", $("#wpai_target_url_cta").val())
+					console.log("cta pos: ", $("#wpai_cta_pos").val())
 
 					var wpai_modify_headings = $('#wpai_modify_headings').val();
 					var is_generate_continue = $('#is_generate_continue').val();
@@ -6131,6 +6503,8 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_modify_headings': wpai_modify_headings,
 						'is_generate_continue': is_generate_continue,
 						'hfHeadings': hfHeadings,
+						'wpai_target_url_cta' : wpai_target_url_cta,
+						'wpai_cta_pos' : wpai_cta_pos,
 					};
 					$('#preview_box').text('');
 					$('#preview_box').val('');
@@ -6164,9 +6538,8 @@ class Wp_Ai_Content_Generator_Admin
 								   el.nodeName == 'H6' || el.nodeName == 'h6' || el.nodeName == '#H6' || el.nodeName == '#h6')
 								{
 									
-									//if(el.textContent != '')
+
 										headings_array.push(el.textContent);
-									//headings_array.push(el.nodeName);
 								}
 							});
 							
@@ -6627,6 +7000,14 @@ class Wp_Ai_Content_Generator_Admin
         if ( array_key_exists( '_wporg_generated_text', $_POST ) ) {
             update_post_meta( $post_id, '_wporg_generated_text', $_POST['_wporg_generated_text'] );
         }
+        // _wporg_cta_pos
+        if ( array_key_exists( '_wporg_cta_pos', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_cta_pos', $_POST['_wporg_cta_pos'] );
+        }
+        // _wporg_target_url_cta
+        if ( array_key_exists( '_wporg_target_url_cta', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_target_url_cta', $_POST['_wporg_target_url_cta'] );
+        }
         
         if ( get_post( $post_id )->post_status == 'draft' ) {
             remove_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
@@ -6688,6 +7069,8 @@ class Wp_Ai_Content_Generator_Admin
         $_wporg_target_url = get_post_meta( $post->ID, '_wporg_target_url', true );
         $_wporg_anchor_text = get_post_meta( $post->ID, '_wporg_anchor_text', true );
         $_wporg_generated_text = get_post_meta( $post->ID, '_wporg_generated_text', true );
+        $_wporg_cta_pos = get_post_meta( $post->ID, '_wporg_cta_pos', true );
+        $_wporg_target_url_cta = get_post_meta( $post->ID, '_wporg_target_url_cta', true );
         ?>
 
 		<table width="100%">
@@ -6828,15 +7211,13 @@ class Wp_Ai_Content_Generator_Admin
 				</td>
 			</tr>
 			<tr>
+				<td><label style="font-weight: bold;" for="label_title"><?php 
+        echo  esc_html( __( "Modify Headings?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<tr>
 				<td>
-					<br/>
-					<label style="font-weight: bold;" for="wpai_modify_headings">
-						<input type="checkbox" class="wpai-content-title-input" name="_wporg_modify_headings" id="wpai_modify_headings" value="0" />
-						<?php 
-        echo  esc_html( __( "Modify Headings", "wp-ai-content-generator" ) ) ;
-        ?>
-					</label>
-					<br/><br/>
+					<input type="checkbox" class="wpai-content-title-input" name="_wporg_modify_headings" id="wpai_modify_headings" value="0" />
 					<input type="hidden" id="hfHeadings" name="hfHeadings" />
 					<input type="hidden" id="is_generate_continue" name="is_generate_continue" value='0' />
 				</td>
@@ -6881,42 +7262,46 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="infor" <?php 
         echo  ( $_wporg_writing_style == 'infor' ? 'selected' : '' ) ;
         ?>>Informative</option>
-						<option value="descr" <?php 
-        echo  ( $_wporg_writing_style == 'descr' ? 'selected' : '' ) ;
-        ?>>Descriptive</option>
+						<option value="analy" <?php 
+        echo  ( $_wporg_writing_style == 'analy' ? 'selected' : '' ) ;
+        ?>>Analytical</option>
+						<option value="argum" <?php 
+        echo  ( $_wporg_writing_style == 'argum' ? 'selected' : '' ) ;
+        ?>>Argumentative</option>
 						<option value="creat" <?php 
         echo  ( $_wporg_writing_style == 'creat' ? 'selected' : '' ) ;
         ?>>Creative</option>
+						<option value="criti" <?php 
+        echo  ( $_wporg_writing_style == 'criti' ? 'selected' : '' ) ;
+        ?>>Critical</option>
+						<option value="descr" <?php 
+        echo  ( $_wporg_writing_style == 'descr' ? 'selected' : '' ) ;
+        ?>>Descriptive</option>
+						<option value="evalu" <?php 
+        echo  ( $_wporg_writing_style == 'evalu' ? 'selected' : '' ) ;
+        ?>>Evaluative</option>
+						<option value="expos" <?php 
+        echo  ( $_wporg_writing_style == 'expos' ? 'selected' : '' ) ;
+        ?>>Expository</option>
+						<option value="journ" <?php 
+        echo  ( $_wporg_writing_style == 'journ' ? 'selected' : '' ) ;
+        ?>>Journalistic</option>
 						<option value="narra" <?php 
         echo  ( $_wporg_writing_style == 'narra' ? 'selected' : '' ) ;
         ?>>Narrative</option>
 						<option value="persu" <?php 
         echo  ( $_wporg_writing_style == 'persu' ? 'selected' : '' ) ;
         ?>>Persuasive</option>
-						<option value="expos" <?php 
-        echo  ( $_wporg_writing_style == 'expos' ? 'selected' : '' ) ;
-        ?>>Expository</option>
 						<option value="refle" <?php 
         echo  ( $_wporg_writing_style == 'refle' ? 'selected' : '' ) ;
         ?>>Reflective</option>
-						<option value="argum" <?php 
-        echo  ( $_wporg_writing_style == 'argum' ? 'selected' : '' ) ;
-        ?>>Argumentative</option>
-						<option value="analy" <?php 
-        echo  ( $_wporg_writing_style == 'analy' ? 'selected' : '' ) ;
-        ?>>Analytical</option>
-						<option value="criti" <?php 
-        echo  ( $_wporg_writing_style == 'criti' ? 'selected' : '' ) ;
-        ?>>Critical</option>
-						<option value="evalu" <?php 
-        echo  ( $_wporg_writing_style == 'evalu' ? 'selected' : '' ) ;
-        ?>>Evaluative</option>
-						<option value="journ" <?php 
-        echo  ( $_wporg_writing_style == 'journ' ? 'selected' : '' ) ;
-        ?>>Journalistic</option>
+						<option value="simpl" <?php 
+        echo  ( $_wporg_writing_style == 'simpl' ? 'selected' : '' ) ;
+        ?>>Simple</option>
 						<option value="techn" <?php 
         echo  ( $_wporg_writing_style == 'techn' ? 'selected' : '' ) ;
         ?>>Technical</option>
+						
 						<?php 
         ?>
 							<!-- add text PREMIUM FEATURES -->
@@ -6939,9 +7324,6 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="formal" <?php 
         echo  ( $_wporg_writing_tone == 'formal' ? 'selected' : '' ) ;
         ?>>Formal</option>
-						<option value="neutr" <?php 
-        echo  ( $_wporg_writing_tone == 'neutr' ? 'selected' : '' ) ;
-        ?>>Neutral</option>
 						<option value="asser" <?php 
         echo  ( $_wporg_writing_tone == 'asser' ? 'selected' : '' ) ;
         ?>>Assertive</option>
@@ -6957,6 +7339,12 @@ class Wp_Ai_Content_Generator_Admin
 						<option value="inspi" <?php 
         echo  ( $_wporg_writing_tone == 'inspi' ? 'selected' : '' ) ;
         ?>>Inspirational</option>
+						<option value="neutr" <?php 
+        echo  ( $_wporg_writing_tone == 'neutr' ? 'selected' : '' ) ;
+        ?>>Neutral</option>
+						<option value="profe" <?php 
+        echo  ( $_wporg_writing_tone == 'profe' ? 'selected' : '' ) ;
+        ?>>Professional</option>
 						<option value="sarca" <?php 
         echo  ( $_wporg_writing_tone == 'sarca' ? 'selected' : '' ) ;
         ?>>Sarcastic</option>
@@ -6967,24 +7355,26 @@ class Wp_Ai_Content_Generator_Admin
         ?>
 							<!-- add text PREMIUM FEATURES -->
 							<option disabled> -- PREMIUM FEATURES -- </option>
-							<option value="optim" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'optim' ? 'selected' : '' ) ;
-        ?>>Optimistic</option>
-							<option value="worry" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'worry' ? 'selected' : '' ) ;
-        ?>>Worried</option>
 							<option value="curio" disabled <?php 
         echo  ( $_wporg_writing_tone == 'curio' ? 'selected' : '' ) ;
         ?>>Curious</option>
-							<option value="surpr" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'surpr' ? 'selected' : '' ) ;
-        ?>>Surprised</option>
-							<option value="encou" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'encou' ? 'selected' : '' ) ;
-        ?>>Encouraging</option>
 							<option value="disap" disabled <?php 
         echo  ( $_wporg_writing_tone == 'disap' ? 'selected' : '' ) ;
         ?>>Disappointed</option>
+							<option value="encou" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'encou' ? 'selected' : '' ) ;
+        ?>>Encouraging</option>
+							<option value="optim" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'optim' ? 'selected' : '' ) ;
+        ?>>Optimistic</option>
+							<option value="surpr" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'surpr' ? 'selected' : '' ) ;
+        ?>>Surprised</option>
+							<option value="worry" disabled <?php 
+        echo  ( $_wporg_writing_tone == 'worry' ? 'selected' : '' ) ;
+        ?>>Worried</option>
+							
+							
 						<?php 
         ?>
 
@@ -7058,6 +7448,33 @@ class Wp_Ai_Content_Generator_Admin
         echo  esc_html( $_wporg_target_url ) ;
         ?>">
 			</td>
+			<tr>
+				<td><label style="font-weight: bold;" for="label_cta"><?php 
+        echo  esc_html( __( "Add Call-to-Action? Enter target URL.", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<td>
+				<input type="url" id="wpai_target_url_cta" placeholder="https://..." class="wpai-content-title-input" name="_wporg_target_url_cta" value="<?php 
+        echo  esc_html( $_wporg_target_url_cta ) ;
+        ?>">
+			</td>
+			<tr>
+				<td><label style="font-weight: bold;" for="label_cta_pos"><?php 
+        echo  esc_html( __( "Call-to-Action Position?", "wp-ai-content-generator" ) ) ;
+        ?></label></td>
+			</tr>
+			<tr>
+				<td>
+					<select name="_wporg_cta_pos" id="wpai_cta_pos">
+						<option value="beg" <?php 
+        echo  ( $_wporg_cta_pos == 'beg' ? 'selected' : '' ) ;
+        ?>>Beginning</option>
+						<option value="end" <?php 
+        echo  ( $_wporg_cta_pos == 'end' ? 'selected' : '' ) ;
+        ?>>End</option>
+					</select>
+				</td>
+			</tr>
 			</tr>
 			<tr>
 				<td>
@@ -7086,7 +7503,7 @@ class Wp_Ai_Content_Generator_Admin
 			<div></div>
 			<div></div>
 		</div>
-<!--Abu Gosia-->
+
   <!-- Modal -->
   <div class="modal fade" id="myModal" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog">

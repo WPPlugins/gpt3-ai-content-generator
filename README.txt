@@ -1,10 +1,10 @@
-=== GPT3-AI Content Generator ===
+=== GPT3 AI Content Writer & Generator ===
 Contributors: senols
 Tags: ai, openai, gpt-3, content generator, ai writer
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.27
+Stable tag: 1.4.28
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -36,8 +36,8 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Generate high-quality, longer articles using OpenAI's GPT-3 language model (text-davinci-003).
 * Support for 23 different languages, including English, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Chinese, Dutch, Indonesian, Turkish, Polish, Ukrainian, Arabic, Romanian, Greek, Czech, Bulgarian, Swedish and Hungarian.
 * Customize the generated content with options for temperature, maximum tokens, top p, best of, frequency penalty, and presence penalty.
-* Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, journalistic and technical.
-* Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, sarcastic and skeptical.
+* Customize the generated content with options for writing style, including informative, descriptive, creative, narrative, persuasive, expository, reflective, argumentative, analytical, critical, evaluative, journalistic, technical and simple.
+* Adjust the tone of the generated content with options for formal, neutral, assertive, cheerful, humorous, informal, inspirational, sarcastic, professional and skeptical.
 * Automatically generate high-quality images to accompany the generated content using OpenAI's DALL-E engine.
 * Add customizable introductions and conclusions to your generated content.
 * Add customizable heading tags (h1, h2, h3, h4, h5, h6) to your content.
@@ -46,6 +46,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Save as a draft
 * Track logs
 * Edit, delete, sort or add new headings before generating content.
+* Add Call to Action to your content.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -124,6 +125,13 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.28 =
+* New writing style: Simple
+* New writing tone: Professional
+* New feature: Add Call-to-Action to your content.
+* Bug fixes.
+
 
 = 1.4.27 =
 * A highly requested feature has been added: the ability to edit headings before generating content. You can now edit, delete, sort, or add new headings before generating content.
