@@ -96,30 +96,11 @@ class Wp_Ai_Content_Generator_Admin
             $this->version,
             false
         );
-        wp_enqueue_script(
-            'jquery.min',
-            plugin_dir_url( __FILE__ ) . 'js/jquery.min.js',
-            array( 'jquery' ),
-            $this->version,
-            false
-        );
+        wp_enqueue_script( 'jquery' );
+        wp_enqueue_script( 'jquery-ui-sortable' );
         wp_enqueue_script(
             'bootstrap.min',
             plugin_dir_url( __FILE__ ) . 'js/bootstrap.min.js',
-            array( 'jquery' ),
-            $this->version,
-            false
-        );
-        wp_enqueue_script(
-            'jquery-ui',
-            plugin_dir_url( __FILE__ ) . 'js/jquery-ui.js',
-            array( 'jquery' ),
-            $this->version,
-            false
-        );
-        wp_enqueue_script(
-            'jquery.mjs.nestedSortable',
-            plugin_dir_url( __FILE__ ) . 'js/jquery.mjs.nestedSortable.js',
             array( 'jquery' ),
             $this->version,
             false
@@ -6580,32 +6561,7 @@ class Wp_Ai_Content_Generator_Admin
 
 			});
 		</script>
-		<style>
-			.inside input[type=text],
-			input[type=number],
-			textarea {
-				width: 100%;
-			}
-
-			.lds-ellipsis {
-				position: absolute;
-				top: 62%;
-				left: 50%;
-				width: 200px;
-				height: unset;
-				background-color: #1c2b41;
-				padding: 70px 14px;
-				border-radius: 50%;
-				color: white;
-				text-align: center;
-				transform: translate(-50%, -50%);
-				font-size: 20px;
-			}
-
-			.lds-ellipsis div {
-				display: none;
-			}
-		</style><?php 
+<?php 
     }
     
     public function wpaicg_options_page()
@@ -7528,39 +7484,38 @@ class Wp_Ai_Content_Generator_Admin
     </div>
   </div>
 
-
-<script>
-	$(document).ready(function()
+  <script>
+	jQuery(document).ready(function()
 	{
-		//$('#myModal').fadeIn('show');
-		//$('.modal-backdrop').show();
+		//jQuery('#myModal').fadeIn('show');
+		//jQuery('.modal-backdrop').show();
 	});
-$("#wpai_modify_headings").change(function()
+jQuery("#wpai_modify_headings").change(function()
 {
     if(this.checked)
 	{
-		$('#wpai_modify_headings').attr('value', 1);
+		jQuery('#wpai_modify_headings').attr('value', 1);
     }
 	else
 	{
-		$('#wpai_modify_headings').attr('value', 0);
+		jQuery('#wpai_modify_headings').attr('value', 0);
 	}
 });
 
-	$(".m_generate").on("click", function(e)
+	jQuery(".m_generate").on("click", function(e)
 	{
 		var menuholder = new Array();
 		var menuholder2 = new Array();
 
-		var menu_data = $(".menu_editor").children();
+		var menu_data = jQuery(".menu_editor").children();
 		var firstli = menu_data;
 		
 		firstli.each(function ()
 		{
-			var menus_html = $(this).children();
+			var menus_html = jQuery(this).children();
 
-			var identifier = $(this).find("#identifier").text();
-			var text = $(this).find("#text").val();
+			var identifier = jQuery(this).find("#identifier").text();
+			var text = jQuery(this).find("#text").val();
 			
 			if(text == '')
 			{
@@ -7581,27 +7536,27 @@ $("#wpai_modify_headings").change(function()
 		
 		if(menuholder.length > 0)
 		{
-			//console.log($('#hfHeadings_array').val());
+			//console.log(jQuery('#hfHeadings_array').val());
 
-			//$('#hfHeadings2').val(JSON.stringify(menuholder2));
+			//jQuery('#hfHeadings2').val(JSON.stringify(menuholder2));
 
 			//console.log(menuholder2);
-			//console.log($('#hfHeadings_array').val());
+			//console.log(jQuery('#hfHeadings_array').val());
 			
-			$('#wpai_number_of_heading').val(menuholder.length);
+			jQuery('#wpai_number_of_heading').val(menuholder.length);
 
-			$("#hfHeadings2").val(JSON.stringify(menuholder));
+			jQuery("#hfHeadings2").val(JSON.stringify(menuholder));
 
-			$("#hfHeadings").val(menuholder2);
-			//$("#hfHeadings").val(JSON.stringify(menuholder2));
-			//console.log($('#hfHeadings').val());
+			jQuery("#hfHeadings").val(menuholder2);
+			//jQuery("#hfHeadings").val(JSON.stringify(menuholder2));
+			//console.log(jQuery('#hfHeadings').val());
 
-			$("#is_generate_continue").val(1);
+			jQuery("#is_generate_continue").val(1);
 
-			$('#myModal').fadeOut('hide');		
-			$('.modal-backdrop').hide();
+			jQuery('#myModal').fadeOut('hide');		
+			jQuery('.modal-backdrop').hide();
 
-			$('#load_plugin_settings').click();
+			jQuery('#load_plugin_settings').click();
 		}
 		else if(firstli.length == 0)
 		{
@@ -7609,14 +7564,14 @@ $("#wpai_modify_headings").change(function()
 		}		
 	});
 	
-	$(".m_close").on("click", function(e)
+	jQuery(".m_close").on("click", function(e)
 	{
-		$('#myModal').fadeOut('hide');
-		$('.modal-backdrop').hide();
+		jQuery('#myModal').fadeOut('hide');
+		jQuery('.modal-backdrop').hide();
 		e.stopPropagation();
 	});
 	
-	$("#add_new_heading").on("click", function(e)
+	jQuery("#add_new_heading").on("click", function(e)
 	{
 		var randomnum = Math.floor((Math.random() * 100000) + 1);								
 		var itemTemplate = "<li><div>";
@@ -7631,13 +7586,13 @@ $("#wpai_modify_headings").change(function()
 		itemTemplate += "<div style='display: none;'><span id='identifier'>" + randomnum + "</span>";
 		itemTemplate += "</div>";
 		itemTemplate += "</div></li>";
-		$(".menu_editor").append(itemTemplate);
+		jQuery(".menu_editor").append(itemTemplate);
 	});
 
-	$(document).ready(function ()
+	jQuery(document).ready(function ()
 	{
-		var menuHolder = $('.menu_editor');
-		menuHolder.nestedSortable({
+		var menuHolder = jQuery('.menu_editor');
+		menuHolder.sortable({
 			handle: 'div',
 			items: 'li',
 			toleranceElement: '> div',
@@ -7646,245 +7601,14 @@ $("#wpai_modify_headings").change(function()
 			tolerance: 'pointer'
 		});
 		
-		$("body").on('click', '#remove_heading', function ()
+		jQuery("body").on('click', '#remove_heading', function ()
 		{
-			var p = $(this).parent().parent();
-			$(p).remove();
+			var p = jQuery(this).parent().parent();
+			jQuery(p).remove();
 		});
 	});
 </script>
 
-<style>
-	.hidden {
-    display: none;
-}
-  .open {
-    display: block!important;
-}
-.modal-open {
-  overflow: hidden;
-}
-.modal {
-  display: none;
-  overflow: hidden;
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1050;
-  -webkit-overflow-scrolling: touch;
-  outline: 0;
-  background-color: #00000063;
-  padding-top: 100px;
-}
-.modal-dialog {
-  position: relative;
-  width: auto;
-  margin: 10px;
-}
-.modal-content {
-  position: relative;
-  background-color: #ffffff;
-  border: 1px solid #999999;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
-  -webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
-  -webkit-background-clip: padding-box;
-  background-clip: padding-box;
-  outline: 0;
-}
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1040;
-  background-color: #000000;
-}
-.modal-header {
-  padding: 15px;
-  border-bottom: 1px solid #e5e5e5;
-  min-height: 16.42857143px;
-}
-.modal-header .close {
-  margin-top: -2px;
-}
-.modal-title {
-  margin: 0;
-  line-height: 1.42857143;
-}
-.modal-body {
-  position: relative;
-  padding: 15px;
-}
-.modal-footer {
-  padding: 15px;
-  text-align: right;
-  border-top: 1px solid #e5e5e5;
-}
-.close {
-  float: right;
-  font-size: 21px;
-  font-weight: bold;
-  line-height: 1;
-  color: #000;
-  text-shadow: 0 1px 0 #fff;
-  filter: alpha(opacity=20);
-  opacity: .2;
-}
-button.close {
-  -webkit-appearance: none;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-}
-.close:hover, .close:focus {
-  color: #000;
-  text-decoration: none;
-  cursor: pointer;
-  filter: alpha(opacity=50);
-  opacity: .5;
-}
-@media (min-width: 768px) {
-  .modal-dialog {
-    width: 600px;
-    margin: 30px auto;
-  }
-  .modal-content {
-    -webkit-box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-  }
-  .modal-sm {
-    width: 300px;
-  }
-}
-@media (min-width: 992px) {
-  .modal-lg {
-    width: 900px;
-  }
-}
-[role="button"] {
-  cursor: pointer;
-}
-.hide {
-  display: none !important;
-}
-.show {
-  display: block !important;
-}
-.invisible {
-  visibility: hidden;
-}
-.text-hide {
-  font: 0/0 a;
-  color: transparent;
-  text-shadow: none;
-  background-color: transparent;
-  border: 0;
-}
-.hidden {
-  display: none !important;
-}
-.affix {
-  position: fixed;
-}
-	
-	.modal
-	{    
-		/*top: 100px !important;*/
-		overflow: scroll !important;
-	}
-	.modal-backdrop
-	{    
-         z-index: -999;
-	}
-	body.modal-open {
-      overflow: hidden !important;
-    position: fixed !important;
-}
-</style>
- <style>
-        #removethis {
-            /*margin-top: 0px !important;*/
-        }
-
-        .menu_editor, .menu_editor ul ul, ol ul, ul ol, ol ol {
-            list-style-type: none;
-        }
-
-        .main_menu_delete {
-            /*color: red !important;*/
-            margin-top: 0px !important;
-        }
-
-        .options_menu {
-            float: right;
-        }
-
-            .options_menu label {
-                font-size: 11px !important;
-            }
-
-            .options_menu a {
-                font-size: 11px !important;
-                margin-left: 7px;
-                margin-top: 2px;
-            }
-	 #remove_heading
-	 {
-		font-size: 19px;
-		vertical-align: middle;
-		cursor: pointer;
-		color: #FF3131;
-		text-decoration: none;
-		 /*font-weight: 700;*/
-		/*margin: 4px !important;*/
-	 }
-	 #remove_heading:hover
-	 {
-		color: #2271b1;
-		text-decoration: underline;
-	 }
-	 #add_new_heading
-	 {
-		color: green;
-		font-size: 15px;
-		font-weight: 500;
-		text-decoration: none;
-		margin: 28px !important;
-	 }
-	 #add_new_heading:hover
-	 {
-		color: #2271b1;
-		text-decoration: underline;
-	 }
-	 .sort_heading
-	 {
-		 color: #000;
-		 font-size: 24px;
-		 vertical-align: middle;
-		 cursor: all-scroll;
-		 margin: 0 5px;
-		 /*width: 27px;
-		 height: 19px !important;
-		 padding-left: 5px;
-		 margin-bottom: -5px;*/
-
-		 /*font-size: 19px;
-		 color: #2271b1;
-		 padding: 10px;
-		 padding-left: 0px;
-		 font-weight: 600;*/
-	 }
-	  .sort_heading:hover
-	 {
-		color: #2271b1;
-	 }
-    </style>
 
 <?php 
     }
