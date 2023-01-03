@@ -6704,13 +6704,6 @@ class Wp_Ai_Content_Generator_Admin
                 $flag = false;
             }
             
-            // if wpai_number_of_heading is not numeric or not between 1 and 20 then give error
-            
-            if ( !is_numeric( $wpai_number_of_heading ) || floatval( $wpai_number_of_heading ) < 1 || floatval( $wpai_number_of_heading ) > 20 ) {
-                $errors = 'Please enter a valid number of heading value between 1 and 20.';
-                $flag = false;
-            }
-            
             // if api_key is empty then give error
             
             if ( empty($api_key) ) {
