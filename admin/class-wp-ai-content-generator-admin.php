@@ -5,7 +5,7 @@ use  Orhanerday\OpenAi\OpenAi ;
 /**
  * The admin-specific functionality of the plugin.
  *
- * @link       https://github.com/sensahin
+ * @link       https://gptaipower.com
  * @since      1.0.0
  *
  * @package    Wp_Ai_Content_Generator
@@ -98,13 +98,7 @@ class Wp_Ai_Content_Generator_Admin
         );
         wp_enqueue_script( 'jquery' );
         wp_enqueue_script( 'jquery-ui-sortable' );
-        wp_enqueue_script(
-            'bootstrap.min',
-            plugin_dir_url( __FILE__ ) . 'js/bootstrap.min.js',
-            array( 'jquery' ),
-            $this->version,
-            false
-        );
+        wp_enqueue_script( 'jquery-ui-tabs' );
     }
     
     public function wpaicg_load_db_vaule()
@@ -140,6 +134,7 @@ class Wp_Ai_Content_Generator_Admin
         $wpai_anchor_text = sanitize_text_field( $_REQUEST["wpai_anchor_text"] );
         $wpai_cta_pos = sanitize_text_field( $_REQUEST["wpai_cta_pos"] );
         $wpai_target_url_cta = sanitize_text_field( $_REQUEST["wpai_target_url_cta"] );
+        $wpai_modify_headings = intval( $_REQUEST["wpai_modify_headings"] );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -6326,9 +6321,9 @@ class Wp_Ai_Content_Generator_Admin
 
 		<script type="text/javascript">
 			jQuery(document).ready(function($) {
-				jQuery('.lds-ellipsis').hide();
-				jQuery('#load_plugin_settings').on('click', function(e) {
-					var h1 = document.getElementsByClassName('lds-ellipsis')[0],
+				jQuery('.wpcgai_lds-ellipsis').hide();
+				jQuery('#wpcgai_load_plugin_settings').on('click', function(e) {
+					var h1 = document.getElementsByClassName('wpcgai_lds-ellipsis')[0],
 
 						seconds = 0,
 						minutes = 0,
@@ -6382,51 +6377,6 @@ class Wp_Ai_Content_Generator_Admin
 					var wpai_anchor_text = $("#wpai_anchor_text").val();
 					var wpai_target_url_cta = $("#wpai_target_url_cta").val();
 					var wpai_cta_pos = $("#wpai_cta_pos").val();
-					console.log("Style: " + wpai_writing_style);
-					if ($('#wpai_add_img').is(':checked')) {
-						wpai_add_img = 1;
-						console.log("img checked")
-					} else {
-						wpai_add_img = 0;
-						console.log("img not checked")
-					}
-					if ($('#wpai_add_intro').is(':checked')) {
-						wpai_add_intro = 1;
-						console.log("intro checked")
-					} else {
-						wpai_add_intro = 0;
-						console.log("intro not checked")
-					}
-					if ($('#wpai_add_conclusion').is(':checked')) {
-						wpai_add_conclusion = 1;
-						console.log("conclusion checked")
-					} else {
-						wpai_add_conclusion = 0;
-						console.log("conclusion not checked")
-					}
-					if ($('#wpai_add_keywords_bold').is(':checked')) {
-						wpai_add_keywords_bold = 1;
-						console.log("keywords bold checked")
-					} else {
-						wpai_add_keywords_bold = 0;
-						console.log("keywords bold not checked")
-					}
-
-					if ($('#wpai_add_tagline').is(':checked')) {
-						wpai_add_tagline = 1;
-						console.log("tagline checked")
-					} else {
-						wpai_add_tagline = 0;
-						console.log("tagline not checked")
-					}
-
-					if ($('#wpai_add_faq').is(':checked')) {
-						wpai_add_faq = 1;
-						console.log("faq checked")
-					} else {
-						wpai_add_faq = 0;
-						console.log("faq not checked")
-					}
 
 
 					console.log("prompt input", wpai_preview_title)
@@ -6454,11 +6404,11 @@ class Wp_Ai_Content_Generator_Admin
 					
 					$('#is_generate_continue').val(0);
 					
-					$('.menu_editor').html('');
+					$('.wpcgai_menu_editor').html('');
 					
 					e.preventDefault();
 
-					jQuery('.lds-ellipsis').show();
+					jQuery('.wpcgai_lds-ellipsis').show();
 					timer();
 					var data = {
 						'action': 'wpaicg_load_values',
@@ -6487,14 +6437,14 @@ class Wp_Ai_Content_Generator_Admin
 						'wpai_target_url_cta' : wpai_target_url_cta,
 						'wpai_cta_pos' : wpai_cta_pos,
 					};
-					$('#preview_box').text('');
-					$('#preview_box').val('');
+					$('#wpcgai_preview_box').text('');
+					$('#wpcgai_preview_box').val('');
 					jQuery.post(ajaxurl, data, function(response)
 					{
 
 						
-						jQuery('#preview_box').val(response);
-						jQuery('.lds-ellipsis').hide();
+						jQuery('#wpcgai_preview_box').val(response);
+						jQuery('.wpcgai_lds-ellipsis').hide();
 						h1.textContent = "00:00:00";
 						clearTimeout(t);
 						
@@ -6503,9 +6453,9 @@ class Wp_Ai_Content_Generator_Admin
 						{
 							//console.log('poup');
 							//var str = response;
-							var str = $('#preview_box').val();
-							$('#preview_box').text('');
-							$('#preview_box').val('');
+							var str = $('#wpcgai_preview_box').val();
+							$('#wpcgai_preview_box').text('');
+							$('#wpcgai_preview_box').val('');
 							var html = $.parseHTML(str);
 							
 							var headings_array = [];
@@ -6537,24 +6487,24 @@ class Wp_Ai_Content_Generator_Admin
 								itemTemplate += "<input type='text' id='text' value='" + value + "' style='width: 90%;'/>";
 								
 								
-								itemTemplate += "<span class='sort_heading'><i class='fa fa-bars'></i></span>";
+								itemTemplate += "<span class='wpcgai_sort_heading'><i class='fa fa-bars'></i></span>";
 								
-								itemTemplate += "<span id='remove_heading'><i class='fa fa-trash-o'></i></span>";
+								itemTemplate += "<span id='wpcgai_remove_heading'><i class='fa fa-trash-o'></i></span>";
 								
 								itemTemplate += "<div style='display: none;'><span id='identifier'>" + randomnum + "</span>";
 								itemTemplate += "</div>";
 
 								itemTemplate += "</div></li>";
 
-								$(".menu_editor").prepend(itemTemplate);
+								$(".wpcgai_menu_editor").prepend(itemTemplate);
 							});
 							
-							$('#myModal').fadeIn('show');
+							$('#myModal').fadeIn('wpcgai_show');
 							$('.modal-backdrop').show();
 						}
 						else
 						{
-							jQuery('#load_draft_settings').show();
+							jQuery('#wpcgai_load_draft_settings').show();
 						}
 					});	
 				});
@@ -6627,7 +6577,7 @@ class Wp_Ai_Content_Generator_Admin
             ?>
 									<tr>
 										<td><?php 
-            echo  $counter ;
+            echo  esc_html( $counter ) ;
             ?></td>
 										<td><a href="<?php 
             echo  get_edit_post_link( $results->post_id ) ;
@@ -6675,7 +6625,7 @@ class Wp_Ai_Content_Generator_Admin
 				<li>Enter title, for example: Mobile Phones.</li>
 				<li>Enter number of headings, for example: 7 (This will generate 7 headings)</li>
 				<li>Click generate.</li>
-				<li>Copy response and paste it in your text editor. Make sure to switch to "Text" mode.</li>
+				<li>Click save draft.</li>
 			</ol>
 
 			<h2>Parameters</h2>
@@ -6688,21 +6638,22 @@ class Wp_Ai_Content_Generator_Admin
 				<li><b>Presence penalty:</b> The value of the presence penalty. By default, this is 0.0.</li>
 			</ol>
 
-			<h2>Contact</h2>
-			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> or join our Discord channel <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
+			<h2>Documentation</h2>
+			<p>For more information about the plugin, please visit <a href="https://gptaipower.com/category/docs/" target="_blank">here</a></p>
 
-			<h2>Known Issues</h2>
+			<h2>Contact</h2>
+			<p> If you have any questions, please contact me at <a href="mailto:senols@gmail.com">senols@gmail.com</a> or join our Discord community <a href="https://discord.gg/EtkpBZYY6v" target="_blank">here</a></p>
+
+			<h2>Known Issues for Cloudflare Users</h2>
 			<p>If you are encountering situations where the plugin appears to be unresponsive, even after waiting for several minutes. In some cases, this may be due to network settings that are preventing the plugin from receiving a response from OpenAI.</p>
-			<p>To fix this issue, try disabling any Cloudflare or proxy settings that you may have enabled on your website. This will allow the plugin to communicate directly with OpenAI, which should resolve the issue and allow the plugin to generate content as expected.</p>
-			<p>To disable Cloudflare or proxy settings, follow these steps:</p>
-			<ol>
-				<li>Log in to your website's control panel or administration dashboard.</li>
-				<li>Navigate to the settings or configuration page for Cloudflare or your proxy service.</li>
-				<li>Locate the option to disable or turn off the service. This may be labeled as "disable," "off," or something similar.</li>
-				<li>Save your changes and refresh the page where the plugin is being used.</li>
-			</ol>
-			<p>If disabling Cloudflare or your proxy settings does not fix the issue, you may need to contact your hosting provider or network administrator for further assistance.</p>
-		</div>
+			<p>Cloudflare’s default connection timeout is <b>100 seconds</b>. This means that if you are using Cloudflare’s free plan and do not receive all responses from OpenAI within 100 seconds, Cloudflare will timeout and you will not see any content being generated. Enterprise customers can increase this timeout up to <b>6000 seconds</b> through the Cloudflare API or by contacting customer support.</p>
+			<p>To fix this issue, you have two options: 
+				<ul>
+					<li>1. Try disabling any Cloudflare or proxy settings that you may have enabled on your website. This will allow the plugin to communicate directly with OpenAI, which should resolve the issue and allow the plugin to generate content as expected.</li>
+					<li>2. Upgrade your Cloudflare plan to increase your timeout duration.</li>
+				</ul>
+			<p>Please read <a href="https://gptaipower.com/why-is-my-content-generation-process-taking-too-long/ target=_blank">this article</a> for more information.</p>
+			</div>
 	<?php 
     }
     
@@ -6718,23 +6669,80 @@ class Wp_Ai_Content_Generator_Admin
             $newData = [];
             extract( $_POST['wpaicg_settings'] );
             
-            if ( empty(floatval( $temperature )) || empty(intval( $max_tokens )) || empty(floatval( $top_p )) || empty(intval( $best_of )) || empty(floatval( $frequency_penalty )) || empty($api_key) || empty($img_size) || empty(floatval( $presence_penalty )) ) {
-                $errors = "*please fill all details";
+            if ( !is_numeric( $temperature ) || floatval( $temperature ) < 0 || floatval( $temperature ) > 1 ) {
+                $errors = 'Please enter a valid temperature value between 0 and 1.';
+                $flag = false;
+            }
+            
+            
+            if ( !is_numeric( $max_tokens ) || floatval( $max_tokens ) < 64 || floatval( $max_tokens ) > 1400 ) {
+                $errors = 'Please enter a valid max token value between 64 and 1400.';
+                $flag = false;
+            }
+            
+            
+            if ( !is_numeric( $top_p ) || floatval( $top_p ) < 0 || floatval( $top_p ) > 1 ) {
+                $errors = 'Please enter a valid top p value between 0 and 1.';
+                $flag = false;
+            }
+            
+            
+            if ( !is_numeric( $best_of ) || floatval( $best_of ) < 1 || floatval( $best_of ) > 20 ) {
+                $errors = 'Please enter a valid best of value between 1 and 20.';
+                $flag = false;
+            }
+            
+            
+            if ( !is_numeric( $frequency_penalty ) || floatval( $frequency_penalty ) < 0 || floatval( $frequency_penalty ) > 2 ) {
+                $errors = 'Please enter a valid frequency penalty value between 0 and 2.';
+                $flag = false;
+            }
+            
+            
+            if ( !is_numeric( $presence_penalty ) || floatval( $presence_penalty ) < 0 || floatval( $presence_penalty ) > 2 ) {
+                $errors = 'Please enter a valid presence penalty value between 0 and 2.';
+                $flag = false;
+            }
+            
+            // if wpai_number_of_heading is not numeric or not between 1 and 20 then give error
+            
+            if ( !is_numeric( $wpai_number_of_heading ) || floatval( $wpai_number_of_heading ) < 1 || floatval( $wpai_number_of_heading ) > 20 ) {
+                $errors = 'Please enter a valid number of heading value between 1 and 20.';
+                $flag = false;
+            }
+            
+            // if api_key is empty then give error
+            
+            if ( empty($api_key) ) {
+                $errors = 'Please enter a valid API key.';
                 $flag = false;
             }
             
             $data = [
-                'name'              => 'wpaicg_settings',
-                'temperature'       => $temperature,
-                'max_tokens'        => $max_tokens,
-                'top_p'             => $top_p,
-                'best_of'           => $best_of,
-                'frequency_penalty' => $frequency_penalty,
-                'presence_penalty'  => $presence_penalty,
-                'img_size'          => $img_size,
-                'api_key'           => $api_key,
-                'added_date'        => date( 'Y-m-d H:i:s' ),
-                'modified_date'     => date( 'Y-m-d H:i:s' ),
+                'name'                   => 'wpaicg_settings',
+                'temperature'            => $temperature,
+                'max_tokens'             => $max_tokens,
+                'top_p'                  => $top_p,
+                'best_of'                => $best_of,
+                'frequency_penalty'      => $frequency_penalty,
+                'presence_penalty'       => $presence_penalty,
+                'img_size'               => $img_size,
+                'api_key'                => $api_key,
+                'wpai_language'          => $wpai_language,
+                'wpai_modify_headings'   => ( isset( $wpai_modify_headings ) ? 1 : 0 ),
+                'wpai_add_img'           => ( isset( $wpai_add_img ) ? 1 : 0 ),
+                'wpai_add_tagline'       => ( isset( $wpai_add_tagline ) ? 1 : 0 ),
+                'wpai_add_intro'         => ( isset( $wpai_add_intro ) ? 1 : 0 ),
+                'wpai_add_faq'           => ( isset( $wpai_add_faq ) ? 1 : 0 ),
+                'wpai_add_conclusion'    => ( isset( $wpai_add_conclusion ) ? 1 : 0 ),
+                'wpai_add_keywords_bold' => ( isset( $wpai_add_keywords_bold ) ? 1 : 0 ),
+                'wpai_number_of_heading' => $wpai_number_of_heading,
+                'wpai_heading_tag'       => $wpai_heading_tag,
+                'wpai_writing_style'     => $wpai_writing_style,
+                'wpai_writing_tone'      => $wpai_writing_tone,
+                'wpai_cta_pos'           => $wpai_cta_pos,
+                'added_date'             => date( 'Y-m-d H:i:s' ),
+                'modified_date'          => date( 'Y-m-d H:i:s' ),
             ];
             
             if ( $flag == true ) {
@@ -6750,12 +6758,38 @@ class Wp_Ai_Content_Generator_Admin
                         '%s',
                         '%s',
                         '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
                         '%s'
                     ],
                         [ '%s' ]
                     );
                 } else {
                     $wpdb->insert( $table, $data, [
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
                         '%s',
                         '%s',
                         '%s',
@@ -6769,97 +6803,472 @@ class Wp_Ai_Content_Generator_Admin
         }
         
         ?>
-		<div class="wrap" id="titlediv">
-			<form action="<?php 
-        echo  esc_url( $_SERVER['REQUEST_URI'] ) ;
-        ?>" method="post">
-				<table class="form-table">
-					<tr>
-						<h1><?php 
-        echo  esc_html( __( "WP-AI Settings", "wp-ai-content-generator" ) ) ;
-        ?></h1>
-					</tr>
-					<tr>
-						<?php 
-        
-        if ( !empty($message) && $flag == true ) {
-            echo  "<h4 style='color:green;'>" . esc_html( $message ) . "</h4>" ;
-        } else {
-            echo  "<h4 style='color:red;'>" . esc_html( $errors ) . "</h4>" ;
-        }
-        
-        ?>
-					</tr>
-					<?php 
+		<?php 
         global  $wpdb ;
         $table = $wpdb->prefix . 'wpaicg';
         $existingValue = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE name = %s", 'wpaicg_settings' ), ARRAY_A );
-        $fieldsArray = [
-            'temperature',
-            'max_tokens',
-            'top_p',
-            'best_of',
-            'frequency_penalty',
-            'presence_penalty',
-            'api_key',
-            'img_size'
-        ];
-        foreach ( $fieldsArray as $key => $name ) {
-            ?>
-						<tr>
-							<th scope="row">
-								<label style="text-transform: capitalize;" for="label_<?php 
-            echo  esc_html( $key ) ;
-            ?>">
-									<?php 
-            echo  esc_html( __( str_replace( '_', ' ', $name ) . ":", "wp-ai-content-generator" ) ) ;
-            ?>
-								</label>
-							</th>
-							<td>
-								<input type="text" id="label_<?php 
-            echo  esc_html( $key ) ;
-            ?>" value="<?php 
-            echo  esc_html( $existingValue[$name] ) ;
-            ?>" class="regular-text" name="wpaicg_settings[<?php 
-            echo  esc_html( $name ) ;
-            ?>]" />
-							</td>
-						</tr>
-					<?php 
+        function help_img()
+        {
+            return plugins_url( "gpt3-ai-content-generator/admin/images/help-icon.png" );
         }
+        
         ?>
-					<tr>
-						<!-- add link to get api key from openai website -->
-						<td><a href="https://beta.openai.com/account/api-keys" target="_blank"><?php 
-        echo  esc_html( __( "Get API Key", "wp-ai-content-generator" ) ) ;
-        ?></a></td>
-					<tr>
-						<td style="padding:0;">
-							<p class="submit">
-								<button type="submit" value="save" name="wpaicg_submit" class="button button-primary button-large"><span><em><?php 
-        echo  esc_html( __( "Save", "wp-ai-content-generator" ) ) ;
-        ?></em></span></button>
-							</p>
-						</td>
-					</tr>
-				</table>
-			</form>
-		</div>
+<script>
+  jQuery( function() {
+    jQuery( "#wpcgai_tabs" ).tabs();
+  } );
+  </script>
+
+<h3>GPT3 AI Content Writer & Generator Settings</h3>
+<?php 
+        
+        if ( !empty($message) && $flag == true ) {
+            echo  "<h4 id='setting_message' style='color: green;'>" . esc_html( $message ) . "</h4>" ;
+        } else {
+            echo  "<h4 id='setting_message' style='color: red;'>" . esc_html( $errors ) . "</h4>" ;
+        }
+        
+        ?>
+<script type="text/javascript">
+jQuery(document).ready(function()
+{
+if(jQuery("#wpcgai_setting_message").text() != '')
+{
+jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
+}
+});
+</script>
+<div class="wpcgai_container">
+<div id="wpcgai_tabs">
+<form action="<?php 
+        echo  esc_url( $_SERVER['REQUEST_URI'] ) ;
+        ?>" method="post">	
+  <ul>
+    <li><a href="#tabs-1">AI Engine</a></li>
+    <li><a href="#tabs-2">Content</a></li>
+  </ul>
+  
+ 
+<div id="tabs-1">
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Temperature:</label>
+  <input type="text" class="regular-text" id="label_temperature" name="wpaicg_settings[temperature]" value="<?php 
+        echo  esc_html( $existingValue['temperature'] ) ;
+        ?>">
+  <a class="wpcgai_help_link" href="https://gptaipower.com/gpt-3-temperature-settings/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Max Tokens:</label>
+	<input type="text" class="regular-text" id="label_max_tokens" name="wpaicg_settings[max_tokens]" value="<?php 
+        echo  esc_html( $existingValue['max_tokens'] ) ;
+        ?>" >
+	<a class="wpcgai_help_link" href="https://gptaipower.com/max-tokens/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Top P:</label>
+	<input type="text" class="regular-text" id="label_top_p" name="wpaicg_settings[top_p]" value="<?php 
+        echo  esc_html( $existingValue['top_p'] ) ;
+        ?>" >
+	<a class="wpcgai_help_link" href="https://gptaipower.com/top_p/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Best Of:</label>
+	<input type="text" class="regular-text" id="label_best_of" name="wpaicg_settings[best_of]" value="<?php 
+        echo  esc_html( $existingValue['best_of'] ) ;
+        ?>" >
+	<a class="wpcgai_help_link" href="https://gptaipower.com/best-of/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Frequency Penalty:</label>
+	<input type="text" class="regular-text" id="label_frequency_penalty" name="wpaicg_settings[frequency_penalty]" value="<?php 
+        echo  esc_html( $existingValue['frequency_penalty'] ) ;
+        ?>" >
+	<a class="wpcgai_help_link" href="https://gptaipower.com/frequency-penalty/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Presence Penalty:</label>
+	<input type="text" class="regular-text" id="label_presence_penalty" name="wpaicg_settings[presence_penalty]" value="<?php 
+        echo  esc_html( $existingValue['presence_penalty'] ) ;
+        ?>" >
+	<a class="wpcgai_help_link" href="https://gptaipower.com/presence-penalty/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Api Key:</label>
+	<input type="text" class="regular-text" id="label_api_key" name="wpaicg_settings[api_key]" value="<?php 
+        echo  esc_html( $existingValue['api_key'] ) ;
+        ?>" >
+	<a class="wpcgai_help_link" href="https://gptaipower.com/bring-your-own-key-model/" target="_blank">?</a>
+	<a class="wpcgai_help_link" href="https://beta.openai.com/account/api-keys" target="_blank">Get Your Api Key</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">DALL-E Image Size:</label>
+	<select class="regular-text" id="label_img_size" name="wpaicg_settings[img_size]" >
+			<option value="256x256" <?php 
+        echo  ( esc_html( __( $existingValue['img_size'], "wp-ai-content-generator" ) ) == '256x256' ? 'selected' : '' ) ;
+        ?>>Small (256x256)</option>
+			<option value="512x512" <?php 
+        echo  ( esc_html( __( $existingValue['img_size'], "wp-ai-content-generator" ) ) == '512x512' ? 'selected' : '' ) ;
+        ?>>Medium (512x512)</option>
+			<option value="1024x1024" <?php 
+        echo  ( esc_html( __( $existingValue['img_size'], "wp-ai-content-generator" ) ) == '1024x1024' ? 'selected' : '' ) ;
+        ?>>Big (1024x1024)</option>
+	</select>
+	<a class="wpcgai_help_link" href="https://gptaipower.com/dall-e-image-size/" target="_blank">?</a>
+</div>
+
+</div>
+
+<div id="tabs-2">
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Language:</label>
+	<select class="regular-text" id="label_wpai_language"  name="wpaicg_settings[wpai_language]" >
+			<option value="en" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'en' ? 'selected' : '' ) ;
+        ?>>English</option>
+			<option value="ar" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'ar' ? 'selected' : '' ) ;
+        ?>>Arabic</option>
+			<option value="bg" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'bg' ? 'selected' : '' ) ;
+        ?>>Bulgarian</option>
+			<option value="zh" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'zh' ? 'selected' : '' ) ;
+        ?>>Chinese</option>
+			<option value="cs" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'cs' ? 'selected' : '' ) ;
+        ?>>Czech</option>
+			<option value="nl" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'nl' ? 'selected' : '' ) ;
+        ?>>Dutch</option>
+			<option value="fr" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'fr' ? 'selected' : '' ) ;
+        ?>>French</option>
+			<option value="de" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'de' ? 'selected' : '' ) ;
+        ?>>German</option>
+			<option value="el" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'el' ? 'selected' : '' ) ;
+        ?>>Greek</option>
+			<option value="hi" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'hi' ? 'selected' : '' ) ;
+        ?>>Hindi</option>
+			<option value="hu" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'hu' ? 'selected' : '' ) ;
+        ?>>Hungarian</option>
+			<option value="id" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'id' ? 'selected' : '' ) ;
+        ?>>Indonesian</option>
+			<option value="it" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'it' ? 'selected' : '' ) ;
+        ?>>Italian</option>
+			<option value="ja" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'ja' ? 'selected' : '' ) ;
+        ?>>Japanese</option>
+			<option value="ko" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'ko' ? 'selected' : '' ) ;
+        ?>>Korean</option>
+			<option value="pl" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'pl' ? 'selected' : '' ) ;
+        ?>>Polish</option>
+			<option value="pt" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'pt' ? 'selected' : '' ) ;
+        ?>>Portuguese</option>
+			<option value="ro" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'ro' ? 'selected' : '' ) ;
+        ?>>Romanian</option>
+			<option value="ru" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'ru' ? 'selected' : '' ) ;
+        ?>>Russian</option>
+			<option value="es" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'es' ? 'selected' : '' ) ;
+        ?>>Spanish</option>
+			<option value="sv" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'sv' ? 'selected' : '' ) ;
+        ?>>Swedish</option>
+			<option value="tr" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'tr' ? 'selected' : '' ) ;
+        ?>>Turkish</option>
+			<option value="uk" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_language'], "wp-ai-content-generator" ) ) == 'uk' ? 'selected' : '' ) ;
+        ?>>Ukranian</option>
+		</select>
+<a class="wpcgai_help_link" href="https://gptaipower.com/supported-languages/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Number of Headings:</label>
+	<input type="text" class="regular-text" id="label_wpai_number_of_heading"  name="wpaicg_settings[wpai_number_of_heading]" value="<?php 
+        echo  esc_html( $existingValue['wpai_number_of_heading'] ) ;
+        ?>" placeholder="e.g. 5" >
+<a class="wpcgai_help_link" href="https://gptaipower.com/number-of-headings/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Modify Headings:</label>
+	<input type="checkbox" id="label_wpai_modify_headings" name="wpaicg_settings[wpai_modify_headings]" 
+		value="<?php 
+        echo  esc_html( $existingValue['wpai_modify_headings'] ) ;
+        ?>"
+		<?php 
+        echo  ( esc_html( $existingValue['wpai_modify_headings'] ) == 1 ? " checked" : "" ) ;
+        ?>
+		/>
+<a class="wpcgai_help_link" href="https://gptaipower.com/modifying-headings/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Add Image:</label>
+	<input type="checkbox" id="label_wpai_add_img" name="wpaicg_settings[wpai_add_img]" 
+		value="<?php 
+        echo  esc_html( $existingValue['wpai_add_img'] ) ;
+        ?>"
+		<?php 
+        echo  ( esc_html( $existingValue['wpai_add_img'] ) == 1 ? " checked" : "" ) ;
+        ?>
+		/>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-images-with-openais-dall-e-model/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Add Tagline:</label>
+	<input type="checkbox" id="label_wpai_add_tagline" name="wpaicg_settings[wpai_add_tagline]" 
+		value="<?php 
+        echo  esc_html( $existingValue['wpai_add_tagline'] ) ;
+        ?>"
+		<?php 
+        echo  ( esc_html( $existingValue['wpai_add_tagline'] ) == 1 ? " checked" : "" ) ;
+        ?>
+		/>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-a-tagline/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Add Introduction:</label>
+	<input type="checkbox" id="label_wpai_add_intro" name="wpaicg_settings[wpai_add_intro]" 
+		value="<?php 
+        echo  esc_html( $existingValue['wpai_add_intro'] ) ;
+        ?>"
+		<?php 
+        echo  ( esc_html( $existingValue['wpai_add_intro'] ) == 1 ? " checked" : "" ) ;
+        ?>
+		/>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-an-introduction/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Add Q&A:</label>
+		<?php 
+        ?>
+					<input type="checkbox" value="0" disabled>Available in Pro
+				<?php 
+        ?>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-a-qa/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Add Conclusion:</label>
+	<input type="checkbox" id="label_wpai_add_conclusion" name="wpaicg_settings[wpai_add_conclusion]" 
+		value="<?php 
+        echo  esc_html( $existingValue['wpai_add_conclusion'] ) ;
+        ?>"
+		<?php 
+        echo  ( esc_html( $existingValue['wpai_add_conclusion'] ) == 1 ? " checked" : "" ) ;
+        ?>
+		/>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-a-conclusion/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Make Keywords Bold:</label>
+		<?php 
+        ?>
+					<input type="checkbox" value="0" disabled class="pro_chk">Available in Pro
+				<?php 
+        ?>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-keywords/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Heading Tag:</label>
+	<select class="regular-text" id="label_wpai_heading_tag" name="wpaicg_settings[wpai_heading_tag]" >
+			<option value="h1" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_heading_tag'], "wp-ai-content-generator" ) ) == 'h1' ? 'selected' : '' ) ;
+        ?>>h1</option>
+			<option value="h2" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_heading_tag'], "wp-ai-content-generator" ) ) == 'h2' ? 'selected' : '' ) ;
+        ?>>h2</option>
+			<option value="h3" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_heading_tag'], "wp-ai-content-generator" ) ) == 'h3' ? 'selected' : '' ) ;
+        ?>>h3</option>
+			<option value="h4" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_heading_tag'], "wp-ai-content-generator" ) ) == 'h4' ? 'selected' : '' ) ;
+        ?>>h4</option>
+			<option value="h5" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_heading_tag'], "wp-ai-content-generator" ) ) == 'h5' ? 'selected' : '' ) ;
+        ?>>h5</option>
+			<option value="h6" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_heading_tag'], "wp-ai-content-generator" ) ) == 'h6' ? 'selected' : '' ) ;
+        ?>>h6</option>
+		</select>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-heading-tags/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Writing Style:</label>
+	<select class="regular-text" id="label_wpai_writing_style" name="wpaicg_settings[wpai_writing_style]" >
+			<option value="infor" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'infor' ? 'selected' : '' ) ;
+        ?>>Informative</option>
+			<option value="analy" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'analy' ? 'selected' : '' ) ;
+        ?>>Analytical</option>
+			<option value="argum" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'argum' ? 'selected' : '' ) ;
+        ?>>Argumentative</option>
+			<option value="creat" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'creat' ? 'selected' : '' ) ;
+        ?>>Creative</option>
+			<option value="criti" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'criti' ? 'selected' : '' ) ;
+        ?>>Critical</option>
+			<option value="descr" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'descr' ? 'selected' : '' ) ;
+        ?>>Descriptive</option>
+			<option value="evalu" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'evalu' ? 'selected' : '' ) ;
+        ?>>Evaluative</option>
+			<option value="expos" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'expos' ? 'selected' : '' ) ;
+        ?>>Expository</option>
+			<option value="journ" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'journ' ? 'selected' : '' ) ;
+        ?>>Journalistic</option>
+			<option value="narra" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'narra' ? 'selected' : '' ) ;
+        ?>>Narrative</option>
+			<option value="persu" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'persu' ? 'selected' : '' ) ;
+        ?>>Persuasive</option>
+			<option value="refle" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'refle' ? 'selected' : '' ) ;
+        ?>>Reflective</option>
+			<option value="simpl" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'simpl' ? 'selected' : '' ) ;
+        ?>>Simple</option>
+			<option value="techn" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_style'], "wp-ai-content-generator" ) ) == 'techn' ? 'selected' : '' ) ;
+        ?>>Technical</option>
+			
+			<!-- add text PREMIUM FEATURES -->
+			<?php 
+        ?>
+				<!-- add text PREMIUM FEATURES -->
+				<option disabled> -- PREMIUM FEATURES -- </option>
+				<option disabled>Report</option>
+				<option disabled>Research</option>
+			<?php 
+        ?>
+		</select>
+<a class="wpcgai_help_link" href="https://gptaipower.com/selecting-a-writing-style/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Writing Tone:</label>
+	<select class="regular-text" id="label_wpai_writing_tone" name="wpaicg_settings[wpai_writing_tone]" >
+			<option value="formal" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'formal' ? 'selected' : '' ) ;
+        ?>>Formal</option>
+			<option value="asser" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'asser' ? 'selected' : '' ) ;
+        ?>>Assertive</option>
+			<option value="cheer" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'cheer' ? 'selected' : '' ) ;
+        ?>>Cheerful</option>
+			<option value="humor" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'humor' ? 'selected' : '' ) ;
+        ?>>Humorous</option>
+			<option value="informal" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'informal' ? 'selected' : '' ) ;
+        ?>>Informal</option>
+			<option value="inspi" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'inspi' ? 'selected' : '' ) ;
+        ?>>Inspirational</option>
+			<option value="neutr" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'neutr' ? 'selected' : '' ) ;
+        ?>>Neutral</option>
+			<option value="profe" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'profe' ? 'selected' : '' ) ;
+        ?>>Professional</option>
+			<option value="sarca" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'sarca' ? 'selected' : '' ) ;
+        ?>>Sarcastic</option>
+			<option value="skept" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_writing_tone'], "wp-ai-content-generator" ) ) == 'skept' ? 'selected' : '' ) ;
+        ?>>Skeptical</option>
+				
+			<!-- add text PREMIUM FEATURES -->
+			<?php 
+        ?>
+					<option disabled> -- PREMIUM FEATURES -- </option>
+					<option value="curio" disabled>Curious</option>
+					<option value="disap" disabled>Disappointed</option>
+					<option value="encou" disabled>Encouraging</option>
+					<option value="optim" disabled>Optimistic</option>
+					<option value="surpr" disabled>Surprised</option>
+					<option value="worry" disabled>Worried</option>
+				<?php 
+        ?>
+        </select>
+<a class="wpcgai_help_link" href="https://gptaipower.com/selecting-a-writing-tone/" target="_blank">?</a>
+</div>
+
+<div class="wpcgai_form_row">
+  <label class="wpcgai_label">Call-to-Action Position:</label>
+	<select class="regular-text" id="label_wpai_cta_pos" name="wpaicg_settings[wpai_cta_pos]" >
+			<option value="beg" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_cta_pos'], "wp-ai-content-generator" ) ) == 'beg' ? 'selected' : '' ) ;
+        ?>>Beginning</option>
+			<option value="end" <?php 
+        echo  ( esc_html( __( $existingValue['wpai_cta_pos'], "wp-ai-content-generator" ) ) == 'end' ? 'selected' : '' ) ;
+        ?>>End</option>
+	</select>
+<a class="wpcgai_help_link" href="https://gptaipower.com/adding-links-and-call-to-action/" target="_blank">?</a>
+</div>
+
+</div>
+			
+<table>
+	<tr>
+		<td><input type="submit" value="Save" name="wpaicg_submit" class="button button-primary button-large">
+		</td>
+	</tr>
+</table>
+</form>
+</div>
+</div>
 	<?php 
     }
     
     public static function add_wp_ai_metabox()
     {
-        $screens = [ 'post', 'wporg_cpt' ];
+        $screens = [ 'post', 'page', 'wporg_cpt' ];
         foreach ( $screens as $screen ) {
             add_meta_box(
                 'wpaicg_preview',
-                __( 'GPT-3 Content Generator', 'wwu-api' ),
+                __( 'GPT-3 AI Content Writer & Generator', 'wwu-api' ),
                 [ self::class, 'html' ],
                 $screen,
                 'advanced',
-                'high'
+                'default'
             );
         }
     }
@@ -6935,6 +7344,9 @@ class Wp_Ai_Content_Generator_Admin
         if ( array_key_exists( '_wporg_writing_tone', $_POST ) ) {
             update_post_meta( $post_id, '_wporg_writing_tone', $_POST['_wporg_writing_tone'] );
         }
+        if ( array_key_exists( '_wporg_modify_headings', $_POST ) ) {
+            update_post_meta( $post_id, '_wporg_modify_headings', $_POST['_wporg_modify_headings'] );
+        }
         if ( array_key_exists( '_wporg_add_img', $_POST ) ) {
             update_post_meta( $post_id, '_wporg_add_img', $_POST['_wporg_add_img'] );
         }
@@ -7007,26 +7419,62 @@ class Wp_Ai_Content_Generator_Admin
      */
     public static function html( $post )
     {
-        $value = get_post_meta( $post->ID, '_wporg_meta_key', true );
-        $_wporg_preview_title = get_post_meta( $post->ID, '_wporg_preview_title', true );
-        $_wporg_number_of_heading = get_post_meta( $post->ID, '_wporg_number_of_heading', true );
-        $_wporg_add_img = get_post_meta( $post->ID, '_wporg_add_img', true );
-        $_wporg_language = get_post_meta( $post->ID, '_wporg_language', true );
-        $_wporg_add_intro = get_post_meta( $post->ID, '_wporg_add_intro', true );
-        $_wporg_add_conclusion = get_post_meta( $post->ID, '_wporg_add_conclusion', true );
-        $_wporg_writing_style = get_post_meta( $post->ID, '_wporg_writing_style', true );
-        $_wporg_writing_tone = get_post_meta( $post->ID, '_wporg_writing_tone', true );
-        $_wporg_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
-        $_wporg_add_keywords_bold = get_post_meta( $post->ID, '_wporg_add_keywords_bold', true );
-        $_wporg_heading_tag = get_post_meta( $post->ID, '_wporg_heading_tag', true );
-        $_wporg_words_to_avoid = get_post_meta( $post->ID, '_wporg_words_to_avoid', true );
-        $_wporg_add_tagline = get_post_meta( $post->ID, '_wporg_add_tagline', true );
-        $_wporg_add_faq = get_post_meta( $post->ID, '_wporg_add_faq', true );
-        $_wporg_target_url = get_post_meta( $post->ID, '_wporg_target_url', true );
-        $_wporg_anchor_text = get_post_meta( $post->ID, '_wporg_anchor_text', true );
-        $_wporg_generated_text = get_post_meta( $post->ID, '_wporg_generated_text', true );
-        $_wporg_cta_pos = get_post_meta( $post->ID, '_wporg_cta_pos', true );
-        $_wporg_target_url_cta = get_post_meta( $post->ID, '_wporg_target_url_cta', true );
+        
+        if ( strstr( $_SERVER['REQUEST_URI'], 'wp-admin/post-new.php' ) ) {
+            $mode = 'NEW';
+            global  $wpdb ;
+            $table = $wpdb->prefix . 'wpaicg';
+            $result = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE name = %s", 'wpaicg_settings' ) );
+            $value = '';
+            $_wporg_preview_title = '';
+            $_wporg_language = $result->wpai_language;
+            $_wporg_number_of_heading = $result->wpai_number_of_heading;
+            $_wporg_writing_style = $result->wpai_writing_style;
+            $_wporg_writing_tone = $result->wpai_writing_tone;
+            $_wporg_heading_tag = $result->wpai_heading_tag;
+            $_wporg_target_url = '';
+            $_wporg_cta_pos = $result->wpai_cta_pos;
+            $_wporg_target_url_cta = '';
+            $_wporg_keywords = "";
+            $_wporg_add_keywords_bold = $result->wpai_add_keywords_bold;
+            $_wporg_words_to_avoid = '';
+            $_wporg_modify_headings = $result->wpai_modify_headings;
+            $_wporg_add_img = $result->wpai_add_img;
+            $_wporg_add_tagline = $result->wpai_add_tagline;
+            $_wporg_add_intro = $result->wpai_add_intro;
+            $_wporg_add_faq = $result->wpai_add_faq;
+            $_wporg_add_conclusion = $result->wpai_add_conclusion;
+            $_wporg_anchor_text = '';
+            $_wporg_generated_text = '';
+        } else {
+            
+            if ( strstr( $_SERVER['REQUEST_URI'], 'wp-admin/post.php' ) ) {
+                $mode = 'EDIT';
+                $value = get_post_meta( $post->ID, '_wporg_meta_key', true );
+                $_wporg_preview_title = get_post_meta( $post->ID, '_wporg_preview_title', true );
+                $_wporg_number_of_heading = get_post_meta( $post->ID, '_wporg_number_of_heading', true );
+                $_wporg_add_img = get_post_meta( $post->ID, '_wporg_add_img', true );
+                $_wporg_language = get_post_meta( $post->ID, '_wporg_language', true );
+                $_wporg_add_intro = get_post_meta( $post->ID, '_wporg_add_intro', true );
+                $_wporg_add_conclusion = get_post_meta( $post->ID, '_wporg_add_conclusion', true );
+                $_wporg_writing_style = get_post_meta( $post->ID, '_wporg_writing_style', true );
+                $_wporg_writing_tone = get_post_meta( $post->ID, '_wporg_writing_tone', true );
+                $_wporg_keywords = get_post_meta( $post->ID, '_wporg_keywords', true );
+                $_wporg_add_keywords_bold = get_post_meta( $post->ID, '_wporg_add_keywords_bold', true );
+                $_wporg_heading_tag = get_post_meta( $post->ID, '_wporg_heading_tag', true );
+                $_wporg_words_to_avoid = get_post_meta( $post->ID, '_wporg_words_to_avoid', true );
+                $_wporg_add_tagline = get_post_meta( $post->ID, '_wporg_add_tagline', true );
+                $_wporg_add_faq = get_post_meta( $post->ID, '_wporg_add_faq', true );
+                $_wporg_target_url = get_post_meta( $post->ID, '_wporg_target_url', true );
+                $_wporg_anchor_text = get_post_meta( $post->ID, '_wporg_anchor_text', true );
+                $_wporg_generated_text = get_post_meta( $post->ID, '_wporg_generated_text', true );
+                $_wporg_cta_pos = get_post_meta( $post->ID, '_wporg_cta_pos', true );
+                $_wporg_target_url_cta = get_post_meta( $post->ID, '_wporg_target_url_cta', true );
+                $_wporg_modify_headings = get_post_meta( $post->ID, '_wporg_modify_headings', true );
+            }
+        
+        }
+        
         ?>
 
 		<table width="100%">
@@ -7039,73 +7487,73 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
 					<select name="_wporg_language" id="wpai_language">
 						<option value="en" <?php 
-        echo  ( $_wporg_language == 'en' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'en' ? 'selected' : '' ) ;
         ?>>English</option>
 						<option value="ar" <?php 
-        echo  ( $_wporg_language == 'ar' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'ar' ? 'selected' : '' ) ;
         ?>>Arabic</option>
 						<option value="bg" <?php 
-        echo  ( $_wporg_language == 'bg' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'bg' ? 'selected' : '' ) ;
         ?>>Bulgarian</option>
 						<option value="zh" <?php 
-        echo  ( $_wporg_language == 'zh' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'zh' ? 'selected' : '' ) ;
         ?>>Chinese</option>
 						<option value="cs" <?php 
-        echo  ( $_wporg_language == 'cs' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'cs' ? 'selected' : '' ) ;
         ?>>Czech</option>
 						<option value="nl" <?php 
-        echo  ( $_wporg_language == 'nl' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'nl' ? 'selected' : '' ) ;
         ?>>Dutch</option>
 						<option value="fr" <?php 
-        echo  ( $_wporg_language == 'fr' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'fr' ? 'selected' : '' ) ;
         ?>>French</option>
 						<option value="de" <?php 
-        echo  ( $_wporg_language == 'de' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'de' ? 'selected' : '' ) ;
         ?>>German</option>
 						<option value="el" <?php 
-        echo  ( $_wporg_language == 'el' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'el' ? 'selected' : '' ) ;
         ?>>Greek</option>
 						<option value="hi" <?php 
-        echo  ( $_wporg_language == 'hi' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'hi' ? 'selected' : '' ) ;
         ?>>Hindi</option>
 						<option value="hu" <?php 
-        echo  ( $_wporg_language == 'hu' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'hu' ? 'selected' : '' ) ;
         ?>>Hungarian</option>
 						<option value="id" <?php 
-        echo  ( $_wporg_language == 'id' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'id' ? 'selected' : '' ) ;
         ?>>Indonesian</option>
 						<option value="it" <?php 
-        echo  ( $_wporg_language == 'it' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'it' ? 'selected' : '' ) ;
         ?>>Italian</option>
 						<option value="ja" <?php 
-        echo  ( $_wporg_language == 'ja' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'ja' ? 'selected' : '' ) ;
         ?>>Japanese</option>
 						<option value="ko" <?php 
-        echo  ( $_wporg_language == 'ko' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'ko' ? 'selected' : '' ) ;
         ?>>Korean</option>
 						<option value="pl" <?php 
-        echo  ( $_wporg_language == 'pl' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'pl' ? 'selected' : '' ) ;
         ?>>Polish</option>
 						<option value="pt" <?php 
-        echo  ( $_wporg_language == 'pt' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'pt' ? 'selected' : '' ) ;
         ?>>Portuguese</option>
 						<option value="ro" <?php 
-        echo  ( $_wporg_language == 'ro' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'ro' ? 'selected' : '' ) ;
         ?>>Romanian</option>
 						<option value="ru" <?php 
-        echo  ( $_wporg_language == 'ru' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'ru' ? 'selected' : '' ) ;
         ?>>Russian</option>
 						<option value="es" <?php 
-        echo  ( $_wporg_language == 'es' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'es' ? 'selected' : '' ) ;
         ?>>Spanish</option>
 						<option value="sv" <?php 
-        echo  ( $_wporg_language == 'sv' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'sv' ? 'selected' : '' ) ;
         ?>>Swedish</option>
 						<option value="tr" <?php 
-        echo  ( $_wporg_language == 'tr' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'tr' ? 'selected' : '' ) ;
         ?>>Turkish</option>
 						<option value="uk" <?php 
-        echo  ( $_wporg_language == 'uk' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'uk' ? 'selected' : '' ) ;
         ?>>Ukranian</option>
 					</select>
 				</td>
@@ -7115,7 +7563,7 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="e.g. Mobile Phones" class="wpai-content-title-input" name="_wporg_preview_title" value="<?php 
+				<td><input type="text" id="wpai_preview_title" rows="20" cols="20" placeholder="e.g. Mobile Phones" class="wpcgai_input" name="_wporg_preview_title" value="<?php 
         echo  esc_html( $_wporg_preview_title ) ;
         ?>"></td>
 			</tr>
@@ -7128,7 +7576,7 @@ class Wp_Ai_Content_Generator_Admin
 				</tr>
 				<tr>
 					<td>
-						<input type="text" disabled placeholder="Available in Pro">
+						<input type="text" class="wpcgai_input" disabled placeholder="Available in Pro">
 					</td>
 				</tr>
 				<tr>
@@ -7147,7 +7595,7 @@ class Wp_Ai_Content_Generator_Admin
 				</tr>
 				<tr>
 					<td>
-						<input type="text" disabled placeholder="Available in Pro">
+						<input type="text" class="wpcgai_input" disabled placeholder="Available in Pro">
 					</td>
 				</tr>
 
@@ -7161,7 +7609,7 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="number" placeholder="e.g. 5" id="wpai_number_of_heading" class="wpai-content-title-input" name="_wporg_number_of_heading" value="<?php 
+				<td><input type="number" placeholder="e.g. 5" id="wpai_number_of_heading" class="wpcgai_input" name="_wporg_number_of_heading" value="<?php 
         echo  esc_html( $_wporg_number_of_heading ) ;
         ?>">
 				</td>
@@ -7173,36 +7621,46 @@ class Wp_Ai_Content_Generator_Admin
 			</tr>
 			<tr>
 				<td>
-					<input type="checkbox" class="wpai-content-title-input" name="_wporg_modify_headings" id="wpai_modify_headings" value="0" />
+					<input type="checkbox" id="wpai_modify_headings2" name="_wporg_modify_headings2" class="wpai-content-title-input" 
+					value="<?php 
+        echo  ( esc_html( $_wporg_modify_headings ) == 1 ? "1" : "0" ) ;
+        ?>" <?php 
+        echo  ( esc_html( $_wporg_modify_headings ) == 1 ? "checked" : "" ) ;
+        ?> />
+					
+					<input type="hidden" id="wpai_modify_headings" name="_wporg_modify_headings" class="wpai-content-title-input" value="<?php 
+        echo  ( esc_html( $_wporg_modify_headings ) == 1 ? "1" : "0" ) ;
+        ?>" />
+					
 					<input type="hidden" id="hfHeadings" name="hfHeadings" />
 					<input type="hidden" id="is_generate_continue" name="is_generate_continue" value='0' />
 				</td>
 			</tr>
 			<tr>
 				<td><label style="font-weight: bold;" for="label_title"><?php 
-        echo  esc_html( __( "Heading tag?", "wp-ai-content-generator" ) ) ;
+        echo  esc_html( __( "Heading Tag?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
 			<tr>
 				<td>
 					<select name="_wporg_heading_tag" id="wpai_heading_tag">
 						<option value="h1" <?php 
-        echo  ( $_wporg_heading_tag == 'h1' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_heading_tag, "wp-ai-content-generator" ) ) == 'h1' ? 'selected' : '' ) ;
         ?>>h1</option>
 						<option value="h2" <?php 
-        echo  ( $_wporg_heading_tag == 'h2' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_heading_tag, "wp-ai-content-generator" ) ) == 'h2' ? 'selected' : '' ) ;
         ?>>h2</option>
 						<option value="h3" <?php 
-        echo  ( $_wporg_heading_tag == 'h3' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_heading_tag, "wp-ai-content-generator" ) ) == 'h3' ? 'selected' : '' ) ;
         ?>>h3</option>
 						<option value="h4" <?php 
-        echo  ( $_wporg_heading_tag == 'h4' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_heading_tag, "wp-ai-content-generator" ) ) == 'h4' ? 'selected' : '' ) ;
         ?>>h4</option>
 						<option value="h5" <?php 
-        echo  ( $_wporg_heading_tag == 'h5' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_heading_tag, "wp-ai-content-generator" ) ) == 'h5' ? 'selected' : '' ) ;
         ?>>h5</option>
 						<option value="h6" <?php 
-        echo  ( $_wporg_heading_tag == 'h6' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_heading_tag, "wp-ai-content-generator" ) ) == 'h6' ? 'selected' : '' ) ;
         ?>>h6</option>
 					</select>
 				</td>
@@ -7216,46 +7674,46 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
 					<select name="_wporg_writing_style" id="wpai_writing_style">
 						<option value="infor" <?php 
-        echo  ( $_wporg_writing_style == 'infor' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'infor' ? 'selected' : '' ) ;
         ?>>Informative</option>
 						<option value="analy" <?php 
-        echo  ( $_wporg_writing_style == 'analy' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'analy' ? 'selected' : '' ) ;
         ?>>Analytical</option>
 						<option value="argum" <?php 
-        echo  ( $_wporg_writing_style == 'argum' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'argum' ? 'selected' : '' ) ;
         ?>>Argumentative</option>
 						<option value="creat" <?php 
-        echo  ( $_wporg_writing_style == 'creat' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'creat' ? 'selected' : '' ) ;
         ?>>Creative</option>
 						<option value="criti" <?php 
-        echo  ( $_wporg_writing_style == 'criti' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'criti' ? 'selected' : '' ) ;
         ?>>Critical</option>
 						<option value="descr" <?php 
-        echo  ( $_wporg_writing_style == 'descr' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'descr' ? 'selected' : '' ) ;
         ?>>Descriptive</option>
 						<option value="evalu" <?php 
-        echo  ( $_wporg_writing_style == 'evalu' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'evalu' ? 'selected' : '' ) ;
         ?>>Evaluative</option>
 						<option value="expos" <?php 
-        echo  ( $_wporg_writing_style == 'expos' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'expos' ? 'selected' : '' ) ;
         ?>>Expository</option>
 						<option value="journ" <?php 
-        echo  ( $_wporg_writing_style == 'journ' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'journ' ? 'selected' : '' ) ;
         ?>>Journalistic</option>
 						<option value="narra" <?php 
-        echo  ( $_wporg_writing_style == 'narra' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'narra' ? 'selected' : '' ) ;
         ?>>Narrative</option>
 						<option value="persu" <?php 
-        echo  ( $_wporg_writing_style == 'persu' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'persu' ? 'selected' : '' ) ;
         ?>>Persuasive</option>
 						<option value="refle" <?php 
-        echo  ( $_wporg_writing_style == 'refle' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'refle' ? 'selected' : '' ) ;
         ?>>Reflective</option>
 						<option value="simpl" <?php 
-        echo  ( $_wporg_writing_style == 'simpl' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'simpl' ? 'selected' : '' ) ;
         ?>>Simple</option>
 						<option value="techn" <?php 
-        echo  ( $_wporg_writing_style == 'techn' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'techn' ? 'selected' : '' ) ;
         ?>>Technical</option>
 						
 						<?php 
@@ -7278,59 +7736,57 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
 					<select name="_wporg_writing_tone" id="wpai_writing_tone">
 						<option value="formal" <?php 
-        echo  ( $_wporg_writing_tone == 'formal' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'formal' ? 'selected' : '' ) ;
         ?>>Formal</option>
 						<option value="asser" <?php 
-        echo  ( $_wporg_writing_tone == 'asser' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'asser' ? 'selected' : '' ) ;
         ?>>Assertive</option>
 						<option value="cheer" <?php 
-        echo  ( $_wporg_writing_tone == 'cheer' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'cheer' ? 'selected' : '' ) ;
         ?>>Cheerful</option>
 						<option value="humor" <?php 
-        echo  ( $_wporg_writing_tone == 'humor' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'humor' ? 'selected' : '' ) ;
         ?>>Humorous</option>
 						<option value="informal" <?php 
-        echo  ( $_wporg_writing_tone == 'informal' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'informal' ? 'selected' : '' ) ;
         ?>>Informal</option>
 						<option value="inspi" <?php 
-        echo  ( $_wporg_writing_tone == 'inspi' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'inspi' ? 'selected' : '' ) ;
         ?>>Inspirational</option>
 						<option value="neutr" <?php 
-        echo  ( $_wporg_writing_tone == 'neutr' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'neutr' ? 'selected' : '' ) ;
         ?>>Neutral</option>
 						<option value="profe" <?php 
-        echo  ( $_wporg_writing_tone == 'profe' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'profe' ? 'selected' : '' ) ;
         ?>>Professional</option>
 						<option value="sarca" <?php 
-        echo  ( $_wporg_writing_tone == 'sarca' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'sarca' ? 'selected' : '' ) ;
         ?>>Sarcastic</option>
 						<option value="skept" <?php 
-        echo  ( $_wporg_writing_tone == 'skept' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'skept' ? 'selected' : '' ) ;
         ?>>Skeptical</option>
 						<?php 
         ?>
 							<!-- add text PREMIUM FEATURES -->
 							<option disabled> -- PREMIUM FEATURES -- </option>
 							<option value="curio" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'curio' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'curio' ? 'selected' : '' ) ;
         ?>>Curious</option>
 							<option value="disap" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'disap' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'disap' ? 'selected' : '' ) ;
         ?>>Disappointed</option>
 							<option value="encou" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'encou' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'encou' ? 'selected' : '' ) ;
         ?>>Encouraging</option>
 							<option value="optim" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'optim' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'optim' ? 'selected' : '' ) ;
         ?>>Optimistic</option>
 							<option value="surpr" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'surpr' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'surpr' ? 'selected' : '' ) ;
         ?>>Surprised</option>
 							<option value="worry" disabled <?php 
-        echo  ( $_wporg_writing_tone == 'worry' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'worry' ? 'selected' : '' ) ;
         ?>>Worried</option>
-							
-							
 						<?php 
         ?>
 
@@ -7344,15 +7800,35 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="checkbox" id="wpai_add_img" class="wpai-content-title-input" name="_wporg_add_img" value="1"></td>
+				<td>
+				<input type="checkbox" name="_wporg_add_img2" id="wpai_add_img2" class="wpai-content-title-input" 
+					value="<?php 
+        echo  ( esc_html( $_wporg_add_img ) == 1 ? "1" : "0" ) ;
+        ?>" <?php 
+        echo  ( esc_html( $_wporg_add_img ) == 1 ? "checked" : "" ) ;
+        ?> />
+					<input type="hidden" id="wpai_add_img" name="_wporg_add_img" class="wpai-content-title-input" value="<?php 
+        echo  ( esc_html( $_wporg_add_img ) == 1 ? "1" : "0" ) ;
+        ?>" />
+				</td>
 			</tr>
 			<tr>
 				<td><label style="font-weight: bold;" for="label_tagline"><?php 
-        echo  esc_html( __( "Add Tagline? (Will be added at the beginning of the content)", "wp-ai-content-generator" ) ) ;
+        echo  esc_html( __( "Add Tagline?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="checkbox" id="wpai_add_tagline" class="wpai-content-title-input" name="_wporg_add_tagline" value="1"></td>
+				<td>
+				<input type="checkbox" id="wpai_add_tagline2"  name="_wporg_add_tagline2" class="wpai-content-title-input"
+				value="<?php 
+        echo  ( esc_html( $_wporg_add_tagline ) == 1 ? "1" : "0" ) ;
+        ?>" <?php 
+        echo  ( esc_html( $_wporg_add_tagline ) == 1 ? "checked" : "" ) ;
+        ?> />
+				<input type="hidden" id="wpai_add_tagline" name="_wporg_add_tagline" class="wpai-content-title-input" value="<?php 
+        echo  ( esc_html( $_wporg_add_tagline ) == 1 ? "1" : "0" ) ;
+        ?>" />
+				</td>
 			</tr>
 			<tr>
 				<td><label style="font-weight: bold;" for="label_intro"><?php 
@@ -7360,17 +7836,29 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="checkbox" id="wpai_add_intro" class="wpai-content-title-input" name="_wporg_add_intro" value="1"></td>
+				<td>
+				<input type="checkbox" id="wpai_add_intro2" name="_wporg_add_intro2" class="wpai-content-title-input"
+					value="<?php 
+        echo  ( esc_html( $_wporg_add_intro ) == 1 ? "1" : "0" ) ;
+        ?>" <?php 
+        echo  ( esc_html( $_wporg_add_intro ) == 1 ? "checked" : "" ) ;
+        ?> />
+					<input type="hidden" id="wpai_add_intro" name="_wporg_add_intro" class="wpai-content-title-input" 
+					value="<?php 
+        echo  ( esc_html( $_wporg_add_intro ) == 1 ? "1" : "0" ) ;
+        ?>" />
+			</td>
 			</tr>
 			<?php 
         ?>
 			<tr> <!-- add text PREMIUM FEATURES -->
 				<td><label style="font-weight: bold;" for="label_faq"><?php 
-        echo  esc_html( __( "Add Q&A? (Will be added at the end of the content)", "wp-ai-content-generator" ) ) ;
+        echo  esc_html( __( "Add Q&A?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
 			<tr>
 				<td><input type="checkbox" value="0" disabled>Available in Pro</td>
+				
 			</tr>
 			<?php 
         ?>
@@ -7380,16 +7868,26 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<tr>
-				<td><input type="checkbox" id="wpai_add_conclusion" class="wpai-content-title-input" name="_wporg_add_conclusion" value="1"></td>
+				<td>
+				<input type="checkbox" id="wpai_add_conclusion2" name="_wporg_add_conclusion2" class="wpai-content-title-input"
+				value="<?php 
+        echo  ( esc_html( $_wporg_add_conclusion ) == 1 ? "1" : "0" ) ;
+        ?>" <?php 
+        echo  ( esc_html( $_wporg_add_conclusion ) == 1 ? "checked" : "" ) ;
+        ?> />
+				<input type="hidden" id="wpai_add_conclusion" name="_wporg_add_conclusion" class="wpai-content-title-input" value="<?php 
+        echo  ( esc_html( $_wporg_add_conclusion ) == 1 ? "1" : "0" ) ;
+        ?>" />
+			</td>
 			</tr>
 			<tr>			
 			<tr>
 				<td><label style="font-weight: bold;" for="label_anchor_text"><?php 
-        echo  esc_html( __( "Anchor Text? (Note: A hyperlink will be created for the first occurance IF the text is found in the response. Enter only one.)", "wp-ai-content-generator" ) ) ;
+        echo  esc_html( __( "Anchor Text?", "wp-ai-content-generator" ) ) ;
         ?></label></td>
 			</tr>
 			<td>
-				<input type="text" id="wpai_anchor_text" placeholder="e.g. battery life" class="wpai-content-title-input" name="_wporg_anchor_text" value="<?php 
+				<input type="text" id="wpai_anchor_text" placeholder="e.g. battery life" class="wpcgai_input" name="_wporg_anchor_text" value="<?php 
         echo  esc_html( $_wporg_anchor_text ) ;
         ?>">
 			</td>
@@ -7400,7 +7898,7 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<td>
-				<input type="url" id="wpai_target_url" placeholder="https://..." class="wpai-content-title-input" name="_wporg_target_url" value="<?php 
+				<input type="url" id="wpai_target_url" placeholder="https://..." class="wpcgai_input" name="_wporg_target_url" value="<?php 
         echo  esc_html( $_wporg_target_url ) ;
         ?>">
 			</td>
@@ -7410,7 +7908,7 @@ class Wp_Ai_Content_Generator_Admin
         ?></label></td>
 			</tr>
 			<td>
-				<input type="url" id="wpai_target_url_cta" placeholder="https://..." class="wpai-content-title-input" name="_wporg_target_url_cta" value="<?php 
+				<input type="url" id="wpai_target_url_cta" placeholder="https://..." class="wpcgai_input" name="_wporg_target_url_cta" value="<?php 
         echo  esc_html( $_wporg_target_url_cta ) ;
         ?>">
 			</td>
@@ -7423,10 +7921,10 @@ class Wp_Ai_Content_Generator_Admin
 				<td>
 					<select name="_wporg_cta_pos" id="wpai_cta_pos">
 						<option value="beg" <?php 
-        echo  ( $_wporg_cta_pos == 'beg' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_cta_pos, "wp-ai-content-generator" ) ) == 'beg' ? 'selected' : '' ) ;
         ?>>Beginning</option>
 						<option value="end" <?php 
-        echo  ( $_wporg_cta_pos == 'end' ? 'selected' : '' ) ;
+        echo  ( esc_html( __( $_wporg_cta_pos, "wp-ai-content-generator" ) ) == 'end' ? 'selected' : '' ) ;
         ?>>End</option>
 					</select>
 				</td>
@@ -7434,8 +7932,8 @@ class Wp_Ai_Content_Generator_Admin
 			</tr>
 			<tr>
 				<td>
-				<textarea id="preview_box" name="_wporg_generated_text" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
-        echo  $_wporg_generated_text ;
+				<textarea id="wpcgai_preview_box" name="_wporg_generated_text" rows="20" cols="20" class="wpai-content-generator-textarea"><?php 
+        echo  esc_html( $_wporg_generated_text ) ;
         echo  esc_html( $value ) ;
         ?></textarea>
                     <?php 
@@ -7446,14 +7944,14 @@ class Wp_Ai_Content_Generator_Admin
 			<tr>
 				<td>
                     <div class="btn-group" style="display:flex; gap:20px;">
-                        <button type="submit" name="get_preview" id="load_plugin_settings" class="button button-primary button-large">Generate</button>
+                        <button type="submit" name="get_preview" id="wpcgai_load_plugin_settings" class="button button-primary button-large">Generate</button>
                         <!-- <input type="hidden" name="_save_draft" value="draft">   -->
-						<input type="submit" style="display:none;" name="action_save_draft" id="load_draft_settings" class="button button-large" value="Save Draft">
+						<input type="submit" style="display:none;" name="action_save_draft" id="wpcgai_load_draft_settings" class="button button-large" value="Save Draft">
                     </div>
                 </td>                
 			</tr>
 		</table>
-		<div class="lds-ellipsis">
+		<div class="wpcgai_lds-ellipsis">
 			<div></div>
 			<div></div>
 			<div></div>
@@ -7465,17 +7963,17 @@ class Wp_Ai_Content_Generator_Admin
     <div class="modal-dialog">
     
       <!-- Modal content-->
-      <div class="modal-content">
-        <div class="modal-header">
+      <div class="wpcgai_modal-content">
+        <div class="wpcgai_modal-header">
           <!--<button type="button" class="close" data-dismiss="modal">&times;</button>-->
-          <h4 class="modal-title">Modify Headings</h4>
-		  <span>You can modify, sort or delete headings.</span>
+          <h4 class="wpcgai_modal-title">Modify Headings</h4>
+		  <span>You can modify, sort, add or delete headings.</span>
         </div>
-        <div class="modal-body">
-			<ol class="menu_editor"></ol>
-			    <a href="javascript:;" id="add_new_heading">+ Add new heading</a>
+        <div class="wpcgai_modal-body">
+			<ol class="wpcgai_menu_editor"></ol>
+			    <a href="javascript:;" id="wpcgai_add_new_heading">+ Add new heading</a>
         </div>
-        <div class="modal-footer">
+        <div class="wpcgai_modal-footer">
             <button type="button" class="button button-secondary button-large m_close">CANCEL</button>
 			<button type="button" class="button button-primary button-large m_generate">GENERATE</button>
         </div>
@@ -7485,29 +7983,68 @@ class Wp_Ai_Content_Generator_Admin
   </div>
 
   <script>
-	jQuery(document).ready(function()
+	jQuery("#wpai_modify_headings2").change(function()
 	{
-		//jQuery('#myModal').fadeIn('show');
-		//jQuery('.modal-backdrop').show();
+		if(this.checked)
+			jQuery('#wpai_modify_headings').attr('value', 1);
+		else
+			jQuery('#wpai_modify_headings').attr('value', 0);
 	});
-jQuery("#wpai_modify_headings").change(function()
-{
-    if(this.checked)
+	
+	jQuery("#wpai_add_img2").change(function()
 	{
-		jQuery('#wpai_modify_headings').attr('value', 1);
-    }
-	else
+		if(this.checked)
+			jQuery('#wpai_add_img').attr('value', 1);
+		else
+			jQuery('#wpai_add_img').attr('value', 0);
+	});
+	
+	jQuery("#wpai_add_tagline2").change(function()
 	{
-		jQuery('#wpai_modify_headings').attr('value', 0);
-	}
-});
-
+		if(this.checked)
+			jQuery('#wpai_add_tagline').attr('value', 1);
+		else
+			jQuery('#wpai_add_tagline').attr('value', 0);
+	});
+	
+	jQuery("#wpai_add_intro2").change(function()
+	{
+		if(this.checked)
+			jQuery('#wpai_add_intro').attr('value', 1);
+		else
+			jQuery('#wpai_add_intro').attr('value', 0);
+	});
+	
+	jQuery("#wpai_add_faq2").change(function()
+	{
+		if(this.checked)
+			jQuery('#wpai_add_faq').attr('value', 1);
+		else
+			jQuery('#wpai_add_faq').attr('value', 0);
+	});
+	
+	jQuery("#wpai_add_conclusion2").change(function()
+	{
+		if(this.checked)
+			jQuery('#wpai_add_conclusion').attr('value', 1);
+		else
+			jQuery('#wpai_add_conclusion').attr('value', 0);
+	});
+	
+	jQuery("#wpai_add_keywords_bold2").change(function()
+	{
+		if(this.checked)
+			jQuery('#wpai_add_keywords_bold').attr('value', 1);
+		else
+			jQuery('#wpai_add_keywords_bold').attr('value', 0);
+	});
+	
 	jQuery(".m_generate").on("click", function(e)
 	{
 		var menuholder = new Array();
 		var menuholder2 = new Array();
 
-		var menu_data = jQuery(".menu_editor").children();
+		var menu_data = jQuery(".wpcgai_menu_editor").children();
 		var firstli = menu_data;
 		
 		firstli.each(function ()
@@ -7536,27 +8073,18 @@ jQuery("#wpai_modify_headings").change(function()
 		
 		if(menuholder.length > 0)
 		{
-			//console.log(jQuery('#hfHeadings_array').val());
-
-			//jQuery('#hfHeadings2').val(JSON.stringify(menuholder2));
-
-			//console.log(menuholder2);
-			//console.log(jQuery('#hfHeadings_array').val());
-			
 			jQuery('#wpai_number_of_heading').val(menuholder.length);
 
 			jQuery("#hfHeadings2").val(JSON.stringify(menuholder));
 
 			jQuery("#hfHeadings").val(menuholder2);
-			//jQuery("#hfHeadings").val(JSON.stringify(menuholder2));
-			//console.log(jQuery('#hfHeadings').val());
-
+			
 			jQuery("#is_generate_continue").val(1);
 
-			jQuery('#myModal').fadeOut('hide');		
+			jQuery('#myModal').fadeOut('wpcgai_hide');		
 			jQuery('.modal-backdrop').hide();
 
-			jQuery('#load_plugin_settings').click();
+			jQuery('#wpcgai_load_plugin_settings').click();
 		}
 		else if(firstli.length == 0)
 		{
@@ -7566,32 +8094,32 @@ jQuery("#wpai_modify_headings").change(function()
 	
 	jQuery(".m_close").on("click", function(e)
 	{
-		jQuery('#myModal').fadeOut('hide');
+		jQuery('#myModal').fadeOut('wpcgai_hide');
 		jQuery('.modal-backdrop').hide();
 		e.stopPropagation();
 	});
 	
-	jQuery("#add_new_heading").on("click", function(e)
+	jQuery("#wpcgai_add_new_heading").on("click", function(e)
 	{
-		var randomnum = Math.floor((Math.random() * 100000) + 1);								
+		var randomnum = Math.floor((Math.random() * 100000) + 1);
+		
 		var itemTemplate = "<li><div>";
 
-		itemTemplate += "<input type='text' id='text' value='' placeholder='Type heading text...' style='width: 90%;'/>";
+		itemTemplate += "<input type='text' id='text' value='' placeholder='Type heading text...' style='width: 90%;'/>";		
 		
+		itemTemplate += "<span class='wpcgai_sort_heading'><i class='fa fa-bars'></i></span>";
 		
-		itemTemplate += "<span class='sort_heading'><i class='fa fa-bars'></i></span>";
-		
-		itemTemplate += "<span id='remove_heading'><i class='fa fa-trash-o'></i></span>";
+		itemTemplate += "<span id='wpcgai_remove_heading'><i class='fa fa-trash-o'></i></span>";
 		
 		itemTemplate += "<div style='display: none;'><span id='identifier'>" + randomnum + "</span>";
 		itemTemplate += "</div>";
 		itemTemplate += "</div></li>";
-		jQuery(".menu_editor").append(itemTemplate);
+		jQuery(".wpcgai_menu_editor").append(itemTemplate);
 	});
 
 	jQuery(document).ready(function ()
 	{
-		var menuHolder = jQuery('.menu_editor');
+		var menuHolder = jQuery('.wpcgai_menu_editor');
 		menuHolder.sortable({
 			handle: 'div',
 			items: 'li',
@@ -7601,7 +8129,7 @@ jQuery("#wpai_modify_headings").change(function()
 			tolerance: 'pointer'
 		});
 		
-		jQuery("body").on('click', '#remove_heading', function ()
+		jQuery("body").on('click', '#wpcgai_remove_heading', function ()
 		{
 			var p = jQuery(this).parent().parent();
 			jQuery(p).remove();

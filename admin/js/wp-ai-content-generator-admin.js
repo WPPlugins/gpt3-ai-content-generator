@@ -34,7 +34,7 @@
  });
 
 
-	$( document ).on("click", "#load_draft_settings", function(event) {
+	$( document ).on("click", "#wpcgai_load_draft_settings", function(event) {
 		event.preventDefault();
 		var wpai_preview_title = $("#wpai_preview_title").val();
 		$(".editor-post-title").text(wpai_preview_title); 
@@ -49,7 +49,7 @@
 					if($('#editor').hasClass('block-editor__container')){
 					   //location.reload(true); 
 					   var post_id___ = $('#post_ID').val();
-						var con__ = $("#preview_box").val()
+						var con__ = $("#wpcgai_preview_box").val()
 						var data__ = {
 							'action' : 'wpaicg_set_post_content_',
 							'content':con__,

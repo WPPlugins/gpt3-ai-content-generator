@@ -3,7 +3,7 @@
 /**
  * The public-facing functionality of the plugin.
  *
- * @link       https://github.com/sensahin
+ * @link       https://gptaipower.com
  * @since      1.0.0
  *
  * @package    Wp_Ai_Content_Generator

@@ -3,7 +3,7 @@
 /**
  * Fired during plugin activation
  *
- * @link       https://github.com/sensahin
+ * @link       https://gptaipower.com
  * @since      1.0.0
  *
  * @package    Wp_Ai_Content_Generator
@@ -51,6 +51,21 @@ class Wp_Ai_Content_Generator_Activator {
 						presence_penalty float NOT NULL,
 						img_size text NOT NULL,
 						api_key text NOT NULL,
+						wpai_language VARCHAR(255) NOT NULL,
+						wpai_add_img BOOLEAN NOT NULL,
+						wpai_add_intro BOOLEAN NOT NULL,
+						wpai_add_conclusion BOOLEAN NOT NULL,
+						wpai_add_tagline BOOLEAN NOT NULL,
+						wpai_add_faq BOOLEAN NOT NULL,
+						wpai_add_keywords_bold BOOLEAN NOT NULL,
+						wpai_number_of_heading INT NOT NULL,
+						wpai_modify_headings BOOLEAN NOT NULL,
+						wpai_heading_tag VARCHAR(10) NOT NULL,
+						wpai_writing_style VARCHAR(255) NOT NULL,
+						wpai_writing_tone VARCHAR(255) NOT NULL,
+						wpai_target_url VARCHAR(255) NOT NULL,
+						wpai_target_url_cta VARCHAR(255) NOT NULL,
+						wpai_cta_pos VARCHAR(255) NOT NULL,
 						added_date datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
 						modified_date datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
 						PRIMARY KEY  (ID)
@@ -62,12 +77,25 @@ class Wp_Ai_Content_Generator_Activator {
 					'name'						=> 'wpaicg_settings',
 					'temperature' 				=> '0.7',
 					'max_tokens' 				=> '700',
-					'top_p' 					=> '1',
+					'top_p' 					=> '0.01',
 					'best_of' 					=> '1',
 					'frequency_penalty' 		=> '0.01',
 					'presence_penalty' 			=> '0.01',
 					'img_size' 					=> '512x512',
 					'api_key' 					=> 'sk..',
+					'wpai_language' 			=> 'en',
+					'wpai_add_img' 				=> 'false',
+					'wpai_add_intro' 			=> 'false',
+					'wpai_add_conclusion' 		=> 'false',
+					'wpai_add_tagline' 			=> 'false',
+					'wpai_add_faq' 				=> 'false',
+					'wpai_add_keywords_bold' 	=> 'false',
+					'wpai_number_of_heading' 	=>  5,
+					'wpai_modify_headings' 		=> 'false',
+					'wpai_heading_tag' 			=> 'h1',
+					'wpai_writing_style' 		=> 'infor',
+					'wpai_writing_tone' 		=> 'formal',
+					'wpai_cta_pos' 				=> 'beg',
 					'added_date' 				=> date('Y-m-d H:i:s'),
 					'modified_date'				=> date('Y-m-d H:i:s')
 					
@@ -89,6 +117,19 @@ class Wp_Ai_Content_Generator_Activator {
 					'%s',
 					'%s',
 					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
 					'%s'
 				],
 				[
@@ -100,6 +141,19 @@ class Wp_Ai_Content_Generator_Activator {
 				$wpaicgTable,
 				$sampleData,
 				[
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
+					'%s',
 					'%s',
 					'%s',
 					'%s',

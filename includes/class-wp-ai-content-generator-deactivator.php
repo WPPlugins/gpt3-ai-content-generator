@@ -3,7 +3,7 @@
 /**
  * Fired during plugin deactivation
  *
- * @link       https://github.com/sensahin
+ * @link       https://gptaipower.com
  * @since      1.0.0
  *
  * @package    Wp_Ai_Content_Generator
@@ -43,6 +43,8 @@ class Wp_Ai_Content_Generator_Deactivator {
 
 		$wpaicgTable2 = $wpdb->prefix . 'wpaicg_log';
 		$wpdb->query( "TRUNCATE TABLE $wpaicgTable2" );
+
+		$wpdb->query( "DROP TABLE IF EXISTS $wpaicgTable" );
 	}
 }
 
