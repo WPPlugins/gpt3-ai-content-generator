@@ -6839,6 +6839,7 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
   <ul>
     <li><a href="#tabs-1">AI Engine</a></li>
     <li><a href="#tabs-2">Content</a></li>
+	<li><a href="#tabs-3">How to Use?</a></li>
   </ul>
   
  
@@ -7238,6 +7239,30 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
 </div>
 
 </div>
+
+<div id="tabs-3">
+	<div>
+     <?php 
+        $new_post_url = admin_url( 'post-new.php' );
+        ?>
+		<h2>How to Use the GPT3 AI Content Writer & Generator Settings</h2>
+		<p>1. Go to <a href="<?php 
+        echo  $new_post_url ;
+        ?>">Add New Post</a> or <a href="<?php 
+        echo  $new_post_url ;
+        ?>?post_type=page">Add New Page</a></p>
+		<p>2. Scroll down and find the GPT3 AI Content Writer & Generator box.</p>
+		<p>3. Enter your title and click the Generate button.</p>
+		<p>4. Click the Save Draft button.</p>
+		<p>5. If you are happy with the generated content, click the Publish button.</p>
+		<p>6. Done!</p>
+		<p><i><b>Note:</b> Please do not forget to get your api key from OpenAI website here: <a href="https://beta.openai.com/account/api-keys" target="_blank">https://beta.openai.com/account/api-keys</a></p> and enter it in <a href="<?php 
+        echo  admin_url( 'admin.php?page=wpaicg' ) ;
+        ?>">the settings.</a></i></p>
+	</div>
+</div>
+
+
 			
 <table>
 	<tr>

@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "orhanerday/open-ai",
-            "version": "3.1",
-            "version_normalized": "3.1.0.0",
+            "version": "3.4",
+            "version_normalized": "3.4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/orhanerday/open-ai.git",
-                "reference": "56c80d7ebd55d08f0dba9faaa71eac871605d9d1"
+                "reference": "cd4a45d3b6a729c108690d908c45ad1edac55651"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orhanerday/open-ai/zipball/56c80d7ebd55d08f0dba9faaa71eac871605d9d1",
-                "reference": "56c80d7ebd55d08f0dba9faaa71eac871605d9d1",
+                "url": "https://api.github.com/repos/orhanerday/open-ai/zipball/cd4a45d3b6a729c108690d908c45ad1edac55651",
+                "reference": "cd4a45d3b6a729c108690d908c45ad1edac55651",
                 "shasum": ""
             },
             "require": {
@@ -25,7 +25,7 @@
                 "pestphp/pest": "^1.20",
                 "spatie/ray": "^1.28"
             },
-            "time": "2022-11-18T15:28:22+00:00",
+            "time": "2023-01-03T07:45:17+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -52,7 +52,7 @@
             ],
             "support": {
                 "issues": "https://github.com/orhanerday/open-ai/issues",
-                "source": "https://github.com/orhanerday/open-ai/tree/3.1"
+                "source": "https://github.com/orhanerday/open-ai/tree/3.4"
             },
             "funding": [
                 {

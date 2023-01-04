@@ -167,6 +167,7 @@ class Wp_Ai_Content_Generator {
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'wpaicg_help_menu' );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'wpaicg_logs_menu' ); 
 
+ 
 	}
 
 	/**

@@ -130,6 +130,8 @@ class Wp_Ai_Content_Generator_Activator {
 					'%s',
 					'%s',
 					'%s',
+					'%s',
+					'%s',
 					'%s'
 				],
 				[
