@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       GPT3 AI Content Writer & Generator
  * Description:       GPT-3 powered content generator for WordPress. Transform your Wordpress site with GPT3-AI Content Generator - generate top-quality articles, blog posts, and more with just one click.
- * Version:           1.4.32
+ * Version:           1.4.33
  * Author:            Senol Sahin
  * Author URI:        https://gptaipower.com
  * License:           GPL-2.0+
@@ -32,7 +32,7 @@ if ( !defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.32' );
+define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.33' );
 
 if ( function_exists( 'wpaicg_gacg_fs' ) ) {
     wpaicg_gacg_fs()->set_basename( false, __FILE__ );
@@ -120,21 +120,9 @@ if ( function_exists( 'wpaicg_gacg_fs' ) ) {
     run_wp_ai_content_generator();
 }
 
-define( 'WPAICG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-add_action( 'admin_menu', 'wpaicg_playground_menu', 11 );
-function wpaicg_playground_menu()
-{
-    add_submenu_page(
-        'wpaicg',
-        'Playground',
-        'Playground',
-        'manage_options',
-        'wpaicg_playground',
-        'wpaicg_playground_page'
-    );
+if ( !class_exists( '\\WPAICG\\WPAICG_Functions' ) ) {
+    require_once __DIR__ . '/gpt3-ai-content-function.php';
 }
-
-function wpaicg_playground_page()
-{
-    include __DIR__ . '/admin/playground.php';
+if ( !class_exists( '\\WPAICG\\WPAICG_Extra' ) ) {
+    require_once __DIR__ . '/gpt3-ai-content-extra.php';
 }

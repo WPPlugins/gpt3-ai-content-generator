@@ -10,7 +10,7 @@
   left: 50%;
   width: 200px;
   height: unset;
-  background-color: #1c2b41;
+  background-color: rgb(16, 75, 16);
   padding: 70px 14px;
   border-radius: 50%;
   color: white;
@@ -390,3 +390,4 @@ textarea {
   .wpcgai_help_link:focus {
     outline: none;
     }
+

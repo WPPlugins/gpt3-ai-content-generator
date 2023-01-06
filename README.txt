@@ -4,7 +4,7 @@ Tags: ai, openai, gpt-3, content generator, ai writer
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.32
+Stable tag: 1.4.33
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -51,6 +51,10 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Add Call to Action to your content.
 * Integrated in Post and Page.
 * Playground for making tests.
+* With the Bulk Editor tool, you can easily generate large amounts of content at once. There are three ways to use the Bulk Editor:
+* Directly within the tool: Simply enter your desired titles and the Bulk Editor will generate content. Free plan users can generate up to 5 at a time.
+* Bulk update via CSV: If you have a large amount of text stored in a CSV file, you can upload it to the Bulk Editor and generate content. Free plan users can generate up to 5 at a time.
+* Bulk update via copy-paste: You can also use the Bulk Editor by simply copying and pasting your text into the tool, and then generate content. Free plan users can generate up to 5 at a time.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -129,6 +133,12 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.33 =
+* [New feature]: Bulk Editor added. With the Bulk Editor tool, you can easily generate large amounts of content at once. There are three ways to use the Bulk Editor: Directly within the tool: Simply enter your desired titles and the Bulk Editor will generate content. Free plan users can generate up to 5 at a time.
+via CSV: If you have a large amount of text stored in a CSV file, you can upload it to the Bulk Editor and generate content. Free plan users can generate up to 5 at a time. Via copy-paste: You can also use the Bulk Editor by simply copying and pasting your text into the tool, and then generate content. Free plan users can generate up to 5 at a time.
+* [New feature]: You can use "Single Content Writer" to generate single content.
+* [New feature]: You can see the token usage, estimated cost, duration and word count for each batch.
 
 = 1.4.32 =
 * [New feature]: Playground added. Now you can write your own prompts.

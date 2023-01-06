@@ -7244,22 +7244,27 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
 	<div>
      <?php 
         $new_post_url = admin_url( 'post-new.php' );
+        $single_content_page_url = admin_url( 'admin.php?page=wpaicg_single_content' );
         ?>
 		<h2>How to Use the GPT3 AI Content Writer & Generator Settings</h2>
 		<p>1. Go to <a href="<?php 
-        echo  $new_post_url ;
+        echo  esc_html( $new_post_url ) ;
         ?>">Add New Post</a> or <a href="<?php 
-        echo  $new_post_url ;
-        ?>?post_type=page">Add New Page</a></p>
+        echo  esc_html( $new_post_url ) ;
+        ?>?post_type=page">Add New Page</a> or <a href="<?php 
+        echo  esc_html( $single_content_page_url ) ;
+        ?>">Single Content Writer Page</a>.</p>
 		<p>2. Scroll down and find the GPT3 AI Content Writer & Generator box.</p>
 		<p>3. Enter your title and click the Generate button.</p>
 		<p>4. Click the Save Draft button.</p>
 		<p>5. If you are happy with the generated content, click the Publish button.</p>
 		<p>6. Done!</p>
-		<p><i><b>Note:</b> Please do not forget to get your api key from OpenAI website here: <a href="https://beta.openai.com/account/api-keys" target="_blank">https://beta.openai.com/account/api-keys</a></p> and enter it in <a href="<?php 
+		<p><i><b>Note1:</b> Please do not forget to get your api key from <a href="https://beta.openai.com/account/api-keys" target="_blank">OpenAI</a> and enter it in <a href="<?php 
         echo  admin_url( 'admin.php?page=wpaicg' ) ;
         ?>">the settings.</a></i></p>
-	</div>
+		<p><i><b>Note2:</b> If you are using Cloudflare, please <a href="https://gptaipower.com/why-is-my-content-generation-process-taking-too-long/" target="_blank">read this</a>.</i></p>
+		<p><i><b>Note3:</b> If you are using WP Rocket caching plugin, please de-activate and re-activate your caching plugin.</i></p>
+		</div>
 </div>
 
 

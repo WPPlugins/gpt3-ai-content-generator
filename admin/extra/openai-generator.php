@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__.'/../../../../wp-load.php';
+require_once __DIR__.'/../../../../../wp-load.php';
 global $wpdb;
 header('Content-type: text/event-stream');
 header('Cache-Control: no-cache');

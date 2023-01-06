@@ -1,0 +1,111 @@
+.text-center{
+    text-align: center;
+}
+.wpaicg_generator_button .spinner{
+    display: none;
+}
+.button.wpaicg_generator_stop{
+    display: none;
+}
+.wpaicg-alert{
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background: #fff;
+}
+.wpaicg-alert h4{
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #f00;
+}
+.wpaicg-alert code{
+    margin-bottom: 5px;
+    display: inline-block;
+    border-radius: 4px;
+}
+.wpaicg-alert p{
+    margin: 2px 0;
+}
+.wpaicg-alert-form{
+    margin-bottom: 10px;
+}
+.wpaicg-alert-form p{
+    color: #f00;
+    font-size: 16px;
+    font-weight: bold;
+}
+.wpaicg-text-right{
+    text-align: right;
+}
+.wpaicg-text-center{
+    text-align: center;
+}
+.wpaicg-label{
+    display: inline-block;
+    width: 20px;
+    font-weight: bold;
+}
+.wpaicg-bulk-title{
+    display: inline-block;
+    width: 27em;
+}
+.wpaicg-bulk-item{
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+.wpaicg-bulk-item span{
+    display: inline-block;
+    margin-left: 10px;
+}
+.wpaicg-bulk-button{
+    display: block;
+    width: 100%;
+}
+.wpaicg-bulk-track-title{
+    padding: 6px 12px;
+}
+.p-10{
+    padding: 10px;
+}
+.wpaicg-bulk-track-publish{
+    color: #10922c!important;
+}
+.wpaicg-bulk-track-cancel,
+.wpaicg-bulk-track-inherit{
+    color: #bb0505!important;
+}
+.wpaicg-bulk-track-trash{
+    color: #bb0505!important;
+}
+.button.wpaicg-bulk-button-cancel{
+    background: #bd0000;
+    color: #fff;
+    border-color: #b30000;
+}
+.wpaicg-paginate{
+    margin-top: 10px;
+}
+.wpaicg-paginate a,.wpaicg-paginate span{
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid #d7d7d7;
+    background: #dfdfdf;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+.wpaicg-paginate span{
+    background: #fff;
+}
+.ml-5{
+    margin-left: 5px;
+}
+.wpaicg-playground-buttons{
+    display:none;
+}
+.d-flex{
+    display: flex;
+}
