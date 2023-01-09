@@ -185,13 +185,26 @@ echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'sk
 ?>>Skeptical</option>
                 <?php 
 ?>
+                    <!-- add text PREMIUM FEATURES -->
                     <option disabled> -- PREMIUM FEATURES -- </option>
-                    <option value="curio" disabled>Curious</option>
-                    <option value="disap" disabled>Disappointed</option>
-                    <option value="encou" disabled>Encouraging</option>
-                    <option value="optim" disabled>Optimistic</option>
-                    <option value="surpr" disabled>Surprised</option>
-                    <option value="worry" disabled>Worried</option>
+                    <option value="curio" disabled <?php 
+echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'curio' ? 'selected' : '' ) ;
+?>>Curious</option>
+                    <option value="disap" disabled <?php 
+echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'disap' ? 'selected' : '' ) ;
+?>>Disappointed</option>
+                    <option value="encou" disabled <?php 
+echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'encou' ? 'selected' : '' ) ;
+?>>Encouraging</option>
+                    <option value="optim" disabled <?php 
+echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'optim' ? 'selected' : '' ) ;
+?>>Optimistic</option>
+                    <option value="surpr" disabled <?php 
+echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'surpr' ? 'selected' : '' ) ;
+?>>Surprised</option>
+                    <option value="worry" disabled <?php 
+echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'worry' ? 'selected' : '' ) ;
+?>>Worried</option>
                     <?php 
 ?>
 
@@ -208,7 +221,11 @@ echo  ( esc_html( __( $_wporg_writing_tone, "wp-ai-content-generator" ) ) == 'sk
             <label class="wpaicg-form-label" for="label_keywords"><?php 
 echo  esc_html( __( "Add Keywords?", "wp-ai-content-generator" ) ) ;
 ?></label>
-            <input type="text" class="wpaicg-input" disabled placeholder="Pro Plan">
+            <?php 
+?>
+                <input type="text" class="wpcgai_input" disabled placeholder="Available in Pro">
+                <?php 
+?>
             <p class="wpaicg-help-text"><?php 
 echo  esc_html( __( '(Use comma to seperate keywords)', 'wp-ai-content-generator' ) ) ;
 ?></p>
@@ -219,7 +236,11 @@ echo  esc_html( __( '(Use comma to seperate keywords)', 'wp-ai-content-generator
             <label class="wpaicg-form-label" for="label_words_to_avoid"><?php 
 echo  esc_html( __( "Keywords to Avoid?", "wp-ai-content-generator" ) ) ;
 ?></label>
-            <input type="text" class="wpaicg-input" disabled placeholder="Pro Plan">
+            <?php 
+?>
+                <input type="text" class="wpcgai_input" disabled placeholder="Available in Pro">
+                <?php 
+?>
             <p class="wpaicg-help-text"><?php 
 echo  esc_html( __( '(Use comma to seperate keywords)', 'wp-ai-content-generator' ) ) ;
 ?></p>
@@ -230,7 +251,11 @@ echo  esc_html( __( '(Use comma to seperate keywords)', 'wp-ai-content-generator
             <label class="wpaicg-form-label" for="label_keywords_bold"><?php 
 echo  esc_html( __( "Make Keywords Bold?", "wp-ai-content-generator" ) ) ;
 ?></label>
-            <input type="checkbox" disabled id="wpai_add_keywords_bold" class="wpai-content-title-input" name="_wporg_add_keywords_bold" value="0"> Available in Pro
+            <?php 
+?>
+                <input type="checkbox" disabled id="wpai_add_keywords_bold" class="wpai-content-title-input" name="_wporg_add_keywords_bold" value="0">Available in Pro
+                <?php 
+?>
         </div>
     </div>
     <?php 
@@ -374,7 +399,11 @@ echo  ( esc_html( $_wporg_add_conclusion ) == 1 ? "1" : "0" ) ;
             <label class="wpaicg-form-label" for="label_faq"><?php 
 echo  esc_html( __( "Add Q&A?", "wp-ai-content-generator" ) ) ;
 ?></label>
-            <input type="checkbox" value="0" disabled> Available in Pro
+            <?php 
+?>
+                <input type="checkbox" value="0" disabled>Available in Pro
+                <?php 
+?>
         </div>
     </div>
     <?php 

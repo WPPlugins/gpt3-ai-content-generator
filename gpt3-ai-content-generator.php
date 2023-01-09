@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       GPT3 AI Content Writer & Bulk Content Generator & Playground & ChatGPT
  * Description:       GPT-3 powered content generator for WordPress. Transform your Wordpress site with GPT3-AI Content Generator - generate top-quality articles, blog posts, and more with just one click.
- * Version:           1.4.36
+ * Version:           1.4.37
  * Author:            Senol Sahin
  * Author URI:        https://gptaipower.com
  * License:           GPL-2.0+
@@ -32,7 +32,7 @@ if ( !defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.36' );
+define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.37' );
 
 if ( function_exists( 'wpaicg_gacg_fs' ) ) {
     wpaicg_gacg_fs()->set_basename( false, __FILE__ );
