@@ -29,10 +29,72 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
             add_action( 'wp_ajax_wpaicg_bulk_generator', array( $this, 'wpaicg_bulk_save' ) );
             add_action( 'wp_ajax_wpaicg_bulk_cancel', array( $this, 'wpaicg_bulk_cancel' ) );
             add_action( 'wp_ajax_wpaicg_bulk_status', array( $this, 'wpaicg_bulk_status' ) );
+            add_action( 'wp_ajax_wpaicg_chatbox_message', array( $this, 'wpaicg_chatbox_message' ) );
+            add_action( 'wp_ajax_nopriv_wpaicg_chatbox_message', array( $this, 'wpaicg_chatbox_message' ) );
             add_action( 'admin_menu', array( $this, 'wpaicg_change_menu_name' ) );
             add_action( 'admin_head', array( $this, 'wpaicg_hooks_admin_header' ) );
             add_action( 'wp_ajax_wpaicg_read_csv', array( $this, 'wpaicg_read_csv' ) );
             $this->wpaicg_limit_titles = 5;
+            add_shortcode( 'wpaicg_chatgpt', [ $this, 'wpaicg_chatbox' ] );
+        }
+        
+        public function wpaicg_chatbox_message()
+        {
+            global  $wpdb ;
+            $wpaicg_result = array(
+                'status' => 'error',
+                'msg'    => 'Something went wrong',
+            );
+            $wpaicg_nonce = $_REQUEST['_wpnonce'];
+            
+            if ( !wp_verify_nonce( $wpaicg_nonce, 'wpaicg-chatbox' ) ) {
+                $wpaicg_result['msg'] = 'Security check';
+            } else {
+                $wpaicg_message = ( isset( $_REQUEST['message'] ) && !empty($_REQUEST['message']) ? sanitize_text_field( $_REQUEST['message'] ) : '' );
+                
+                if ( !empty($wpaicg_message) ) {
+                    $wpaicgTable = $wpdb->prefix . 'wpaicg';
+                    $sql = sprintf( 'SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`, `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
+                    $wpaicg_settings = $wpdb->get_row( $sql );
+                    
+                    if ( $wpaicg_settings && isset( $wpaicg_settings->api_key ) && !empty($wpaicg_settings->api_key) ) {
+                        $open_ai = new OpenAi( $wpaicg_settings->api_key );
+                        $complete = $open_ai->completion( [
+                            'model'             => 'text-davinci-003',
+                            'prompt'            => $wpaicg_message,
+                            'temperature'       => floatval( $wpaicg_settings->temperature ),
+                            'max_tokens'        => intval( $wpaicg_settings->max_tokens ),
+                            'frequency_penalty' => floatval( $wpaicg_settings->frequency_penalty ),
+                            'presence_penalty'  => floatval( $wpaicg_settings->presence_penalty ),
+                            'top_p'             => floatval( $wpaicg_settings->top_p ),
+                            'best_of'           => intval( $wpaicg_settings->best_of ),
+                        ] );
+                        $complete = json_decode( $complete );
+                        
+                        if ( isset( $complete->error ) ) {
+                            $wpaicg_result['msg'] = esc_html( trim( $complete->error->message ) );
+                        } else {
+                            $wpaicg_result['data'] = $complete->choices[0]->text;
+                            $wpaicg_result['status'] = 'success';
+                        }
+                    
+                    } else {
+                        $wpaicg_result['msg'] = 'Missing setting';
+                    }
+                
+                }
+            
+            }
+            
+            wp_send_json( $wpaicg_result );
+        }
+        
+        public function wpaicg_chatbox()
+        {
+            ob_start();
+            include WPAICG_PLUGIN_DIR . 'admin/extra/wpaicg_chatbox.php';
+            $wpaicg_chatbox = ob_get_clean();
+            return $wpaicg_chatbox;
         }
         
         public function wpaicg_is_pro()
@@ -509,6 +571,19 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
                 'wpaicg_playground',
                 array( $this, 'wpaicg_playground_page' )
             );
+            add_submenu_page(
+                'wpaicg',
+                'ChatGPT',
+                'ChatGPT',
+                'manage_options',
+                'wpaicg_chatgpt',
+                array( $this, 'wpaicg_chatmode' )
+            );
+        }
+        
+        public function wpaicg_chatmode()
+        {
+            include WPAICG_PLUGIN_DIR . 'admin/extra/wpaicg_chatmode.php';
         }
         
         public function wpaicg_playground_page()

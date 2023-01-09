@@ -21,7 +21,7 @@
                         <label class="wpaicg-label"><?php echo esc_html($i+1);?></label>
                         <input<?php echo empty($wpaicg_cron_added) ? ' disabled':''?>  type="text" class="regular-text wpaicg_bulk_title" name="wpaicg_titles[<?php echo $i;?>]">
                         <div class="wpaicg-bulk-schedule ml-5">
-                            <input<?php echo $this->wpaicg_is_pro() && !empty($wpaicg_cron_added) ? '' :' disabled placeholder="Available in Pro"'?> type="text" class="wpaicg-item-schedule" name="wpaicg_schedules[<?php echo $i;?>]">
+                            <input<?php echo $this->wpaicg_is_pro() && !empty($wpaicg_cron_added) ? '' :' disabled placeholder="Available in Pro"'?><?php echo $this->wpaicg_is_pro() ? '' :' placeholder="Available in Pro"'?> type="text" class="wpaicg-item-schedule" name="wpaicg_schedules[<?php echo $i;?>]">
                         </div>
                     </div>
                     <?php

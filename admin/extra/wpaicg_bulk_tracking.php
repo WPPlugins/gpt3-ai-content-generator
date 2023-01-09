@@ -34,7 +34,7 @@ if($wpaicg_bulks && is_array($wpaicg_bulks)):
                 $wpaicg_generator_post = get_post_meta($wpaicg_bulk->ID,'_wpaicg_generator_post',true);
             ?>
             <tr class="wpaicg-bulk-item-<?php echo $wpaicg_bulk->ID?>">
-                <td class="wpaicg-bulk-title">
+                <td class="wpaicg-bulk-item-title">
                     <?php
                     if(!empty($wpaicg_generator_post)){
                         echo '<a href="'.admin_url('post.php?post='.$wpaicg_generator_post.'&action=edit').'">';
@@ -136,7 +136,7 @@ if($wpaicg_bulks && is_array($wpaicg_bulks)):
                                         }
                                     }
                                     if(item.url !== ''){
-                                        wpaicg_item.find('.wpaicg-bulk-title').html('<a href="'+item.url+'"><strong>'+item.title+'</strong></a>');
+                                        wpaicg_item.find('.wpaicg-bulk-item-title').html('<a href="'+item.url+'"><strong>'+item.title+'</strong></a>');
                                     }
                                 });
                                 if(wpaicgCompletedAll){
