@@ -1,14 +1,14 @@
-=== GPT3 AI Content Writer & Generator ===
+=== GPT3 AI Content Writer & Bulk Content Generator & Playground & Chat Mode ===
 Contributors: senols
-Tags: ai, openai, gpt-3, content generator, ai writer
+Tags: ai, openai, gpt3, content generator, ai writer, chatgpt, gpt, playground
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.33
+Stable tag: 1.4.34
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
-GPT3 AI Content Writer & Generator is a GPT-3 powered content generation plugin. It allows you to create high-quality and longer content with just one click.
+GPT3 AI Content Writer & Bulk Content Generator is a GPT-3 powered content generation plugin. It allows you to create high-quality and longer content with just one click.
  
 == Description ==
 
@@ -133,6 +133,11 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.34 =
+* [Improvement]: The duration of content generation has been improved. Hopefully this will solve Cloudflare users 100 seconds timeout limit problem.
+* [Fix]: A small issue with Chinese language support has been fixed.
+* [Fix]: An issue with the cron job has been resolved.
 
 = 1.4.33 =
 * [New feature]: Bulk Editor added. With the Bulk Editor tool, you can easily generate large amounts of content at once. There are three ways to use the Bulk Editor: Directly within the tool: Simply enter your desired titles and the Bulk Editor will generate content. Free plan users can generate up to 5 at a time.

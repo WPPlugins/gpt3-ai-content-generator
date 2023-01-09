@@ -11,7 +11,7 @@ include __DIR__.'/wpaicg_alert.php';
                 <small style="font-weight: normal">(Each title per line)</small>
             </th>
             <td>
-                <textarea rows="15" class="wpaicg-multi-line"></textarea>
+                <textarea<?php echo empty($wpaicg_cron_added) ? ' disabled':''?> rows="15" class="wpaicg-multi-line"></textarea>
             </td>
         </tr>
         <tr>

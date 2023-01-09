@@ -55,7 +55,7 @@ if(!empty($wpaicg_cron_job_last_time)){
     ?>
     <?php
     if(!empty($wpaicg_cron_job_last_time)):
-        $wpaicg_current_timestamp = current_time( 'timestamp' );
+        $wpaicg_current_timestamp = time();
 
         $wpaicg_time_diff = human_time_diff( $wpaicg_cron_job_last_time, $wpaicg_current_timestamp );
 

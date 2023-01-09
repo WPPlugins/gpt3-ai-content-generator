@@ -31,9 +31,22 @@ if($wpaicg_bulks && is_array($wpaicg_bulks)):
                 $wpaicg_generator_run = get_post_meta($wpaicg_bulk->ID,'_wpaicg_generator_run',true);
                 $wpaicg_generator_length = get_post_meta($wpaicg_bulk->ID,'_wpaicg_generator_length',true);
                 $wpaicg_generator_token = get_post_meta($wpaicg_bulk->ID,'_wpaicg_generator_token',true);
+                $wpaicg_generator_post = get_post_meta($wpaicg_bulk->ID,'_wpaicg_generator_post',true);
             ?>
             <tr class="wpaicg-bulk-item-<?php echo $wpaicg_bulk->ID?>">
-                <td><strong><?php echo esc_html($wpaicg_bulk->post_title)?></strong></td>
+                <td class="wpaicg-bulk-title">
+                    <?php
+                    if(!empty($wpaicg_generator_post)){
+                        echo '<a href="'.admin_url('post.php?post='.$wpaicg_generator_post.'&action=edit').'">';
+                    }
+                    ?>
+                    <strong><?php echo esc_html($wpaicg_bulk->post_title)?></strong>
+                    <?php
+                    if(!empty($wpaicg_generator_post)){
+                        echo '</a>';
+                    }
+                    ?>
+                </td>
                 <td data-id="<?php echo $wpaicg_bulk->ID?>" class="wpaicg-bulk-track-status wpaicg-bulk-track-<?php echo $wpaicg_bulk->post_status;?>">
                     <?php
                     if($wpaicg_bulk->post_status == 'pending'){
@@ -121,6 +134,9 @@ if($wpaicg_bulks && is_array($wpaicg_bulks)):
                                         if(item.cost !== undefined){
                                             wpaicg_item.find('.wpaicg-bulk-item-cost').html(item.cost);
                                         }
+                                    }
+                                    if(item.url !== ''){
+                                        wpaicg_item.find('.wpaicg-bulk-title').html('<a href="'+item.url+'"><strong>'+item.title+'</strong></a>');
                                     }
                                 });
                                 if(wpaicgCompletedAll){

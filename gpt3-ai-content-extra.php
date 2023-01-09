@@ -11,6 +11,7 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
         public  $wpaicg_limit_titles = 5 ;
         public  $wpaicg_extra_titles = 15 ;
         public  $wpaicg_token_price = 0.02 / 1000 ;
+        public  $wpaicg_debug = true ;
         public static function get_instance()
         {
             if ( is_null( self::$instance ) ) {
@@ -242,14 +243,17 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
                         $wpaicg_generator_run = get_post_meta( $wpaicg_bulk->ID, '_wpaicg_generator_run', true );
                         $wpaicg_generator_length = get_post_meta( $wpaicg_bulk->ID, '_wpaicg_generator_length', true );
                         $wpaicg_generator_token = get_post_meta( $wpaicg_bulk->ID, '_wpaicg_generator_token', true );
+                        $wpaicg_generator_post_id = get_post_meta( $wpaicg_bulk->ID, '_wpaicg_generator_post', true );
                         $wpaicg_result['data'][] = array(
                             'id'       => $wpaicg_bulk->ID,
+                            'title'    => $wpaicg_bulk->post_title,
                             'status'   => $wpaicg_bulk->post_status,
                             'duration' => ( $wpaicg_generator_run ? $this->wpaicg_seconds_to_time( (int) $wpaicg_generator_run ) : '' ),
                             'word'     => $wpaicg_generator_length,
                             'token'    => $wpaicg_generator_token,
                             'cost'     => ( !empty($wpaicg_generator_token) ? '$' . number_format( $wpaicg_generator_token * $this->wpaicg_token_price, 2 ) : '' ),
                             'msg'      => get_post_meta( $wpaicg_bulk->ID, '_wpaicg_error', true ),
+                            'url'      => ( empty($wpaicg_generator_post_id) ? '' : admin_url( 'post.php?post=' . $wpaicg_generator_post_id . '&action=edit' ) ),
                         );
                     }
                 }
@@ -316,6 +320,7 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
                                     'post_status' => 'trash',
                                 ) );
                             } else {
+                                update_post_meta( $wpaicg_single->ID, '_wpaicg_generator_post', $wpaicg_post_id );
                                 wp_update_post( array(
                                     'ID'          => $wpaicg_single->ID,
                                     'post_status' => 'publish',
