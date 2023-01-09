@@ -3,6 +3,8 @@ $wpaicg_ai_thinking = get_option('_wpaicg_ai_thinking','');
 $wpaicg_you = get_option('_wpaicg_chatbox_you','');
 $wpaicg_typing_placeholder = get_option('_wpaicg_typing_placeholder','');
 $wpaicg_welcome_message = get_option('_wpaicg_chatbox_welcome_message','');
+$wpaicg_ai_name = get_option('_wpaicg_chatbox_ai_name','');
+$wpaicg_ai_name = !empty($wpaicg_ai_name) ? $wpaicg_ai_name : 'AI';
 $wpaicg_ai_thinking = !empty($wpaicg_ai_thinking) ? $wpaicg_ai_thinking : 'AI thinking';
 $wpaicg_you = !empty($wpaicg_you) ? $wpaicg_you : 'You';
 $wpaicg_typing_placeholder = !empty($wpaicg_typing_placeholder) ? $wpaicg_typing_placeholder : 'Type a message';
@@ -123,7 +125,7 @@ $wpaicg_welcome_message = !empty($wpaicg_welcome_message) ? $wpaicg_welcome_mess
     <div id="wpaicg-chatbox-content">
         <ul id="wpaicg-chatbox-messages">
             <li>
-                <strong>AI:</strong>
+                <strong><?php echo esc_html($wpaicg_ai_name)?>:</strong>
                 <div class="wpaicg-chat-message">
                     <?php echo esc_html($wpaicg_welcome_message)?>
                 </div>
@@ -140,6 +142,7 @@ $wpaicg_welcome_message = !empty($wpaicg_welcome_message) ? $wpaicg_welcome_mess
 </div>
 <script>
     var wpaicg_you = '<?php echo esc_html($wpaicg_you)?>';
+    var wpaicg_ai_name = '<?php echo esc_html($wpaicg_ai_name)?>';
     var wpaicg_ai_thinking = document.getElementById('wpaicg-bot-thinking');
     var wpaicg_messages_box = document.getElementById('wpaicg-chatbox-messages');
     var wpaicg_typing_message = document.getElementById('wpaicg-chatbox-typing');
@@ -177,15 +180,15 @@ $wpaicg_welcome_message = !empty($wpaicg_welcome_message) ? $wpaicg_welcome_mess
                             wpaicg_ai_thinking.style.display = 'none'
                             if (wpaicg_response.status === 'success') {
                                 wpaicg_response_text = wpaicg_response.data;
-                                wpaicg_message = '<li><strong>AI:</strong><div class="wpaicg-chat-message" id="wpaicg-chat-message-'+wpaicg_randomnum+'"></div></li>';
+                                wpaicg_message = '<li><strong>'+wpaicg_ai_name+':</strong><div class="wpaicg-chat-message" id="wpaicg-chat-message-'+wpaicg_randomnum+'"></div></li>';
                             } else {
-                                wpaicg_response_text = 'Something went wrong';
-                                wpaicg_message = '<li><strong>AI:</strong><div class="wpaicg-chat-message wpaicg-chat-message-error" id="wpaicg-chat-message-'+wpaicg_randomnum+'"></div></li>';
+                                wpaicg_response_text = wpaicg_response.msg;
+                                wpaicg_message = '<li><strong>'+wpaicg_ai_name+':</strong><div class="wpaicg-chat-message wpaicg-chat-message-error" id="wpaicg-chat-message-'+wpaicg_randomnum+'"></div></li>';
                             }
                         }
                     }
                     else{
-                        wpaicg_message = '<li><strong>AI:</strong><div class="wpaicg-chat-message wpaicg-chat-message-error" id="wpaicg-chat-message-'+wpaicg_randomnum+'"></div></li>';
+                        wpaicg_message = '<li><strong>'+wpaicg_ai_name+':</strong><div class="wpaicg-chat-message wpaicg-chat-message-error" id="wpaicg-chat-message-'+wpaicg_randomnum+'"></div></li>';
                         wpaicg_response_text = 'Something went wrong';
                     }
                     if(wpaicg_response_text !== '' && wpaicg_message !== ''){

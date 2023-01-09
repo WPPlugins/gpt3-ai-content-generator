@@ -4,7 +4,7 @@ Tags: ai, openai, gpt3, content generator, ai writer, chatgpt, gpt, playground
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.35
+Stable tag: 1.4.36
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -23,6 +23,8 @@ Using state-of-the-art natural language processing technology, the GPT3 AI Conte
 In addition to its language capabilities, the GPT3 AI Content Writer & Generator also integrates with Dall-E, a state-of-the-art image generation system that allows you to add compelling visuals to your content. This feature makes it easy to create engaging and visually appealing content that will grab your readers' attention and keep them coming back for more.
 
 Overall, the GPT3 AI Content Writer & Generator is a valuable tool for anyone looking to generate high-quality content for their Wordpress site. With its support for multiple languages and ability to add images, this plugin makes it easy to create engaging and interesting content that will keep your readers coming back for more.
+
+You can also embed ChatGPT into your website with a shortcode.
 
 https://www.youtube.com/watch?v=lmT_ctVA8iI
 
@@ -55,7 +57,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Directly within the tool: Simply enter your desired titles and the Bulk Editor will generate content. Free plan users can generate up to 5 at a time.
 * Bulk update via CSV: If you have a large amount of text stored in a CSV file, you can upload it to the Bulk Editor and generate content. Free plan users can generate up to 5 at a time.
 * Bulk update via copy-paste: You can also use the Bulk Editor by simply copying and pasting your text into the tool, and then generate content. Free plan users can generate up to 5 at a time.
-* Embed GPT chat bot in front-end.
+* Embed GPT chatGPT in front-end.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -134,6 +136,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.36 =
+* Fixes and improvements.
 
 = 1.4.35 =
 * Fixes and improvements.

@@ -885,7 +885,7 @@ class Wp_Ai_Content_Generator_Admin
                                 setTimeout(function(){
                                     $('.wpcgai_lds-ellipsis').hide();
                                 },3000);
-                                console.log(window['wpaicgTimer']);
+                                $('#wpcgai_load_draft_settings').parent().append('<input type="hidden" name="wpaicg_content_changed" value="true">')
                                 clearTimeout(window['wpaicgTimer']);
                                 $('#wpcgai_load_draft_settings').show();
                             }
@@ -1221,6 +1221,9 @@ class Wp_Ai_Content_Generator_Admin
                 if(isset($_POST['_wpaicg_chatbox_welcome_message'])){
                     update_option('_wpaicg_chatbox_welcome_message',sanitize_text_field($_POST['_wpaicg_chatbox_welcome_message']));
                 }
+                if(isset($_POST['_wpaicg_chatbox_ai_name'])){
+                    update_option('_wpaicg_chatbox_ai_name',sanitize_text_field($_POST['_wpaicg_chatbox_ai_name']));
+                }
                 $message = "Records successfully updated!";
             }
 
@@ -1349,7 +1352,7 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
 	</select>
 	<a class="wpcgai_help_link" href="https://gptaipower.com/dall-e-image-size/" target="_blank">?</a>
 </div>
- 
+
 
 </div>
 
@@ -1701,7 +1704,11 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
 </div>
 <div id="tabs-4">
     <p>You can customize messages below.</p>
-<div class="wpcgai_form_row">
+    <div class="wpcgai_form_row">
+        <label class="wpcgai_label">AI Name:</label>
+        <input type="text" class="regular-text" name="_wpaicg_chatbox_ai_name" value="<?php echo  esc_html( get_option('_wpaicg_chatbox_ai_name','AI') ) ; ?>" >
+    </div>
+    <div class="wpcgai_form_row">
         <label class="wpcgai_label">You:</label>
         <input type="text" class="regular-text" name="_wpaicg_chatbox_you" value="<?php echo  esc_html( get_option('_wpaicg_chatbox_you','You') ) ; ?>" >
     </div>
@@ -1852,7 +1859,7 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
             update_post_meta( $post_id, '_wporg_target_url_cta', $_POST['_wporg_target_url_cta'] );
         }
 
-        if ( get_post( $post_id )->post_status == 'draft' ) {
+        if ( get_post( $post_id )->post_status == 'draft' && isset($_POST['wpaicg_content_changed']) && !empty($_POST['wpaicg_content_changed'])) {
             remove_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
             $my_post = array(
                 'ID'          => $post_id,
@@ -1869,7 +1876,7 @@ jQuery("#wpcgai_setting_message").delay(4000).slideUp(300);
             add_action( 'save_post', [ 'Wp_Ai_Content_Generator_Admin', 'save' ] );
         }
 
-        if ( array_key_exists( '_save_draft', $_POST ) ) {
+        if ( array_key_exists( '_save_draft', $_POST )  && isset($_POST['wpaicg_content_changed']) && !empty($_POST['wpaicg_content_changed'])) {
 
             if ( !wp_is_post_revision( $post_id ) ) {
                 // unhook this function so it doesn't loop infinitely
