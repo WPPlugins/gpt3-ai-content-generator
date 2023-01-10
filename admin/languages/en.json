@@ -44,6 +44,19 @@
     "disap": "Writing tone: disappointed",
     "profe": "Writing tone: professional"
   },
+  "art_style": "Art Style: ",
+  "img_styles": {
+    "abstract": "Abstract",
+    "modern": "Modern",
+    "impressionist": "Impressionist",
+    "popart": "Pop Art",
+    "cubism": "Cubism",
+    "surrealism": "Surrealism",
+    "contemporary": "Contemporary",
+    "cantasy": "Fantasy",
+    "graffiti": "Graffiti"
+  },
+  "meta_desc_prompt": "Write a meta description about: %s",
   "prompt_text_1": " blog topic about ",
   "prompt_text": " blog topics about ",
   "of_text": "",

@@ -5,10 +5,23 @@ use Orhanerday\OpenAi\OpenAi;
 if(!class_exists('WPAICG_Functions')) {
     class WPAICG_Functions
     {
+        public static function wpaicg_count_words($text)
+        {
+            $text = trim(strip_tags(html_entity_decode($text,ENT_QUOTES)));
+            $text = preg_replace("/[\n]+/", " ", $text);
+            $text = preg_replace("/[\s]+/", "@SEPARATOR@", $text);
+            $text_array = explode('@SEPARATOR@', $text);
+            $count = count($text_array);
+            $last_key = end($text_array);
+            if (empty($last_key)) {
+                $count--;
+            }
+            return $count;
+        }
         public static function wpaicg_load_db_vaule($wpaicg_preview_title)
         {
             global  $wpdb ;
-            $wpaicg_result = array('tokens' => 0, 'length' => 0, 'error' => '', 'content' => '');
+            $wpaicg_result = array('tokens' => 0, 'length' => 0, 'error' => '', 'content' => '','img' => '');
             $wpaicgTable = $wpdb->prefix . 'wpaicg';
             $sql = sprintf( 'SELECT * FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
             $column = $wpdb->get_row( $sql );
@@ -170,7 +183,7 @@ if(!class_exists('WPAICG_Functions')) {
                 return $wpaicg_result;
             } else {
                 $wpaicg_result['tokens'] += $complete->usage->total_tokens;
-                $wpaicg_result['length'] += str_word_count($complete->choices[0]->text);
+                $wpaicg_result['length'] += self::wpaicg_count_words($complete->choices[0]->text);
                 $complete = $complete->choices[0]->text;
             }
 
@@ -220,7 +233,7 @@ if(!class_exists('WPAICG_Functions')) {
                 ] );
                 $complete = json_decode( $complete );
                 $wpaicg_result['tokens'] += $complete->usage->total_tokens;
-                $wpaicg_result['length'] += str_word_count($complete->choices[0]->text);
+                $wpaicg_result['length'] += self::wpaicg_count_words($complete->choices[0]->text);
                 $complete = $complete->choices[0]->text;
                 // trim the text
                 $complete = trim( $complete );
@@ -271,7 +284,7 @@ if(!class_exists('WPAICG_Functions')) {
                     return $wpaicg_result;
                 } else {
                     $wpaicg_result['tokens'] += $completeintro->usage->total_tokens;
-                    $wpaicg_result['length'] += str_word_count($completeintro->choices[0]->text);
+                    $wpaicg_result['length'] += self::wpaicg_count_words($completeintro->choices[0]->text);
                     $completeintro = $completeintro->choices[0]->text;
                     // trim the text
                     $completeintro = trim( $completeintro );
@@ -306,7 +319,7 @@ if(!class_exists('WPAICG_Functions')) {
                     return $wpaicg_result;
                 } else {
                     $wpaicg_result['tokens'] += $completefaq->usage->total_tokens;
-                    $wpaicg_result['length'] += str_word_count($completefaq->choices[0]->text);
+                    $wpaicg_result['length'] += self::wpaicg_count_words($completefaq->choices[0]->text);
                     $completefaq = $completefaq->choices[0]->text;
                     // trim the text
                     $completefaq = trim( $completefaq );
@@ -341,7 +354,7 @@ if(!class_exists('WPAICG_Functions')) {
                     return $wpaicg_result;
                 } else {
                     $wpaicg_result['tokens'] += $completeconclusion->usage->total_tokens;
-                    $wpaicg_result['length'] += str_word_count($completeconclusion->choices[0]->text);
+                    $wpaicg_result['length'] += self::wpaicg_count_words($completeconclusion->choices[0]->text);
                     $completeconclusion = $completeconclusion->choices[0]->text;
                     // trim the text
                     $completeconclusion = trim( $completeconclusion );
@@ -376,7 +389,7 @@ if(!class_exists('WPAICG_Functions')) {
                     return $wpaicg_result;
                 } else {
                     $wpaicg_result['tokens'] += $completetagline->usage->total_tokens;
-                    $wpaicg_result['length'] += str_word_count($completetagline->choices[0]->text);
+                    $wpaicg_result['length'] += self::wpaicg_count_words($completetagline->choices[0]->text);
                     $completetagline = $completetagline->choices[0]->text;
                     // trim the text
                     $completetagline = trim( $completetagline );
@@ -444,7 +457,7 @@ if(!class_exists('WPAICG_Functions')) {
                     return $wpaicg_result;
                 } else {
                     $wpaicg_result['tokens'] += $completecta->usage->total_tokens;
-                    $wpaicg_result['length'] += str_word_count($completecta->choices[0]->text);
+                    $wpaicg_result['length'] += self::wpaicg_count_words($completecta->choices[0]->text);
                     $completecta = $completecta->choices[0]->text;
                     // trim the text
                     $completecta = trim( $completecta );
@@ -469,24 +482,35 @@ if(!class_exists('WPAICG_Functions')) {
             // if add image is checked then we should send api request to get image
 
             if ( $wpai_add_img == "1" ) {
+                $_wpaicg_image_style = get_option('_wpaicg_image_style','');
+                if(!empty($_wpaicg_image_style)){
+                    $_wpaicg_art_style = isset($wpaicg_languages['art_style']) && !empty($wpaicg_languages['art_style']) ? ' '.$wpaicg_languages['art_style']: '';
+                    $_wpaicg_image_style = isset($wpaicg_languages['img_styles'][$_wpaicg_image_style]) && !empty($wpaicg_languages['img_styles'][$_wpaicg_image_style]) ? ' '.$wpaicg_languages['img_styles'][$_wpaicg_image_style]: '';
+                }
                 $imgresult = $open_ai->image( [
-                    "prompt"          => $wpai_preview_title,
+                    "prompt"          => $wpai_preview_title.$_wpaicg_art_style.$_wpaicg_image_style,
                     "n"               => 1,
                     "size"            => $img_size,
                     "response_format" => "url",
                 ] );
                 // we need to get url from above string.
                 $imgresult = json_decode( $imgresult );
-                $imgresult = $imgresult->data[0]->url;
-                $imgresult = "<img src='" . $imgresult . "' alt='" . $wpai_preview_title . "' />";
-                // get half of wpai_number_of_heading and insert image in the middle
-                $half = intval( $wpai_number_of_heading ) / 2;
-                $half = round( $half );
-                $half = $half - 1;
-                // use wpai_heading_tag to add heading tag to image
-                $allresults = explode( "</" . $wpai_heading_tag . ">", $allresults );
-                $allresults[$half] = $allresults[$half] . $imgresult;
-                $allresults = implode( "</" . $wpai_heading_tag . ">", $allresults );
+                if ( isset( $completecta->error ) ) {
+
+                }
+                else {
+                    $imgresult = $imgresult->data[0]->url;
+                    $wpaicg_result['img'] = trim($imgresult);
+                    $imgresult = "__WPAICG_IMAGE__";
+                    // get half of wpai_number_of_heading and insert image in the middle
+                    $half = intval($wpai_number_of_heading) / 2;
+                    $half = round($half);
+                    $half = $half - 1;
+                    // use wpai_heading_tag to add heading tag to image
+                    $allresults = explode("</" . $wpai_heading_tag . ">", $allresults);
+                    $allresults[$half] = $allresults[$half] . $imgresult;
+                    $allresults = implode("</" . $wpai_heading_tag . ">", $allresults);
+                }
                 $wpaicg_result['content'] = $allresults;
                 return $wpaicg_result;
             } else {

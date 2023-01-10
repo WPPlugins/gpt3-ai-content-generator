@@ -43,6 +43,18 @@
     "disap": "Schreibton: enttäuscht",
     "profe": "Schreibton: professionell"
   },
+  "art_style": "Kunst Stil: ",
+  "img_styles": {
+    "abstract": "Abstrakt",
+    "modern": "Modern",
+    "impressionist": "Impressionist",
+    "popart": "Pop-Art",
+    "cubism": "Kubismus",
+    "surrealism": "Surrealismus",
+    "contemporary": "Zeitgenössisch",
+    "cantasy": "Fantasie",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " blog-Themen über ",
   "prompt_text": " blog-Themen über ",
   "of_text": "",

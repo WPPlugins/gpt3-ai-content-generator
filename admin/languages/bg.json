@@ -43,6 +43,18 @@
     "disap": "Тон на писане: разочарован",
     "profe": "Тон на писане: професионален"
   },
+  "art_style": "Стил на изкуството: ",
+  "img_styles": {
+    "abstract": "Абстрактен",
+    "modern": "Модерен",
+    "impressionist": "Импресионист",
+    "popart": "Поп Арт",
+    "cubism": "Кубизъм",
+    "surrealism": "Сюрреализъм",
+    "contemporary": "Контемпорен",
+    "cantasy": "Фантастичен",
+    "graffiti": "Графити"
+  },
   "prompt_text_1": " блог теми за ",
   "prompt_text": " блог теми за ",
   "of_text": "",

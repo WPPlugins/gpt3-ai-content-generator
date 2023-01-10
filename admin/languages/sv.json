@@ -43,6 +43,18 @@
     "disap": "Skrivton: besviken",
     "profe": "Skrivton: professionell"
   },
+  "art_style": "Konststil: ",
+  "img_styles": {
+    "abstract": "Abstrakt",
+    "modern": "Modern",
+    "impressionist": "Impressionist",
+    "popart": "Pop Art",
+    "cubism": "Kubism",
+    "surrealism": "Surrealism",
+    "contemporary": "Kontemporär",
+    "cantasy": "Fantasy",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " bloggämnen om ",
   "prompt_text": " bloggämnen om ",
   "of_text": "",

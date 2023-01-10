@@ -43,6 +43,18 @@
     "disap": "Tingkah laku menulis: kecewa",
     "profe": "Tingkah laku menulis: profesional"
   },
+  "art_style": "Gaya Seni: ",
+  "img_styles": {
+    "abstract": "Abstrak",
+    "modern": "Modern",
+    "impressionist": "Impresionis",
+    "popart": "Pop Art",
+    "cubism": "Kubisme",
+    "surrealism": "Surrealisme",
+    "contemporary": "Kontemporer",
+    "cantasy": "Fantasi",
+    "graffiti": "Grafiti"
+  },
   "prompt_text_1": " topik blog tentang ",
   "prompt_text": " topik blog tentang ",
   "of_text": "",

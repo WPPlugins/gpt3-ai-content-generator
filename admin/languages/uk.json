@@ -43,6 +43,18 @@
     "disap": "Тон письма: розчарований",
     "profe": "Тон письма: професійний"
   },
+  "art_style": "Стиль мистецтва: ",
+  "img_styles": {
+    "abstract": "Абстракція",
+    "modern": "Модерн",
+    "impressionist": "Імпресіонізм",
+    "popart": "Поп-арт",
+    "cubism": "Кубізм",
+    "surrealism": "Сюрреалізм",
+    "contemporary": "Контемпорарі",
+    "cantasy": "Фантастика",
+    "graffiti": "Графіті"
+  },
   "prompt_text_1": " теми блогів про ",
   "prompt_text": " теми блогів про ",
   "of_text": "",

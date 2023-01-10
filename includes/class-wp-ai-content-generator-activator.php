@@ -32,11 +32,11 @@ class Wp_Ai_Content_Generator_Activator {
 	public static function activate() {
 		self::createTable();
 	}
-	
+
 	public static function createTable()
 	{
 		global $wpdb;
-		
+
 		$wpaicgTable = $wpdb->prefix . 'wpaicg';
 		if($wpdb->get_var("SHOW TABLES LIKE '$wpaicgTable'") != $wpaicgTable) {
 			$charset_collate = $wpdb->get_charset_collate();
@@ -72,102 +72,102 @@ class Wp_Ai_Content_Generator_Activator {
 					) $charset_collate;";
 			require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
 			dbDelta( $sql );
-		}
-		$sampleData = [
-					'name'						=> 'wpaicg_settings',
-					'temperature' 				=> '0.7',
-					'max_tokens' 				=> '700',
-					'top_p' 					=> '0.01',
-					'best_of' 					=> '1',
-					'frequency_penalty' 		=> '0.01',
-					'presence_penalty' 			=> '0.01',
-					'img_size' 					=> '512x512',
-					'api_key' 					=> 'sk..',
-					'wpai_language' 			=> 'en',
-					'wpai_add_img' 				=> 'false',
-					'wpai_add_intro' 			=> 'false',
-					'wpai_add_conclusion' 		=> 'false',
-					'wpai_add_tagline' 			=> 'false',
-					'wpai_add_faq' 				=> 'false',
-					'wpai_add_keywords_bold' 	=> 'false',
-					'wpai_number_of_heading' 	=>  5,
-					'wpai_modify_headings' 		=> 'false',
-					'wpai_heading_tag' 			=> 'h1',
-					'wpai_writing_style' 		=> 'infor',
-					'wpai_writing_tone' 		=> 'formal',
-					'wpai_cta_pos' 				=> 'beg',
-					'added_date' 				=> date('Y-m-d H:i:s'),
-					'modified_date'				=> date('Y-m-d H:i:s')
-					
-				];
-		
-		$result = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpaicgTable WHERE name = %s", 'wpaicg_settings' ) );
-		
-		if(!empty($result->name)){
-			$wpdb->update(
-				$wpaicgTable,
-				$sampleData,
-				[
-					'name'			=> 'wpaicg_settings'
-				],
-				[
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s'
-				],
-				[
-					'%s'
-				]
-			);
-		}else{
-			$wpdb->insert(
-				$wpaicgTable,
-				$sampleData,
-				[
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s',
-					'%s'
-				]
-			);
+            $sampleData = [
+                'name'						=> 'wpaicg_settings',
+                'temperature' 				=> '0.7',
+                'max_tokens' 				=> '700',
+                'top_p' 					=> '0.01',
+                'best_of' 					=> '1',
+                'frequency_penalty' 		=> '0.01',
+                'presence_penalty' 			=> '0.01',
+                'img_size' 					=> '512x512',
+                'api_key' 					=> 'sk..',
+                'wpai_language' 			=> 'en',
+                'wpai_add_img' 				=> 'false',
+                'wpai_add_intro' 			=> 'false',
+                'wpai_add_conclusion' 		=> 'false',
+                'wpai_add_tagline' 			=> 'false',
+                'wpai_add_faq' 				=> 'false',
+                'wpai_add_keywords_bold' 	=> 'false',
+                'wpai_number_of_heading' 	=>  5,
+                'wpai_modify_headings' 		=> 'false',
+                'wpai_heading_tag' 			=> 'h1',
+                'wpai_writing_style' 		=> 'infor',
+                'wpai_writing_tone' 		=> 'formal',
+                'wpai_cta_pos' 				=> 'beg',
+                'added_date' 				=> date('Y-m-d H:i:s'),
+                'modified_date'				=> date('Y-m-d H:i:s')
+
+            ];
+
+            $result = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpaicgTable WHERE name = %s", 'wpaicg_settings' ) );
+
+            if(!empty($result->name)){
+                $wpdb->update(
+                    $wpaicgTable,
+                    $sampleData,
+                    [
+                        'name'			=> 'wpaicg_settings'
+                    ],
+                    [
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s'
+                    ],
+                    [
+                        '%s'
+                    ]
+                );
+            }else{
+                $wpdb->insert(
+                    $wpaicgTable,
+                    $sampleData,
+                    [
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s',
+                        '%s'
+                    ]
+                );
+            }
 		}
 		$wpaicgLogTable = $wpdb->prefix . 'wpaicg_log';
-		if($wpdb->get_var("SHOW TABLES LIKE '$wpaicgLogTable'") != $wpaicgLogTable) { 
+		if($wpdb->get_var("SHOW TABLES LIKE '$wpaicgLogTable'") != $wpaicgLogTable) {
 			$charset_collate_new = $wpdb->get_charset_collate();
 			$sql_new = "CREATE TABLE $wpaicgLogTable (
 						ID mediumint(11) NOT NULL AUTO_INCREMENT,
@@ -181,4 +181,4 @@ class Wp_Ai_Content_Generator_Activator {
 		}
 	}
 
-} 
+}

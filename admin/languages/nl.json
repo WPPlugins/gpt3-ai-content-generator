@@ -43,6 +43,18 @@
     "disap": "Schrijftoon: teleurgesteld",
     "profe": "Schrijftoon: professioneel"
   },
+  "art_style": "Stijl: ",
+  "img_styles": {
+    "abstract": "Abstract",
+    "modern": "Modern",
+    "impressionist": "Impressionistisch",
+    "popart": "Pop Art",
+    "cubism": "Kubisme",
+    "surrealism": "Surrealisme",
+    "contemporary": "Contemporary",
+    "cantasy": "Fantasy",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " blogonderwerpen over ",
   "prompt_text": " blogonderwerpen over ",
   "of_text": "",

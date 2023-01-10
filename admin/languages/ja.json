@@ -43,6 +43,18 @@
     "disap": "文章の雰囲気: 気の毒",
     "profe": "文章の雰囲気: プロ"
   },
+  "art_style": "アートスタイル: ",
+  "img_styles": {
+    "abstract": "抽象",
+    "modern": "モダン",
+    "impressionist": "印象派",
+    "popart": "ポップアート",
+    "cubism": "キュビズム",
+    "surrealism": "サラレリズム",
+    "contemporary": "現代",
+    "cantasy": "ファンタジー",
+    "graffiti": "グラフィティ"
+  },
   "prompt_text_1": " に関するブログのアイデアを ",
   "prompt_text": " に関するブログのアイデアを ",
   "prompt_last": " つ挙げてください",

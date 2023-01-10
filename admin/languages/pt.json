@@ -43,6 +43,18 @@
     "disap": "Tom de escrita: desapontado",
     "profe": "Tom de escrita: profissional"
   },
+  "art_style": "Estilo de Arte: ",
+  "img_styles": {
+    "abstract": "Abstrato",
+    "modern": "Moderno",
+    "impressionist": "Impressionista",
+    "popart": "Pop Art",
+    "cubism": "Cubismo",
+    "surrealism": "Surrealismo",
+    "contemporary": "Contemporâneo",
+    "cantasy": "Fantasia",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " tópicos de blog sobre ",
   "prompt_text": " tópicos de blog sobre ",
   "of_text": "",

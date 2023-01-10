@@ -4,7 +4,7 @@ Tags: ai, openai, gpt3, content generator, ai writer, chatgpt, gpt, playground
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.37
+Stable tag: 1.4.38
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -58,6 +58,8 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Bulk update via CSV: If you have a large amount of text stored in a CSV file, you can upload it to the Bulk Editor and generate content. Free plan users can generate up to 5 at a time.
 * Bulk update via copy-paste: You can also use the Bulk Editor by simply copying and pasting your text into the tool, and then generate content. Free plan users can generate up to 5 at a time.
 * Embed GPT chatGPT in front-end.
+* Featured image.
+* Art Styles.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -136,6 +138,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.38 =
+* Fixes and improvements.
 
 = 1.4.37 =
 * Fixes and improvements.

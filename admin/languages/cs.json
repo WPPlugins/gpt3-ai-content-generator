@@ -43,6 +43,18 @@
     "disap": "Tón psaní: zklamaný",
     "profe": "Tón psaní: profesionální"
   },
+  "art_style": "Umělecký styl: ",
+  "img_styles": {
+    "abstract": "Abstraktní",
+    "modern": "Moderní",
+    "impressionist": "Impresionistický",
+    "popart": "Pop Art",
+    "cubism": "Kubismus",
+    "surrealism": "Surrealismus",
+    "contemporary": "Soudobý",
+    "cantasy": "Fantasy",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " blog témata o ",
   "prompt_text": " blog témata o ",
   "of_text": "",

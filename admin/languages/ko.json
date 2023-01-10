@@ -43,6 +43,18 @@
     "disap": "글의 분위기: 실망한",
     "profe": "글의 분위기: 전문가"
   },
+  "art_style": "작품 스타일: ",
+  "img_styles": {
+    "abstract": "추상",
+    "modern": "현대",
+    "impressionist": "인상주의",
+    "popart": "팝아트",
+    "cubism": "큐비즘",
+    "surrealism": "수레알주의",
+    "contemporary": "현대",
+    "cantasy": "판타지",
+    "graffiti": "그래피티"
+  },
   "prompt_text_1": " 다음과 관련된 ",
   "prompt_text": " 다음과 관련된 ",
   "prompt_last": "가지 블로그 아이디어: ",

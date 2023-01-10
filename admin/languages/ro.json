@@ -43,6 +43,18 @@
     "disap": "Tonalitatea scrisului: dezamăgit",
     "profe": "Tonalitatea scrisului: profesional"
   },
+  "art_style": "Stilul de artă: ",
+  "img_styles": {
+    "abstract": "Abstract",
+    "modern": "Modern",
+    "impressionist": "Impresionist",
+    "popart": "Pop Art",
+    "cubism": "Cubism",
+    "surrealism": "Surrealism",
+    "contemporary": "Contemporary",
+    "cantasy": "Fantasy",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " subiecte de blog despre ",
   "prompt_text": " subiecte de blog despre ",
   "of_text": "",

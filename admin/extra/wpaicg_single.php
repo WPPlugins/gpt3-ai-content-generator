@@ -232,49 +232,5 @@
             var p = jQuery(this).parent().parent();
             jQuery(p).remove();
         });
-        jQuery('#wpcgai_load_draft_settings').click(function(){
-            var wpaicg_draft_btn = jQuery(this);
-            var title = jQuery('#wpai_preview_title').val();
-            var content = jQuery('#wpcgai_preview_box').val();
-            if(title === ''){
-                alert('Please enter title');
-            }
-            else if(content === ''){
-                alert('Please wait content generated')
-            }
-            else {
-                var data = jQuery('.wpaicg-single-content-form').serialize();
-                data = data+'&title='+title+'&content='+content+'&action=wpaicg_save_draft_post_extra';
-                // var data_json = URLSearchParams2JSON_2(data);
-                jQuery.ajax({
-                    url: '<?php echo admin_url('admin-ajax.php')?>',
-                    data: data,
-                    dataType: 'html',
-                    type: 'POST',
-                    beforeSend: function (){
-                        wpaicg_draft_btn.attr('disabled','disabled');
-                        wpaicg_draft_btn.append('<span class="spinner"></span>');
-                        wpaicg_draft_btn.find('.spinner').css('visibility','unset');
-                    },
-                    success: function (res){
-                        res = res.replace('post{','{');
-                        res = JSON.parse(res);
-                        wpaicg_draft_btn.removeAttr('disabled');
-                        wpaicg_draft_btn.find('.spinner').remove();
-                        if(res.status === 'success'){
-                            window.location.href = '<?php echo admin_url('post.php')?>?post='+res.id+'&action=edit';
-                        }
-                        else{
-                            alert(res.msg);
-                        }
-                    },
-                    error: function (){
-                        wpaicg_draft_btn.removeAttr('disabled');
-                        wpaicg_draft_btn.find('.spinner').remove();
-                        alert('Something went wrong');
-                    }
-                });
-            }
-        })
     });
 </script>

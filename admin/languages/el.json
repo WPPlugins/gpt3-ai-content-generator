@@ -43,6 +43,18 @@
     "disap": "Τόνος συγγραφής: απογοητευμένος",
     "profe": "Τόνος συγγραφής: επαγγελματικός"
   },
+  "art_style": "Στυλ Τέχνης: ",
+  "img_styles": {
+    "abstract": "Αφηρημένη",
+    "modern": "Μοντέρνα",
+    "impressionist": "Εντυπωσιασμός",
+    "popart": "Pop Art",
+    "cubism": "Κουβισμός",
+    "surrealism": "Σουρεαλισμός",
+    "contemporary": "Σύγχρονη",
+    "cantasy": "Φαντασία",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " θέματα ιστολογίου για ",
   "prompt_text": " θέματα ιστολογίου για ",
   "of_text": "",

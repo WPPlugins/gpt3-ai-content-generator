@@ -43,6 +43,18 @@
     "disap": "Yazım tonu: hayal kırıklığına uğramış",
     "profe": "Yazım tonu: profesyonel"
   },
+  "art_style": "Sanat Stili: ",
+  "img_styles": {
+    "abstract": "Abstrakt",
+    "modern": "Modern",
+    "impressionist": "İmpresyonist",
+    "popart": "Pop Sanatı",
+    "cubism": "Kübist",
+    "surrealism": "Sürrealist",
+    "contemporary": "Kontemporary",
+    "cantasy": "Fantastik",
+    "graffiti": "Grafiti"
+  },
   "prompt_text_1": " hakkında ",
   "prompt_text": " hakkında ",
   "prompt_last": " blog başlığı listele.",

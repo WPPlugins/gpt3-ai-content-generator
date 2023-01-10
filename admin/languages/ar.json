@@ -43,6 +43,18 @@
     "disap": "لهجة الكتابة: محبط",
     "profe": "الكتابة: مهني"
   },
+  "art_style": "نمط الفن: ",
+  "img_styles": {
+    "abstract": "مباشر",
+    "modern": "حديث",
+    "impressionist": "مطبوع",
+    "popart": "فن البوب",
+    "cubism": "الكوبيزم",
+    "surrealism": "الخيالية",
+    "contemporary": "المعاصر",
+    "cantasy": "الخيال",
+    "graffiti": "الغرافيتي"
+  },
   "prompt_text_1": " موضوعات المدونات على ",
   "prompt_text": " موضوعات المدونات على ",
   "of_text": "",

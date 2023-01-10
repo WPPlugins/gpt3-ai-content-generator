@@ -43,6 +43,18 @@
     "disap": "Írás hangulata: csalódott",
     "profe": "Írás hangulata: szakmai"
   },
+  "art_style": "Művészeti stílus: ",
+  "img_styles": {
+    "abstract": "Absztrakt",
+    "modern": "Modern",
+    "impressionist": "Impressionista",
+    "popart": "Pop Art",
+    "cubism": "Kubizmus",
+    "surrealism": "Szürrealizmus",
+    "contemporary": "Kontemporárium",
+    "cantasy": "Fantázia",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " blog témákat a következő témában: ",
   "prompt_text": " blog témákat a következő témában: ",
   "of_text": "",

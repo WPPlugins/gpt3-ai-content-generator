@@ -43,6 +43,18 @@
     "disap": "Tono di scrittura: deluso",
     "profe": "Tono di scrittura: professionale"
   },
+  "art_style": "Stile d'arte: ",
+  "img_styles": {
+    "abstract": "Abstracto",
+    "modern": "Modern",
+    "impressionist": "Impressionista",
+    "popart": "Pop Art",
+    "cubism": "Cubismo",
+    "surrealism": "Surrealismo",
+    "contemporary": "Contemporaneo",
+    "cantasy": "Fantasy",
+    "graffiti": "Graffiti"
+  },
   "prompt_text_1": " argomenti di blog su ",
   "prompt_text": " argomenti di blog su ",
   "of_text": "",

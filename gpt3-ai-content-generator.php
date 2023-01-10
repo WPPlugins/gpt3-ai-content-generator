@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       GPT3 AI Content Writer & Bulk Content Generator & Playground & ChatGPT
  * Description:       GPT-3 powered content generator for WordPress. Transform your Wordpress site with GPT3-AI Content Generator - generate top-quality articles, blog posts, and more with just one click.
- * Version:           1.4.37
+ * Version:           1.4.38
  * Author:            Senol Sahin
  * Author URI:        https://gptaipower.com
  * License:           GPL-2.0+
@@ -32,7 +32,7 @@ if ( !defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.37' );
+define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.38' );
 
 if ( function_exists( 'wpaicg_gacg_fs' ) ) {
     wpaicg_gacg_fs()->set_basename( false, __FILE__ );
@@ -95,8 +95,30 @@ if ( function_exists( 'wpaicg_gacg_fs' ) ) {
         Wp_Ai_Content_Generator_Deactivator::deactivate();
     }
     
+    function uninstall_wp_ai_content_generator()
+    {
+        global  $wpdb ;
+        $wpaicg_all_plugins = get_plugins();
+        $wpaicgPlugins = 0;
+        foreach ( $wpaicg_all_plugins as $key => $wpaicg_all_plugin ) {
+            if ( strpos( $key, 'gpt3-ai-content-generator' ) !== false ) {
+                $wpaicgPlugins++;
+            }
+        }
+        
+        if ( $wpaicgPlugins == 1 ) {
+            $wpaicgTable = $wpdb->prefix . 'wpaicg';
+            $wpdb->query( "TRUNCATE TABLE {$wpaicgTable}" );
+            $wpaicgTable2 = $wpdb->prefix . 'wpaicg_log';
+            $wpdb->query( "TRUNCATE TABLE {$wpaicgTable2}" );
+            $wpdb->query( "DROP TABLE IF EXISTS {$wpaicgTable}" );
+        }
+    
+    }
+    
     register_activation_hook( __FILE__, 'activate_wp_ai_content_generator' );
     register_deactivation_hook( __FILE__, 'deactivate_wp_ai_content_generator' );
+    register_uninstall_hook( __FILE__, 'uninstall_wp_ai_content_generator' );
     /**
      * The core plugin class that is used to define internationalization,
      * admin-specific hooks, and public-facing site hooks.

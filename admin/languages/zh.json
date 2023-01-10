@@ -43,6 +43,18 @@
     "disap": "写作氛围: 失望",
     "profe": "写作氛围: 专业"
   },
+  "art_style": "艺术风格：",
+  "img_styles": {
+    "abstract": "抽象",
+    "modern": "现代",
+    "impressionist": "印象派",
+    "popart": "流行艺术",
+    "cubism": "立体主义",
+    "surrealism": "超现实主义",
+    "contemporary": "当代",
+    "cantasy": "幻想",
+    "graffiti": "涂鸦"
+  },
   "prompt_text_1": " 关于 ",
   "prompt_text": " 关于 ",
   "piece_text": " 个博客创意",

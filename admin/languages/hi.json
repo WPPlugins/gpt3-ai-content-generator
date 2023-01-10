@@ -43,6 +43,18 @@
     "disap": "लेखन स्वर: निराशा",
     "profe": "लेखन स्वर: प्रोफेश"
   },
+  "art_style": "कला शैली: ",
+  "img_styles": {
+    "abstract": "सांकेतिक",
+    "modern": "आधुनिक",
+    "impressionist": "इम्प्रेशनिस्ट",
+    "popart": "पॉप आर्ट",
+    "cubism": "क्यूबिज़म",
+    "surrealism": "सरेलियाई",
+    "contemporary": "आधुनिक",
+    "cantasy": "फैंटसी",
+    "graffiti": "ग्रैफिटी"
+  },
   "prompt_text_1": " के बारे में ",
   "prompt_text": " के बारे में ",
   "prompt_last": " ब्लॉग विषय सूचीबद्ध करें.",

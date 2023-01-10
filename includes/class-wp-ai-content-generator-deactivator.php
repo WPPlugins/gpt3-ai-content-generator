@@ -29,23 +29,10 @@ class Wp_Ai_Content_Generator_Deactivator {
 	 *
 	 * @since    1.0.0
 	 */
-	 
+
 	public static function deactivate() {
-		self::truncateTable();
-	}
-	
-	public static function truncateTable()
-	{
-		global $wpdb;
-		
-		$wpaicgTable = $wpdb->prefix . 'wpaicg';
-		$wpdb->query( "TRUNCATE TABLE $wpaicgTable" );
-
-		$wpaicgTable2 = $wpdb->prefix . 'wpaicg_log';
-		$wpdb->query( "TRUNCATE TABLE $wpaicgTable2" );
-
-		$wpdb->query( "DROP TABLE IF EXISTS $wpaicgTable" );
 	}
 }
+
 
 
