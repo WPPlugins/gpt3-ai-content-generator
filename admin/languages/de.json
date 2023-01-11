@@ -55,6 +55,7 @@
     "cantasy": "Fantasie",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Schreiben Sie eine Meta-Beschreibung über: %s. Max: 155 Zeichen.",
   "prompt_text_1": " blog-Themen über ",
   "prompt_text": " blog-Themen über ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Schreibstil: %s",
   "keyword_text": ". Schlüsselwörter: %s.",
   "avoid_text": " Ausschließen folgende Schlüsselwörter: %s.",
-  "mycta": "Schreiben Sie eine Call to action über: %s  und erstellen Sie einen href-Tag-Link zu: %s."
+  "mycta": "Schreiben Sie eine Call to action über: %s  und erstellen Sie einen href-Tag-Link zu: %s.",
+  "woo_product_title": "Schreiben Sie einen SEO freundlichen Produkttitel in Deutsch: %s.",
+  "woo_product_short": "Zusammenfassen Sie dieses Produkt in 2 kurzen Sätzen in Deutsch: %s.",
+  "woo_product_description": "Schreiben Sie eine detaillierte Produktbeschreibung in Deutsch über: %s.",
+  "woo_product_tags": "Schlagen Sie Schlüsselwörter für dieses Produkt in Deutsch vor: %s in Deutsch."
 }

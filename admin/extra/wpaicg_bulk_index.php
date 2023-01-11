@@ -1,3 +1,9 @@
+<?php
+$wpaicg_all_categories = get_terms(array(
+    'taxonomy' => 'category',
+    'hide_empty' => false
+));
+?>
 <div id="wpaicg-bulk-generator">
     <div class="wpaicg-row">
         <div class="wpaicg-col">
@@ -12,7 +18,8 @@
                 <div class="wpaicg-bulk-item">
                     <label class="wpaicg-label">&nbsp;</label>
                     <div class="wpaicg-bulk-title"><strong>Title</strong></div>
-                    <div class="ml-5" style="margin-left: 7px;">Schedule</div>
+                    <div class="ml-5" style="margin-left: 7px;width: 179px;">Schedule</div>
+                    <div class="ml-5" style="margin-left: 7px;">Category</div>
                 </div>
                 <?php
                 for ($i = 0;$i < $wpaicg_number_title; $i++){
@@ -22,6 +29,16 @@
                         <input<?php echo empty($wpaicg_cron_added) ? ' disabled':''?>  type="text" class="regular-text wpaicg_bulk_title" name="wpaicg_titles[<?php echo $i;?>]">
                         <div class="wpaicg-bulk-schedule ml-5">
                             <input<?php echo $this->wpaicg_is_pro() && !empty($wpaicg_cron_added) ? '' :' disabled placeholder="Available in Pro"'?><?php echo $this->wpaicg_is_pro() ? '' :' placeholder="Available in Pro"'?> type="text" class="wpaicg-item-schedule" name="wpaicg_schedules[<?php echo $i;?>]">
+                        </div>
+                        <div class="ml-5" style="margin-left: 7px;">
+                            <select<?php echo empty($wpaicg_cron_added) ? ' disabled':''?> name="wpaicg_category[<?php echo $i;?>]">
+                                <option value="">Category</option>
+                                <?php
+                                foreach($wpaicg_all_categories as $wpaicg_all_category){
+                                    echo '<option value="'.esc_html($wpaicg_all_category->term_id).'">'.esc_html($wpaicg_all_category->name).'</option>';
+                                }
+                                ?>
+                            </select>
                         </div>
                     </div>
                     <?php

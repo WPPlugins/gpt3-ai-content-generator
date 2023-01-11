@@ -55,6 +55,7 @@
     "cantasy": "Fantasy",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Schrijf een meta beschrijving over: %s. Max: 155 tekens.",
   "prompt_text_1": " blogonderwerpen over ",
   "prompt_text": " blogonderwerpen over ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Schrijfstijl: %s",
   "keyword_text": ". Trefwoorden: %s.",
   "avoid_text": " Sluit de volgende trefwoorden uit: %s.",
-  "mycta": "Schrijf een call to action over: %s en maak een href tag link naar: %s."
+  "mycta": "Schrijf een call to action over: %s en maak een href tag link naar: %s.",
+  "woo_product_title": "Schrijf een SEO vriendelijke product titel in het Nederlands: %s.",
+  "woo_product_short": "Schrijf een korte samenvatting van dit product in het Nederlands: %s.",
+  "woo_product_description": "Schrijf een gedetailleerde product beschrijving in het Nederlands over: %s.",
+  "woo_product_tags": "Suggesteer keywords voor dit product in het Nederlands: %s."
 }

@@ -55,6 +55,7 @@
     "cantasy": "幻想",
     "graffiti": "涂鸦"
   },
+  "meta_desc_prompt": "写一篇关于: %s 的元描述。最大: 155 个字符。",
   "prompt_text_1": " 关于 ",
   "prompt_text": " 关于 ",
   "piece_text": " 个博客创意",
@@ -70,5 +71,9 @@
   "style_text": "写作风格: %s",
   "keyword_text": ". 关键字: %s.",
   "avoid_text": " 排除以下关键字：%s.",
-  "mycta": "写一个关于 %s 的号召性用语并创建一个 <a href> html 标签链接到： %s."
+  "mycta": "写一个关于 %s 的号召性用语并创建一个 <a href> html 标签链接到： %s.",
+  "woo_product_title":  "在英文中写一个SEO友好的产品标题: %s.",
+  "woo_product_short": "在英文中简要描述这个产品: %s.",
+  "woo_product_description": "在英文中写一个关于这个产品的详细描述: %s.",
+  "woo_product_tags": "在英文中为这个产品提出关键词: %s."
 }

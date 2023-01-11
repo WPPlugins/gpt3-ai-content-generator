@@ -1,4 +1,5 @@
 <?php
+
 $wpaicg_max_execution = ini_get('max_execution_time');
 if($wpaicg_max_execution < 1000){
     ?>
@@ -98,3 +99,4 @@ Free users can only generate 5 pieces of content at a time. Please <a href="<?ph
 <?php
 endif;
 ?>
+

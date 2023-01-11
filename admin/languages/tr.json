@@ -55,6 +55,7 @@
     "cantasy": "Fantastik",
     "graffiti": "Grafiti"
   },
+  "meta_desc_prompt": "Bir meta açıklaması yaz: %s. Max: 155 karakter.",
   "prompt_text_1": " hakkında ",
   "prompt_text": " hakkında ",
   "prompt_last": " blog başlığı listele.",
@@ -70,5 +71,9 @@
   "style_text": "Yazı stili: %s",
   "keyword_text": ". Anahtar kelimeler: %s.",
   "avoid_text": " Bu anahtar kelimeleri kullanma: %s.",
-  "mycta": "%s hakkında bir çağrıyı harekete geçir ve bir href etiketi bağlantısı oluştur %s."
+  "mycta": "%s hakkında bir çağrıyı harekete geçir ve bir href etiketi bağlantısı oluştur %s.",
+  "woo_product_title": "Bu ürün için SEO dostu Türkçe bir ürün başlığı yaz: %s.",
+  "woo_product_short": "Bu ürünü Türkçe 2 kısa cümle ile özetle: %s.",
+  "woo_product_description": "Bu ürün hakkında Türkçe ayrıntılı bir ürün açıklaması yaz: %s.",
+  "woo_product_tags": "Bu ürün için Türkçe anahtar kelimeler öner: %s."
 }

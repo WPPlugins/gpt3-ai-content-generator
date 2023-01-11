@@ -16,6 +16,7 @@ if($wpaicg_bulks && is_array($wpaicg_bulks)):
             <tr>
                 <th>Title</th>
                 <th>Status</th>
+                <th>Category</th>
                 <th>Duration</th>
                 <th>Token</th>
                 <th>Words Count</th>
@@ -66,6 +67,7 @@ if($wpaicg_bulks && is_array($wpaicg_bulks)):
                     }
                     ?>
                 </td>
+                <td><?php echo $wpaicg_bulk->menu_order && $wpaicg_bulk->menu_order > 0 ? get_term($wpaicg_bulk->menu_order)->name : '--'?></td>
                 <td class="wpaicg-bulk-item-duration"><?php echo !empty($wpaicg_generator_run) ? esc_html($this->wpaicg_seconds_to_time((int)$wpaicg_generator_run)): ''?></td>
                 <td class="wpaicg-bulk-item-token"><?php echo esc_html($wpaicg_generator_token)?></td>
                 <td class="wpaicg-bulk-item-word"><?php echo esc_html($wpaicg_generator_length)?></td>

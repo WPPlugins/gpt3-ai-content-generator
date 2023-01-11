@@ -1,10 +1,10 @@
-=== GPT3 AI Content Writer & Bulk Content Generator & Playground & ChatGPT ===
+=== GPT3 AI Content Writer & Bulk Content Generator & ChatGPT & WooCommerce Product Writer===
 Contributors: senols
-Tags: ai, openai, gpt3, content generator, ai writer, chatgpt, gpt, playground
+Tags: gpt, chatgpt, gpt3, ai writer, openai, ai, content generator, product writer, dall-e, image generator
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.38
+Stable tag: 1.4.39
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -20,13 +20,15 @@ The GPT3 AI Content Writer & Generator is a powerful and versatile plugin that a
 
 Using state-of-the-art natural language processing technology, the GPT3 AI Content Writer & Generator is able to understand and interpret user input, allowing it to generate content that is relevant and on-topic. Whether you're looking to generate blog posts, product descriptions, or any other type of content, this plugin has you covered.
 
+https://www.youtube.com/watch?v=lmT_ctVA8iI
+
 In addition to its language capabilities, the GPT3 AI Content Writer & Generator also integrates with Dall-E, a state-of-the-art image generation system that allows you to add compelling visuals to your content. This feature makes it easy to create engaging and visually appealing content that will grab your readers' attention and keep them coming back for more.
 
 Overall, the GPT3 AI Content Writer & Generator is a valuable tool for anyone looking to generate high-quality content for their Wordpress site. With its support for multiple languages and ability to add images, this plugin makes it easy to create engaging and interesting content that will keep your readers coming back for more.
 
 You can also embed ChatGPT into your website with a shortcode.
 
-https://www.youtube.com/watch?v=lmT_ctVA8iI
+You can generate product title, description and short description for your WooCommerce products.
 
 == Benchmark Results ==
 
@@ -60,6 +62,7 @@ https://www.youtube.com/watch?v=lmT_ctVA8iI
 * Embed GPT chatGPT in front-end.
 * Featured image.
 * Art Styles.
+* WooCommerce Integration: You can optimize your product title, description and short description with our plugin.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -138,6 +141,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.39 =
+* More improvements!
 
 = 1.4.38 =
 * Fixes and improvements.

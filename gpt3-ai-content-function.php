@@ -21,7 +21,7 @@ if(!class_exists('WPAICG_Functions')) {
         public static function wpaicg_load_db_vaule($wpaicg_preview_title)
         {
             global  $wpdb ;
-            $wpaicg_result = array('tokens' => 0, 'length' => 0, 'error' => '', 'content' => '','img' => '');
+            $wpaicg_result = array('tokens' => 0, 'length' => 0, 'error' => '', 'content' => '','img' => '','description' => '');
             $wpaicgTable = $wpdb->prefix . 'wpaicg';
             $sql = sprintf( 'SELECT * FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
             $column = $wpdb->get_row( $sql );
@@ -232,34 +232,40 @@ if(!class_exists('WPAICG_Functions')) {
                     'best_of'           => $best_of,
                 ] );
                 $complete = json_decode( $complete );
-                $wpaicg_result['tokens'] += $complete->usage->total_tokens;
-                $wpaicg_result['length'] += self::wpaicg_count_words($complete->choices[0]->text);
-                $complete = $complete->choices[0]->text;
-                // trim the text
-                $complete = trim( $complete );
-                $value = str_replace( '\\/', '', $value );
-                $value = str_replace( '\\', '', $value );
-                // trim value
-                $value = trim( $value );
-                // we will add h tag if the user wants to
-
-                if ( $wpai_heading_tag == "h1" ) {
-                    $result = "<h1>" . $value . "</h1>" . $complete;
-                } elseif ( $wpai_heading_tag == "h2" ) {
-                    $result = "<h2>" . $value . "</h2>" . $complete;
-                } elseif ( $wpai_heading_tag == "h3" ) {
-                    $result = "<h3>" . $value . "</h3>" . $complete;
-                } elseif ( $wpai_heading_tag == "h4" ) {
-                    $result = "<h4>" . $value . "</h4>" . $complete;
-                } elseif ( $wpai_heading_tag == "h5" ) {
-                    $result = "<h5>" . $value . "</h5>" . $complete;
-                } elseif ( $wpai_heading_tag == "h6" ) {
-                    $result = "<h6>" . $value . "</h6>" . $complete;
-                } else {
-                    $result = "<h2>" . $value . "</h2>" . $complete;
+                if ( isset( $complete->error ) ) {
+                    $wpaicg_result['error'] = trim($complete->error->message);
+                    return $wpaicg_result;
                 }
+                else {
+                    $wpaicg_result['tokens'] += $complete->usage->total_tokens;
+                    $wpaicg_result['length'] += self::wpaicg_count_words($complete->choices[0]->text);
+                    $complete = $complete->choices[0]->text;
+                    // trim the text
+                    $complete = trim($complete);
+                    $value = str_replace('\\/', '', $value);
+                    $value = str_replace('\\', '', $value);
+                    // trim value
+                    $value = trim($value);
+                    // we will add h tag if the user wants to
 
-                $allresults = $allresults . $result;
+                    if ($wpai_heading_tag == "h1") {
+                        $result = "<h1>" . $value . "</h1>" . $complete;
+                    } elseif ($wpai_heading_tag == "h2") {
+                        $result = "<h2>" . $value . "</h2>" . $complete;
+                    } elseif ($wpai_heading_tag == "h3") {
+                        $result = "<h3>" . $value . "</h3>" . $complete;
+                    } elseif ($wpai_heading_tag == "h4") {
+                        $result = "<h4>" . $value . "</h4>" . $complete;
+                    } elseif ($wpai_heading_tag == "h5") {
+                        $result = "<h5>" . $value . "</h5>" . $complete;
+                    } elseif ($wpai_heading_tag == "h6") {
+                        $result = "<h6>" . $value . "</h6>" . $complete;
+                    } else {
+                        $result = "<h2>" . $value . "</h2>" . $complete;
+                    }
+
+                    $allresults = $allresults . $result;
+                }
             }
             //if myintro is not empty,calls the openai api
 
@@ -478,9 +484,31 @@ if(!class_exists('WPAICG_Functions')) {
                 }
 
             }
+            // Generate Meta description
+            $_wpaicg_seo_meta_desc = get_option('_wpaicg_seo_meta_desc',false);
+            if($_wpaicg_seo_meta_desc) {
+                $meta_desc_prompt = isset($wpai_languages['meta_desc_prompt']) && !empty($wpai_languages['meta_desc_prompt']) ? sprintf($wpai_languages['meta_desc_prompt'], $wpai_preview_title) : 'Write a meta description about: ' . $wpai_preview_title.'. Max: 155 characters.';
+                $completeseo = $open_ai->completion([
+                    'model' => 'text-davinci-003',
+                    'prompt' => $meta_desc_prompt,
+                    'temperature' => $temperature,
+                    'max_tokens' => $max_tokens,
+                    'frequency_penalty' => $frequency_penalty,
+                    'presence_penalty' => $presence_penalty,
+                    'top_p' => $top_p,
+                    'best_of' => $best_of,
+                ]);
+                $completeseo = json_decode($completeseo);
+                if (isset($completeseo->error)) {
+                    $completeseo = $completeseo->error->message;
+                    $wpaicg_result['error'] = esc_html($completeseo);
+                } else {
+                    $completeseo = $completeseo->choices[0]->text;
+                    $wpaicg_result['description'] = trim( $completeseo );
+                }
+            }
 
             // if add image is checked then we should send api request to get image
-
             if ( $wpai_add_img == "1" ) {
                 $_wpaicg_image_style = get_option('_wpaicg_image_style','');
                 if(!empty($_wpaicg_image_style)){

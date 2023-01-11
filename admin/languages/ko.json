@@ -55,6 +55,7 @@
     "cantasy": "판타지",
     "graffiti": "그래피티"
   },
+  "meta_desc_prompt": "에 대한 메타 설명 작성: %s. 최대: 155 문자.",
   "prompt_text_1": " 다음과 관련된 ",
   "prompt_text": " 다음과 관련된 ",
   "prompt_last": "가지 블로그 아이디어: ",
@@ -70,5 +71,9 @@
   "style_text": "작성 스타일: [STYLE]",
   "keyword_text": ". 키워드: [KEYWORDS].",
   "avoid_text": " 다음 키워드를 제외하십시오: %s.",
-  "mycta": "%s 에 대한 호출 행동을 작성하고 href 태그 링크를 만듭니다. %s."
+  "mycta": "%s 에 대한 호출 행동을 작성하고 href 태그 링크를 만듭니다. %s.",
+  "woo_product_title" : "영어로 SEO 친화적인 제품 제목을 작성하십시오: %s.",
+  "woo_product_short" : "이 제품에 대해 2 개의 짧은 문장으로 요약하십시오: %s.",
+  "woo_product_description" : "이 제품에 대한 자세한 제품 설명을 영어로 작성하십시오: %s.",
+  "woo_product_tags" : "이 제품에 대한 키워드를 영어로 제안하십시오: %s."
 }

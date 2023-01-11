@@ -55,6 +55,7 @@
     "cantasy": "ファンタジー",
     "graffiti": "グラフィティ"
   },
+  "meta_desc_prompt": "についてのメタ記述を書きます。 %s. 最大: 155 文字.",
   "prompt_text_1": " に関するブログのアイデアを ",
   "prompt_text": " に関するブログのアイデアを ",
   "prompt_last": " つ挙げてください",
@@ -70,5 +71,9 @@
   "style_text": "書き方: %s",
   "keyword_text": ". キーワード: %s.",
   "avoid_text": " 次のキーワードを除外します。 %s.",
-  "mycta": "%s についてのコール・トゥ・アクションを書き、hrefタグリンクを作成します。 %s."
+  "mycta": "%s についてのコール・トゥ・アクションを書き、hrefタグリンクを作成します。 %s.",
+  "woo_product_title" : "この商品のタイトルを日本語で書いてください: %s.",
+  "woo_product_short" : "この商品の簡単な説明を日本語で書いてください: %s.",
+  "woo_product_description" : "この商品の詳細な説明を日本語で書いてください: %s.",
+  "woo_product_tags" : "この商品のキーワードを日本語で書いてください: %s."
 }

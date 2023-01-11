@@ -55,6 +55,7 @@
     "cantasy": "Fantasy",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Scrieți o descriere meta despre: %s. Max: 155 caractere.",
   "prompt_text_1": " subiecte de blog despre ",
   "prompt_text": " subiecte de blog despre ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Stilul de scriere: %s",
   "keyword_text": ". Cuvinte cheie: %s.",
   "avoid_text": " Evitați cuvintele: %s.",
-  "mycta": "Scrieți un îndemn despre %s și creați o etichetă html <a href> link către %s."
+  "mycta": "Scrieți un îndemn despre %s și creați o etichetă html <a href> link către %s.",
+  "woo_product_title": "Scrie un titlu SEO prietenos pentru produs in limba romana: %s.",
+  "woo_product_short": "Sumarizeaza acest produs in 2 propozitii scurte in limba romana: %s.",
+  "woo_product_description": "Scrie o descriere detaliata a produsului in limba romana despre: %s.",
+  "woo_product_tags": "Sugereaza cuvinte cheie pentru acest produs in limba romana: %s."
 }

@@ -33,11 +33,6 @@
             include __DIR__.'/wpaicg_meta_form.php';
             ?>
         </form>
-        <div class="wpcgai_lds-ellipsis" style="display: none;">
-            <div class="wpaicg-generating-title">Generating content..</div>
-            <div class="wpaicg-generating-process"></div>
-            <div class="wpaicg-timer"></div>
-        </div>
 
         <!-- Modal -->
         <div class="modal fade" id="myModal" role="dialog" data-backdrop="static" data-keyboard="false">

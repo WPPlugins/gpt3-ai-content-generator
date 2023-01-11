@@ -55,6 +55,7 @@
     "cantasy": "Fantasi",
     "graffiti": "Grafiti"
   },
+  "meta_desc_prompt": "Tulis deskripsi meta tentang: %s. Max: 155 karakter.",
   "prompt_text_1": " topik blog tentang ",
   "prompt_text": " topik blog tentang ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Gaya penulisan: %s",
   "keyword_text": ". Kata kunci: %s.",
   "avoid_text": " Hindari kata kunci berikut: %s.",
-  "mycta": "Tulis panggilan tindakan tentang %s dan buat tautan tag href ke: %s."
+  "mycta": "Tulis panggilan tindakan tentang %s dan buat tautan tag href ke: %s.",
+  "woo_product_title": "Tulis judul produk SEO friendly dalam Bahasa Indonesia: %s.",
+  "woo_product_short": "Ringkas produk ini dalam 2 kalimat pendek dalam Bahasa Indonesia: %s.",
+  "woo_product_description": "Tulis deskripsi produk rinci dalam Bahasa Indonesia tentang: %s.",
+  "woo_product_tags": "Sarankan kata kunci untuk produk ini dalam Bahasa Indonesia: %s."
 }

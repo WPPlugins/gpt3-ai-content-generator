@@ -55,6 +55,7 @@
     "cantasy": "Fantázia",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Írjon meta leírást: %s. Max: 155 karakter.",
   "prompt_text_1": " blog témákat a következő témában: ",
   "prompt_text": " blog témákat a következő témában: ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Írásmód: %s",
   "keyword_text": ". Kulcsszavak: %s.",
   "avoid_text": " Kerülje a következő szavakat: %s.",
-  "mycta": "Írjon cselekvésre ösztönzést a %s-rol, témában, és hozzon létre egy <a href> html címke hivatkozást: %s."
+  "mycta": "Írjon cselekvésre ösztönzést a %s-rol, témában, és hozzon létre egy <a href> html címke hivatkozást: %s.",
+  "woo_product_title": "Írj egy SEO barát termék címet magyarul: %s.",
+  "woo_product_short": "Összefoglalj egy rövid mondatban magyarul: %s.",
+  "woo_product_description": "Írj egy részletes termék leírást magyarul: %s.",
+  "woo_product_tags": "Javasolj kulcsszavakat magyarul: %s."
 }

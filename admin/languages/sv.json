@@ -55,6 +55,7 @@
     "cantasy": "Fantasy",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Skriv en meta beskrivning om: %s. Max: 155 tecken.",
   "prompt_text_1": " bloggämnen om ",
   "prompt_text": " bloggämnen om ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Skrivstil: %s",
   "keyword_text": ". Nyckelord: %s.",
   "avoid_text": " Undvik ord: %s.",
-  "mycta": "Skriv ett åtgärdsförslag om %s och skapa en href tag-länk till: %s."
+  "mycta": "Skriv ett åtgärdsförslag om %s och skapa en href tag-länk till: %s.",
+  "woo_product_title": "Skriv en SEO-vänlig produkttitel på svenska: %s.",
+  "woo_product_short": "Summera denna produkt på två korta meningar på svenska: %s.",
+  "woo_product_description": "Skriv en detaljerad produktbeskrivning på svenska om: %s.",
+  "woo_product_tags": "Föreslå nyckelord för denna produkt på svenska: %s."
 }

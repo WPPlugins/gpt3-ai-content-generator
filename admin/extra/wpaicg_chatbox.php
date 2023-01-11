@@ -12,7 +12,7 @@ $wpaicg_welcome_message = !empty($wpaicg_welcome_message) ? $wpaicg_welcome_mess
 ?>
 <style>
     #wpaicg-chatbox{
-        width: 600px;
+        width: 100%;
         border-top-left-radius: 5px;
         border-top-right-radius: 5px;
         overflow: hidden;

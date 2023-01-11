@@ -55,6 +55,7 @@
     "cantasy": "Fantasy",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Napište meta popis pro: %s. Max: 155 znaků.",
   "prompt_text_1": " blog témata o ",
   "prompt_text": " blog témata o ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Styl psaní: %s",
   "keyword_text": ". Klíčová slova: %s.",
   "avoid_text": " Vyhněte se slovům: %s.",
-  "mycta": "Napi hovor k akci o %s a vytvořte href tag link na: %s."
+  "mycta": "Napi hovor k akci o %s a vytvořte href tag link na: %s.",
+  "woo_product_title": "Napište SEO přátelský název produktu v češtině: %s.",
+  "woo_product_short": "Shrňte tento produkt do 2 krátkých vět v češtině: %s.",
+  "woo_product_description": "Napište podrobný popis produktu v češtině o: %s.",
+  "woo_product_tags": "Navrhněte klíčová slova pro tento produkt v češtině: %s."
 }

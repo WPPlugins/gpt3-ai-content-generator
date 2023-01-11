@@ -55,6 +55,7 @@
     "cantasy": "Fantaisie",
     "graffiti": "Graffiti"
   },
+  "meta_desc_prompt": "Écrivez une description méta sur: %s. Max: 155 caractères.",
   "prompt_text_1": " sujets de blog sur ",
   "prompt_text": " sujets de blog sur ",
   "of_text": "",
@@ -69,5 +70,9 @@
   "style_text": "Style d'écriture: %s",
   "keyword_text": ". Mots clés: %s.",
   "avoid_text": " Exclure les mots-clés suivants: %s.",
-  "mycta": "Écrivez un appel à l'action sur: %s et créez un lien href tag vers %s."
+  "mycta": "Écrivez un appel à l'action sur: %s et créez un lien href tag vers %s.",
+  "woo_product_title": "Écrivez un titre de produit SEO amical en français: %s.",
+  "woo_product_short": "Résumer ce produit en 2 phrases courtes en français: %s.",
+  "woo_product_description": "Écrivez une description détaillée du produit en français sur: %s.",
+  "woo_product_tags": "Suggérer des mots-clés pour ce produit en français: %s en français."
 }
