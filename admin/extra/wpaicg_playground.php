@@ -84,11 +84,18 @@ global $wpdb;
                         }
                     }
                     else{
-                        if(basicEditor){
-                            $('#wpaicg_generator_result').val(currentContent+JSON.parse(e.data).choices[0].text);
+                        var result = JSON.parse(e.data);
+                        if(result.error !== undefined){
+                            var content_generated = result.error.message;
                         }
                         else{
-                            editor.setContent(currentContent+JSON.parse(e.data).choices[0].text);
+                            var content_generated = result.choices[0].text;
+                        }
+                        if(basicEditor){
+                            $('#wpaicg_generator_result').val(currentContent+content_generated);
+                        }
+                        else{
+                            editor.setContent(currentContent+content_generated);
                         }
                     }
                     if(count_line === wpaicg_limitLines){

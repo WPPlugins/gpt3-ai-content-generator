@@ -106,18 +106,30 @@ class Wp_Ai_Content_Generator_Admin
         global  $wpdb ;
         ini_set( 'max_execution_time', 1000 );
         set_time_limit( 0 );
-        $wpaicgTable = $wpdb->prefix . 'wpaicg';
-        $sql = sprintf( 'SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`,  `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
-        $column = $wpdb->get_row( $sql, ARRAY_A );
-        $apikey = $column['api_key'];
-        $temperature = floatval( $column['temperature'] );
-        $max_tokens = intval( $column['max_tokens'] );
-        $top_p = floatval( $column['top_p'] );
-        $best_of = intval( $column['best_of'] );
-        $frequency_penalty = floatval( $column['frequency_penalty'] );
-        $presence_penalty = floatval( $column['presence_penalty'] );
-        $img_size = $column['img_size'];
-        $open_ai = new OpenAi( $apikey );
+        $wpaicg_result = array(
+            'status'      => 'error',
+            'msg'         => 'Something went wrong',
+            'data'        => '',
+            'content'     => '',
+            'next_step'   => 'content',
+            'img'         => '',
+            'description' => '',
+        );
+        $open_ai = \WPAICG\WPAICG_OpenAI::get_instance()->openai();
+        
+        if ( !$open_ai ) {
+            $wpaicg_result['msg'] = 'Missing API Setting';
+            wp_send_json( $wpaicg_result );
+            exit;
+        }
+        
+        $temperature = floatval( $open_ai->temperature );
+        $max_tokens = intval( $open_ai->max_tokens );
+        $top_p = floatval( $open_ai->top_p );
+        $best_of = intval( $open_ai->best_of );
+        $frequency_penalty = floatval( $open_ai->frequency_penalty );
+        $presence_penalty = floatval( $open_ai->presence_penalty );
+        $img_size = $open_ai->img_size;
         $wpai_preview_title = sanitize_text_field( $_REQUEST["wpai_preview_title"] );
         $wpai_number_of_heading = sanitize_text_field( $_REQUEST["wpai_number_of_heading"] );
         $wpai_add_img = intval( $_REQUEST["wpai_add_img"] );
@@ -147,15 +159,6 @@ class Wp_Ai_Content_Generator_Admin
          * Multi Thread Ajax Request
          * */
         $wpaicg_step = ( isset( $_REQUEST['step'] ) && !empty($_REQUEST['step']) ? sanitize_text_field( $_REQUEST['step'] ) : 'heading' );
-        $wpaicg_result = array(
-            'status'      => 'error',
-            'msg'         => 'Something went wrong',
-            'data'        => '',
-            'content'     => '',
-            'next_step'   => 'content',
-            'img'         => '',
-            'description' => '',
-        );
         // if language is not set, set it to english
         if ( empty($wpai_language) ) {
             $wpai_language = "en";
@@ -280,6 +283,7 @@ class Wp_Ai_Content_Generator_Admin
         $is_generate_continue = intval( $_REQUEST["is_generate_continue"] );
         $hfHeadings = sanitize_text_field( $_REQUEST["hfHeadings"] );
         $hfHeadings2 = explode( ",", $hfHeadings );
+        $wpaicg_ai_model = get_option( 'wpaicg_ai_model', 'text-davinci-003' );
         /*Generate Heading*/
         if ( $wpaicg_step == 'heading' ) {
             
@@ -290,7 +294,7 @@ class Wp_Ai_Content_Generator_Admin
                 $wpaicg_result['status'] = 'success';
             } else {
                 $complete = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $myprompt,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -338,7 +342,7 @@ class Wp_Ai_Content_Generator_Admin
                     $withstyle = $value . '. ' . $style_text . ', ' . $tone_text . ', ' . $avoid_text . '.';
                 }
                 $complete = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $withstyle,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -390,7 +394,7 @@ class Wp_Ai_Content_Generator_Admin
             
             if ( $wpai_add_intro == "1" ) {
                 $completeintro = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $myintro,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -436,7 +440,7 @@ class Wp_Ai_Content_Generator_Admin
             
             if ( $wpai_add_faq == "1" ) {
                 $completefaq = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $faq_text,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -482,7 +486,7 @@ class Wp_Ai_Content_Generator_Admin
             
             if ( $wpai_add_conclusion == "1" ) {
                 $completeconclusion = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $myconclusion,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -525,7 +529,7 @@ class Wp_Ai_Content_Generator_Admin
             
             if ( $wpai_add_tagline == "1" ) {
                 $completetagline = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $mytagline,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -582,7 +586,7 @@ class Wp_Ai_Content_Generator_Admin
             if ( $wpaicg_seo_meta_desc ) {
                 $meta_desc_prompt = ( isset( $wpai_languages['meta_desc_prompt'] ) && !empty($wpai_languages['meta_desc_prompt']) ? sprintf( $wpai_languages['meta_desc_prompt'], $wpai_preview_title ) : 'Write a meta description about: ' . $wpai_preview_title . '. Max: 155 characters' );
                 $completeseo = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $meta_desc_prompt,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -645,7 +649,7 @@ class Wp_Ai_Content_Generator_Admin
             
             if ( $wpai_target_url_cta != "" ) {
                 $completecta = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $mycta,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -742,6 +746,33 @@ class Wp_Ai_Content_Generator_Admin
 
         <script type="text/javascript">
             jQuery(document).ready(function($) {
+                $('.wpaicg_sync_finetune').click(function (){
+                    var btn = $(this);
+                    $.ajax({
+                        url: '<?php 
+        echo  admin_url( 'admin-ajax.php' ) ;
+        ?>',
+                        data: {action: 'wpaicg_fetch_finetunes'},
+                        dataType: 'JSON',
+                        type: 'POST',
+                        beforeSend: function (){
+                            btn.html('Loading..');
+                        },
+                        success: function (res){
+                            btn.html("Sync");
+                            if(res.status === 'success'){
+                                window.location.reload();
+                            }
+                            else{
+                                alert(res.msg);
+                            }
+                        },
+                        error: function (){
+                            btn.html("Sync");
+                            alert('Something went wrong');
+                        }
+                    })
+                })
                 $('#wpaicg-meta-description').on('keyup', function (){
                     if($(this).val() === ''){
                         $('#wpaicg-seo-tab-item').removeClass('wpaicg-has-seo');
@@ -1345,6 +1376,43 @@ class Wp_Ai_Content_Generator_Admin
             
             // if api_key is empty then give error
             
+            if ( isset( $_POST['wpaicg_chat_temperature'] ) && (!is_numeric( $_POST['wpaicg_chat_temperature'] ) || floatval( $_POST['wpaicg_chat_temperature'] ) < 0 || floatval( $_POST['wpaicg_chat_temperature'] ) > 1) ) {
+                $errors = 'Please enter a valid temperature value between 0 and 1.';
+                $flag = false;
+            }
+            
+            
+            if ( isset( $_POST['wpaicg_chat_max_tokens'] ) && (!is_numeric( $_POST['wpaicg_chat_max_tokens'] ) || floatval( $_POST['wpaicg_chat_max_tokens'] ) < 64 || floatval( $_POST['wpaicg_chat_max_tokens'] ) > 1400) ) {
+                $errors = 'Please enter a valid max token value between 64 and 1400.';
+                $flag = false;
+            }
+            
+            
+            if ( isset( $_POST['wpaicg_chat_top_p'] ) && (!is_numeric( $_POST['wpaicg_chat_top_p'] ) || floatval( $_POST['wpaicg_chat_top_p'] ) < 0 || floatval( $_POST['wpaicg_chat_top_p'] ) > 1) ) {
+                $errors = 'Please enter a valid top p value between 0 and 1.';
+                $flag = false;
+            }
+            
+            
+            if ( isset( $_POST['wpaicg_chat_best_of'] ) && (!is_numeric( $_POST['wpaicg_chat_best_of'] ) || floatval( $_POST['wpaicg_chat_best_of'] ) < 1 || floatval( $_POST['wpaicg_chat_best_of'] ) > 20) ) {
+                $errors = 'Please enter a valid best of value between 1 and 20.';
+                $flag = false;
+            }
+            
+            
+            if ( isset( $_POST['wpaicg_chat_frequency_penalty'] ) && (!is_numeric( $_POST['wpaicg_chat_frequency_penalty'] ) || floatval( $_POST['wpaicg_chat_frequency_penalty'] ) < 0 || floatval( $_POST['wpaicg_chat_frequency_penalty'] ) > 2) ) {
+                $errors = 'Please enter a valid frequency penalty value between 0 and 2.';
+                $flag = false;
+            }
+            
+            
+            if ( isset( $_POST['wpaicg_chat_presence_penalty'] ) && (!is_numeric( $_POST['wpaicg_chat_presence_penalty'] ) || floatval( $_POST['wpaicg_chat_presence_penalty'] ) < 0 || floatval( $_POST['wpaicg_chat_presence_penalty'] ) > 2) ) {
+                $errors = 'Please enter a valid presence penalty value between 0 and 2.';
+                $flag = false;
+            }
+            
+            // if api_key is empty then give error
+            
             if ( empty($api_key) ) {
                 $errors = 'Please enter a valid API key.';
                 $flag = false;
@@ -1489,6 +1557,69 @@ class Wp_Ai_Content_Generator_Admin
                     delete_option( 'wpaicg_woo_generate_tags' );
                 }
                 
+                
+                if ( isset( $_POST['wpaicg_ai_model'] ) ) {
+                    update_option( 'wpaicg_chat_model', sanitize_text_field( $_POST['wpaicg_chat_model'] ) );
+                } else {
+                    update_option( 'wpaicg_chat_model', 'text-davinci-003' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_ai_model'] ) ) {
+                    update_option( 'wpaicg_ai_model', sanitize_text_field( $_POST['wpaicg_ai_model'] ) );
+                } else {
+                    update_option( 'wpaicg_ai_model', 'text-davinci-003' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_chat_temperature'] ) ) {
+                    update_option( 'wpaicg_chat_temperature', sanitize_text_field( $_POST['wpaicg_chat_temperature'] ) );
+                } else {
+                    delete_option( 'wpaicg_chat_temperature' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_chat_max_tokens'] ) ) {
+                    update_option( 'wpaicg_chat_max_tokens', sanitize_text_field( $_POST['wpaicg_chat_max_tokens'] ) );
+                } else {
+                    delete_option( 'wpaicg_chat_max_tokens' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_chat_top_p'] ) ) {
+                    update_option( 'wpaicg_chat_top_p', sanitize_text_field( $_POST['wpaicg_chat_top_p'] ) );
+                } else {
+                    delete_option( 'wpaicg_chat_top_p' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_chat_best_of'] ) ) {
+                    update_option( 'wpaicg_chat_best_of', sanitize_text_field( $_POST['wpaicg_chat_best_of'] ) );
+                } else {
+                    delete_option( 'wpaicg_chat_best_of' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_chat_frequency_penalty'] ) ) {
+                    update_option( 'wpaicg_chat_frequency_penalty', sanitize_text_field( $_POST['wpaicg_chat_frequency_penalty'] ) );
+                } else {
+                    delete_option( 'wpaicg_chat_frequency_penalty' );
+                }
+                
+                
+                if ( isset( $_POST['wpaicg_chat_presence_penalty'] ) ) {
+                    update_option( 'wpaicg_chat_presence_penalty', sanitize_text_field( $_POST['wpaicg_chat_presence_penalty'] ) );
+                } else {
+                    delete_option( 'wpaicg_chat_presence_penalty' );
+                }
+                
+                
+                if ( isset( $_POST['_wpaicg_seo_meta_tag'] ) ) {
+                    update_option( '_wpaicg_seo_meta_tag', sanitize_text_field( $_POST['_wpaicg_seo_meta_tag'] ) );
+                } else {
+                    delete_option( '_wpaicg_seo_meta_tag' );
+                }
+                
                 $message = "Records successfully updated!";
             }
         
@@ -1518,6 +1649,13 @@ class Wp_Ai_Content_Generator_Admin
             echo  "<h4 id='setting_message' style='color: red;'>" . esc_html( $errors ) . "</h4>" ;
         }
         
+        $wpaicg_custom_models = get_option( 'wpaicg_custom_models', array() );
+        $wpaicg_custom_models = array_merge( array(
+            'text-davinci-003',
+            'text-curie-001',
+            'text-babbage-001',
+            'text-ada-001'
+        ), $wpaicg_custom_models );
         ?>
         <script type="text/javascript">
             jQuery(document).ready(function()
@@ -1551,6 +1689,21 @@ class Wp_Ai_Content_Generator_Admin
 
 
                     <div id="tabs-1">
+                        <?php 
+        $wpaicg_ai_model = get_option( 'wpaicg_ai_model', '' );
+        ?>
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label" for="wpaicg_ai_model">Model:</label>
+                            <select class="regular-text" id="wpaicg_ai_model"  name="wpaicg_ai_model" >
+                                <?php 
+        foreach ( $wpaicg_custom_models as $wpaicg_custom_model ) {
+            echo  '<option' . (( $wpaicg_ai_model == $wpaicg_custom_model ? ' selected' : '' )) . ' value="' . $wpaicg_custom_model . '">' . $wpaicg_custom_model . '</option>' ;
+        }
+        ?>
+                            </select>
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/gpt-3-model-settings/" target="_blank">?</a>
+                            <a class="wpaicg_sync_finetune" href="javascript:void(0)">Sync</a>
+                        </div>
 
                         <div class="wpcgai_form_row">
                             <label class="wpcgai_label">Temperature:</label>
@@ -1983,7 +2136,78 @@ class Wp_Ai_Content_Generator_Admin
                         </div>
                     </div>
                     <div id="tabs-4">
-                        <p>You can customize messages below.</p>
+                        <?php 
+        $wpaicg_chat_model = get_option( 'wpaicg_chat_model', '' );
+        ?>
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label" for="wpaicg_chat_model">Model:</label>
+                            <select class="regular-text" id="wpaicg_chat_model"  name="wpaicg_chat_model" >
+                                <?php 
+        foreach ( $wpaicg_custom_models as $wpaicg_custom_model ) {
+            echo  '<option' . (( $wpaicg_chat_model == $wpaicg_custom_model ? ' selected' : '' )) . ' value="' . $wpaicg_custom_model . '">' . $wpaicg_custom_model . '</option>' ;
+        }
+        ?>
+                            </select>
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/gpt-3-model-settings/" target="_blank">?</a>
+                            <a class="wpaicg_sync_finetune" href="javascript:void(0)">Sync</a>
+                        </div>
+                        <!--More fields-->
+                        <?php 
+        $wpaicg_chat_temperature = get_option( 'wpaicg_chat_temperature', $existingValue['temperature'] );
+        $wpaicg_chat_max_tokens = get_option( 'wpaicg_chat_max_tokens', $existingValue['max_tokens'] );
+        $wpaicg_chat_top_p = get_option( 'wpaicg_chat_top_p', $existingValue['top_p'] );
+        $wpaicg_chat_best_of = get_option( 'wpaicg_chat_best_of', $existingValue['best_of'] );
+        $wpaicg_chat_frequency_penalty = get_option( 'wpaicg_chat_frequency_penalty', $existingValue['frequency_penalty'] );
+        $wpaicg_chat_presence_penalty = get_option( 'wpaicg_chat_presence_penalty', $existingValue['presence_penalty'] );
+        ?>
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Temperature:</label>
+                            <input type="text" class="regular-text" id="label_temperature" name="wpaicg_chat_temperature" value="<?php 
+        echo  esc_html( $wpaicg_chat_temperature ) ;
+        ?>">
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/gpt-3-temperature-settings/" target="_blank">?</a>
+                        </div>
+
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Max Tokens:</label>
+                            <input type="text" class="regular-text" id="label_max_tokens" name="wpaicg_chat_max_tokens" value="<?php 
+        echo  esc_html( $wpaicg_chat_max_tokens ) ;
+        ?>" >
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/max-tokens/" target="_blank">?</a>
+                        </div>
+
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Top P:</label>
+                            <input type="text" class="regular-text" id="label_top_p" name="wpaicg_chat_top_p" value="<?php 
+        echo  esc_html( $wpaicg_chat_top_p ) ;
+        ?>" >
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/top_p/" target="_blank">?</a>
+                        </div>
+
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Best Of:</label>
+                            <input type="text" class="regular-text" id="label_best_of" name="wpaicg_chat_best_of" value="<?php 
+        echo  esc_html( $wpaicg_chat_best_of ) ;
+        ?>" >
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/best-of/" target="_blank">?</a>
+                        </div>
+
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Frequency Penalty:</label>
+                            <input type="text" class="regular-text" id="label_frequency_penalty" name="wpaicg_chat_frequency_penalty" value="<?php 
+        echo  esc_html( $wpaicg_chat_frequency_penalty ) ;
+        ?>" >
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/frequency-penalty/" target="_blank">?</a>
+                        </div>
+
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Presence Penalty:</label>
+                            <input type="text" class="regular-text" id="label_presence_penalty" name="wpaicg_chat_presence_penalty" value="<?php 
+        echo  esc_html( $wpaicg_chat_presence_penalty ) ;
+        ?>" >
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/presence-penalty/" target="_blank">?</a>
+                        </div>
+                        <p>You can customize your chat box below.</p>
                         <div class="wpcgai_form_row">
                             <label class="wpcgai_label">AI Name:</label>
                             <input type="text" class="regular-text" name="_wpaicg_chatbox_ai_name" value="<?php 
@@ -2089,6 +2313,15 @@ class Wp_Ai_Content_Generator_Admin
                             <input<?php 
         echo  ( $_wpaicg_seo_meta_desc ? ' checked' : '' ) ;
         ?> type="checkbox" name="_wpaicg_seo_meta_desc" value="1">
+                        </div>
+                        <div class="wpcgai_form_row">
+                            <label class="wpcgai_label">Overwrite HTML Tag:</label>
+                            <?php 
+        $_wpaicg_seo_meta_tag = get_option( '_wpaicg_seo_meta_tag', false );
+        ?>
+                            <input<?php 
+        echo  ( $_wpaicg_seo_meta_tag ? ' checked' : '' ) ;
+        ?> type="checkbox" name="_wpaicg_seo_meta_tag" value="1">
                         </div>
                     </div>
                     <?php 
@@ -3121,6 +3354,9 @@ class Wp_Ai_Content_Generator_Admin
                 jQuery('.modal-backdrop').hide();
                 jQuery('.wpcgai_lds-ellipsis').hide();
                 clearTimeout(window['wpaicgTimer']);
+                console.log('acc');
+                jQuery('#wpcgai_load_plugin_settings').removeAttr('disabled');
+                jQuery('#wpcgai_load_plugin_settings .spinner').remove();
                 e.stopPropagation();
             });
 

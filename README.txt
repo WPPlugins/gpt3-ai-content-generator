@@ -1,10 +1,10 @@
-=== GPT3 AI Content Writer & Bulk Content Generator & ChatGPT & WooCommerce Product Writer===
+=== GPT AI Power: Single/Bulk Content Writer & ChatGPT & WooCommerce Product Writer===
 Contributors: senols
 Tags: gpt, chatgpt, gpt3, ai writer, openai, ai, content generator, product writer, dall-e, image generator
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.4.40
+Stable tag: 1.4.41
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
  
@@ -63,6 +63,7 @@ You can generate product title, description and short description for your WooCo
 * Featured image.
 * Art Styles.
 * WooCommerce Integration: You can optimize your product title, description and short description with our plugin.
+* Train your AI. Fine-Tune and create your own model.
 * [PREMIUM] Add unlimited keywords
 * [PREMIUM] Make keywords bold (with <strong> tag)
 * [PREMIUM] Additional writing styles
@@ -141,6 +142,9 @@ Yes, the plugin is regularly updated to ensure that it continues to provide high
 You can learn more about the plugin and how to use it by visiting the plugin's official website or by consulting the plugin's documentation and support resources.
  
 == Changelog ==
+
+= 1.4.41 =
+* [New Feature]: Now you can train and fine tune your AI!
 
 = 1.4.40 =
 * More improvements!

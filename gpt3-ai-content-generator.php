@@ -13,9 +13,9 @@
  * @package           Wp_Ai_Content_Generator
  *
  * @wordpress-plugin
- * Plugin Name:       GPT3 AI Content Writer & Bulk Content Generator & ChatGPT & WooCommerce Product Writer
+ * Plugin Name:       GPT AI Power: Single/Bulk Content Writer & ChatGPT & WooCommerce Product Writer
  * Description:       GPT-3 powered content generator for WordPress. Transform your Wordpress site with GPT3-AI Content Generator - generate top-quality articles, blog posts, and more with just one click.
- * Version:           1.4.40
+ * Version:           1.4.41
  * Author:            Senol Sahin
  * Author URI:        https://gptaipower.com
  * License:           GPL-2.0+
@@ -32,7 +32,10 @@ if ( !defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.40' );
+define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.41' );
+if ( !class_exists( '\\WPAICG\\WPAICG_OpenAI' ) ) {
+    require_once __DIR__ . '/includes/class-wp-ai-openai.php';
+}
 
 if ( function_exists( 'wpaicg_gacg_fs' ) ) {
     wpaicg_gacg_fs()->set_basename( false, __FILE__ );
@@ -150,4 +153,7 @@ if ( !class_exists( '\\WPAICG\\WPAICG_Extra' ) ) {
 }
 if ( !class_exists( '\\WPAICG\\WPAICG_WooCommerce' ) ) {
     require_once __DIR__ . '/includes/class-wp-ai-content-genrator-woocommerce.php';
+}
+if ( !class_exists( '\\WPAICG\\WPAICG_FineTune' ) ) {
+    require_once __DIR__ . '/includes/class-wp-ai-content-generator-fine-tune.php';
 }

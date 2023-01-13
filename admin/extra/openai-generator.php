@@ -9,12 +9,16 @@ if(isset($_REQUEST['title']) && !empty($_REQUEST['title'])) {
     $sql = sprintf('SELECT `temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`, `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"');
     $wpaicg_settings = $wpdb->get_row($sql);
     if ($wpaicg_settings && isset($wpaicg_settings->api_key) && !empty($wpaicg_settings->api_key)) {
+        $wpaicg_chat_temperature = get_option('wpaicg_chat_temperature',$wpaicg_settings->temperature);
+        $wpaicg_chat_max_tokens = get_option('wpaicg_chat_max_tokens',$wpaicg_settings->max_tokens);
+        $wpaicg_chat_frequency_penalty = get_option('wpaicg_chat_frequency_penalty',$wpaicg_settings->frequency_penalty);
+        $wpaicg_chat_presence_penalty = get_option('wpaicg_chat_presence_penalty',$wpaicg_settings->presence_penalty);
         $wpaicg_args = array(
             'prompt' => $wpaicg_prompt,
-            'temperature' => (float)$wpaicg_settings->temperature,
-            "max_tokens" => (float)$wpaicg_settings->max_tokens,
-            "frequency_penalty" => (float)$wpaicg_settings->frequency_penalty,
-            "presence_penalty" => (float)$wpaicg_settings->presence_penalty,
+            'temperature' => (float)$wpaicg_chat_temperature,
+            "max_tokens" => (float)$wpaicg_chat_max_tokens,
+            "frequency_penalty" => (float)$wpaicg_chat_frequency_penalty,
+            "presence_penalty" => (float)$wpaicg_chat_presence_penalty,
             "stream" => true,
         );
         $wpaicg_openai = new \Orhanerday\OpenAi\OpenAi($wpaicg_settings->api_key);

@@ -109,75 +109,72 @@ if ( !class_exists( 'WPAICG_WooCommerce' ) ) {
         public function wpaicg_product_generator()
         {
             global $wpdb;
+            $open_ai = WPAICG_OpenAI::get_instance()->openai();
             $wpaicg_result = array('status' => 'error','msg' => 'Something went wrong','data' => '');
+            if(!$open_ai){
+                $wpaicg_result['msg'] = 'Missing API Setting';
+                wp_send_json($wpaicg_result);
+                exit;
+            }
             ini_set( 'max_execution_time', 1000 );
             set_time_limit( 0 );
-            $wpaicgTable = $wpdb->prefix . 'wpaicg';
-            $sql = sprintf( 'SELECT `wpai_language`,`temperature`, `max_tokens`, `top_p`, `best_of`, `frequency_penalty`,  `presence_penalty`, `img_size`,`api_key` FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
-            $wpaicg_setting = $wpdb->get_row( $sql );
-            if(isset($wpaicg_setting->api_key) && !empty($wpaicg_setting->api_key)){
-                $open_ai = new OpenAi( $wpaicg_setting->api_key );
-                $temperature = floatval( $wpaicg_setting->temperature );
-                $max_tokens = intval( $wpaicg_setting->max_tokens );
-                $top_p = floatval( $wpaicg_setting->top_p );
-                $best_of = intval( $wpaicg_setting->best_of );
-                $frequency_penalty = floatval( $wpaicg_setting->frequency_penalty );
-                $presence_penalty = floatval( $wpaicg_setting->presence_penalty );
-                $wpai_language = sanitize_text_field( $wpaicg_setting->wpai_language );
-                $wpaicg_language_file = plugin_dir_path( dirname( __FILE__ ) ) . 'admin/languages/' . $wpai_language . '.json';
-                if ( !file_exists( $wpaicg_language_file ) ) {
-                    $wpaicg_language_file = plugin_dir_path( dirname( __FILE__ ) ) . 'admin/languages/en.json';
-                }
-                $wpaicg_language_json = file_get_contents( $wpaicg_language_file );
-                $wpaicg_languages = json_decode( $wpaicg_language_json, true );
-                if(isset($_REQUEST['step']) && !empty($_REQUEST['step']) && isset($_REQUEST['title']) && !empty($_REQUEST['title'])) {
-                    $wpaicg_step = sanitize_text_field($_REQUEST['step']);
-                    $wpaicg_title = sanitize_text_field($_REQUEST['title']);
-                    $wpaicg_language_key = isset($wpaicg_languages['woo_product_'.$wpaicg_step]) ? 'woo_product_'.$wpaicg_step : 'woo_product_title';
-                    $myprompt = isset($wpaicg_languages[$wpaicg_language_key]) && !empty($wpaicg_languages[$wpaicg_language_key]) ? sprintf($wpaicg_languages[$wpaicg_language_key], $wpaicg_title) : $wpaicg_title;
-                    $wpaicg_result['prompt'] = $myprompt;
-                    $complete = $open_ai->completion([
-                        'model' => 'text-davinci-003',
-                        'prompt' => $myprompt,
-                        'temperature' => $temperature,
-                        'max_tokens' => $max_tokens,
-                        'frequency_penalty' => $frequency_penalty,
-                        'presence_penalty' => $presence_penalty,
-                        'top_p' => $top_p,
-                        'best_of' => $best_of,
-                    ]);
-                    $complete = json_decode( $complete );
-                    if ( isset( $complete->error ) ) {
-                        $complete = $complete->error->message;
-                        $wpaicg_result['msg'] = esc_html( $complete );
-                    } else {
-                        $complete = $complete->choices[0]->text;
-                        $wpaicg_result['status'] = 'success';
-                        if($wpaicg_step == 'tags'){
-                            $wpaicgTags = preg_split( "/\r\n|\n|\r/", $complete );
-                            $wpaicgTags = preg_replace( '/^\\d+\\.\\s/', '', $wpaicgTags );
-                            foreach($wpaicgTags as $wpaicgTag){
-                                if(!empty($wpaicgTag)){
-                                    $wpaicg_result['data'] .= (empty($wpaicg_result['data']) ? '' : ', ').trim($wpaicgTag);
-                                }
+            $temperature = floatval( $open_ai->temperature );
+            $max_tokens = intval( $open_ai->max_tokens );
+            $top_p = floatval( $open_ai->top_p );
+            $best_of = intval( $open_ai->best_of );
+            $frequency_penalty = floatval( $open_ai->frequency_penalty );
+            $presence_penalty = floatval( $open_ai->presence_penalty );
+            $wpai_language = sanitize_text_field( $open_ai->wpai_language );
+            $wpaicg_language_file = plugin_dir_path( dirname( __FILE__ ) ) . 'admin/languages/' . $wpai_language . '.json';
+            if ( !file_exists( $wpaicg_language_file ) ) {
+                $wpaicg_language_file = plugin_dir_path( dirname( __FILE__ ) ) . 'admin/languages/en.json';
+            }
+            $wpaicg_language_json = file_get_contents( $wpaicg_language_file );
+            $wpaicg_languages = json_decode( $wpaicg_language_json, true );
+            if(isset($_REQUEST['step']) && !empty($_REQUEST['step']) && isset($_REQUEST['title']) && !empty($_REQUEST['title'])) {
+                $wpaicg_step = sanitize_text_field($_REQUEST['step']);
+                $wpaicg_title = sanitize_text_field($_REQUEST['title']);
+                $wpaicg_language_key = isset($wpaicg_languages['woo_product_'.$wpaicg_step]) ? 'woo_product_'.$wpaicg_step : 'woo_product_title';
+                $myprompt = isset($wpaicg_languages[$wpaicg_language_key]) && !empty($wpaicg_languages[$wpaicg_language_key]) ? sprintf($wpaicg_languages[$wpaicg_language_key], $wpaicg_title) : $wpaicg_title;
+                $wpaicg_result['prompt'] = $myprompt;
+                $wpaicg_ai_model = get_option('wpaicg_ai_model','text-davinci-003');
+                $complete = $open_ai->completion([
+                    'model' => $wpaicg_ai_model,
+                    'prompt' => $myprompt,
+                    'temperature' => $temperature,
+                    'max_tokens' => $max_tokens,
+                    'frequency_penalty' => $frequency_penalty,
+                    'presence_penalty' => $presence_penalty,
+                    'top_p' => $top_p,
+                    'best_of' => $best_of,
+                ]);
+                $complete = json_decode( $complete );
+                if ( isset( $complete->error ) ) {
+                    $complete = $complete->error->message;
+                    $wpaicg_result['msg'] = esc_html( $complete );
+                } else {
+                    $complete = $complete->choices[0]->text;
+                    $wpaicg_result['status'] = 'success';
+                    if($wpaicg_step == 'tags'){
+                        $wpaicgTags = preg_split( "/\r\n|\n|\r/", $complete );
+                        $wpaicgTags = preg_replace( '/^\\d+\\.\\s/', '', $wpaicgTags );
+                        foreach($wpaicgTags as $wpaicgTag){
+                            if(!empty($wpaicgTag)){
+                                $wpaicg_result['data'] .= (empty($wpaicg_result['data']) ? '' : ', ').trim($wpaicgTag);
                             }
                         }
-                        else{
-                            $wpaicg_result['data'] = trim($complete);
-                            if($wpaicg_step == 'title'){
-                                $wpaicg_result['data'] = str_replace('"','',$wpaicg_result['data']);
-                            }
-                            if(empty($wpaicg_result['data'])){
-                                $wpaicg_result['data'] = 'There was no response for this product from OpenAI. Please try again';
-                            }
+                    }
+                    else{
+                        $wpaicg_result['data'] = trim($complete);
+                        if($wpaicg_step == 'title'){
+                            $wpaicg_result['data'] = str_replace('"','',$wpaicg_result['data']);
+                        }
+                        if(empty($wpaicg_result['data'])){
+                            $wpaicg_result['data'] = 'There was no response for this product from OpenAI. Please try again';
                         }
                     }
                 }
             }
-            else{
-                $wpaicg_result['msg'] = 'Missing API key';
-            }
-
             wp_send_json($wpaicg_result);
         }
     }

@@ -22,37 +22,37 @@ if(!class_exists('WPAICG_Functions')) {
         {
             global  $wpdb ;
             $wpaicg_result = array('tokens' => 0, 'length' => 0, 'error' => '', 'content' => '','img' => '','description' => '');
-            $wpaicgTable = $wpdb->prefix . 'wpaicg';
-            $sql = sprintf( 'SELECT * FROM ' . $wpaicgTable . ' where name="wpaicg_settings"' );
-            $column = $wpdb->get_row( $sql );
-            $apikey = $column->api_key;
-            $temperature = floatval( $column->temperature );
-            $max_tokens = intval( $column->max_tokens );
-            $top_p = floatval( $column->top_p );
-            $best_of = intval( $column->best_of );
-            $frequency_penalty = floatval( $column->frequency_penalty );
-            $presence_penalty = floatval( $column->presence_penalty );
-            $img_size = $column->img_size;
-            $open_ai = new OpenAi( $apikey );
+            $open_ai = WPAICG_OpenAI::get_instance()->openai();
+            if(!$open_ai){
+                $wpaicg_result['error'] = 'Missing API Setting';
+                return $wpaicg_result;
+            }
+            $temperature = floatval( $open_ai->temperature );
+            $max_tokens = intval( $open_ai->max_tokens );
+            $top_p = floatval( $open_ai->top_p );
+            $best_of = intval( $open_ai->best_of );
+            $frequency_penalty = floatval( $open_ai->frequency_penalty );
+            $presence_penalty = floatval( $open_ai->presence_penalty );
+            $img_size = $open_ai->img_size;
             $wpai_preview_title = sanitize_text_field($wpaicg_preview_title);
-            $wpai_number_of_heading = $column->wpai_number_of_heading;
-            $wpai_add_img = intval( $column->wpai_add_img );
-            $wpai_language = sanitize_text_field( $column->wpai_language );
-            $wpai_add_intro = intval( $column->wpai_add_intro );
-            $wpai_add_conclusion = intval( $column->wpai_add_conclusion );
-            $wpai_writing_style = sanitize_text_field( $column->wpai_writing_style );
-            $wpai_writing_tone = sanitize_text_field( $column->wpai_writing_tone );
+            $wpai_number_of_heading = $open_ai->wpai_number_of_heading;
+            $wpai_add_img = intval( $open_ai->wpai_add_img );
+            $wpai_language = sanitize_text_field( $open_ai->wpai_language );
+            $wpai_add_intro = intval( $open_ai->wpai_add_intro );
+            $wpai_add_conclusion = intval( $open_ai->wpai_add_conclusion );
+            $wpai_writing_style = sanitize_text_field( $open_ai->wpai_writing_style );
+            $wpai_writing_tone = sanitize_text_field( $open_ai->wpai_writing_tone );
             $wpai_keywords = '';
             $wpai_add_keywords_bold = 0;
-            $wpai_heading_tag = sanitize_text_field( $column->wpai_heading_tag );
+            $wpai_heading_tag = sanitize_text_field( $open_ai->wpai_heading_tag );
             $wpai_words_to_avoid = sanitize_text_field( @$_REQUEST["wpai_words_to_avoid"] );
-            $wpai_add_tagline = intval( $column->wpai_add_tagline );
-            $wpai_add_faq = intval( $column->wpai_add_faq );
+            $wpai_add_tagline = intval( $open_ai->wpai_add_tagline );
+            $wpai_add_faq = intval( $open_ai->wpai_add_faq );
             $wpai_target_url = sanitize_text_field( @$_REQUEST["wpai_target_url"] );
             $wpai_anchor_text = sanitize_text_field( @$_REQUEST["wpai_anchor_text"] );
-            $wpai_cta_pos = sanitize_text_field( $column->wpai_cta_pos );
+            $wpai_cta_pos = sanitize_text_field( $open_ai->wpai_cta_pos );
             $wpai_target_url_cta = sanitize_text_field( @$_REQUEST["wpai_target_url_cta"] );
-            $wpai_modify_headings = intval( $column->wpai_modify_headings);
+            $wpai_modify_headings = intval( $open_ai->wpai_modify_headings);
             // if language is not set, set it to english
             if ( empty($wpai_language) ) {
                 $wpai_language = "en";
@@ -163,9 +163,9 @@ if(!class_exists('WPAICG_Functions')) {
                 $mytagline = $tagline_text . $wpai_preview_title;
             }
             $mycta = isset($wpaicg_languages['mycta']) ? sprintf($wpaicg_languages['mycta'], $wpai_preview_title,$wpai_target_url_cta) : '';
-
+            $wpaicg_ai_model = get_option('wpaicg_ai_model','text-davinci-003');
             $complete = $open_ai->completion( [
-                'model'             => 'text-davinci-003',
+                'model'             => $wpaicg_ai_model,
                 'prompt'            => $myprompt,
                 'temperature'       => $temperature,
                 'max_tokens'        => $max_tokens,
@@ -194,7 +194,7 @@ if(!class_exists('WPAICG_Functions')) {
             // delete 1. 2. 3. etc from beginning of the line
             $mylist = preg_replace( '/^\\d+\\.\\s/', '', $mylist );
             $allresults = "";
-            $wpai_heading_tag = sanitize_text_field( $column->wpai_heading_tag );
+            $wpai_heading_tag = sanitize_text_field( $open_ai->wpai_heading_tag );
             $wpai_modify_headings = 0;
             $is_generate_continue = intval( @$_REQUEST["is_generate_continue"] );
             $hfHeadings = sanitize_text_field( @$_REQUEST["hfHeadings"] );
@@ -222,7 +222,7 @@ if(!class_exists('WPAICG_Functions')) {
                     $withstyle = $value . '. ' . $style_text . ', ' . $tone_text . ', ' . $avoid_text . '.';
                 }
                 $complete = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $withstyle,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -271,7 +271,7 @@ if(!class_exists('WPAICG_Functions')) {
 
             if ( $wpai_add_intro == "1" ) {
                 $completeintro = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $myintro,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -306,7 +306,7 @@ if(!class_exists('WPAICG_Functions')) {
 
             if ( $wpai_add_faq == "1" ) {
                 $completefaq = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $faq_text,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -341,7 +341,7 @@ if(!class_exists('WPAICG_Functions')) {
 
             if ( $wpai_add_conclusion == "1" ) {
                 $completeconclusion = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $myconclusion,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -376,7 +376,7 @@ if(!class_exists('WPAICG_Functions')) {
 
             if ( $wpai_add_tagline == "1" ) {
                 $completetagline = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $mytagline,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -444,7 +444,7 @@ if(!class_exists('WPAICG_Functions')) {
             if ( $wpai_target_url_cta != "" ) {
                 // call api to get cta text
                 $completecta = $open_ai->completion( [
-                    'model'             => 'text-davinci-003',
+                    'model'             => $wpaicg_ai_model,
                     'prompt'            => $mycta,
                     'temperature'       => $temperature,
                     'max_tokens'        => $max_tokens,
@@ -489,7 +489,7 @@ if(!class_exists('WPAICG_Functions')) {
             if($_wpaicg_seo_meta_desc) {
                 $meta_desc_prompt = isset($wpai_languages['meta_desc_prompt']) && !empty($wpai_languages['meta_desc_prompt']) ? sprintf($wpai_languages['meta_desc_prompt'], $wpai_preview_title) : 'Write a meta description about: ' . $wpai_preview_title.'. Max: 155 characters.';
                 $completeseo = $open_ai->completion([
-                    'model' => 'text-davinci-003',
+                    'model' => $wpaicg_ai_model,
                     'prompt' => $meta_desc_prompt,
                     'temperature' => $temperature,
                     'max_tokens' => $max_tokens,

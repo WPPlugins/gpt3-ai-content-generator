@@ -175,6 +175,8 @@
         jQuery('.modal-backdrop').hide();
         jQuery('.wpcgai_lds-ellipsis').hide();
         clearTimeout(window['wpaicgTimer']);
+        jQuery('#wpcgai_load_plugin_settings').removeAttr('disabled');
+        jQuery('#wpcgai_load_plugin_settings .spinner').remove();
         e.stopPropagation();
     });
 
