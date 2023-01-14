@@ -94,7 +94,7 @@
                 $counter++;
 
                 // Exit the loop when 3 items have been displayed
-                if ($counter == 3) {
+                if ($counter == 5) {
                     break;
                 }
             }

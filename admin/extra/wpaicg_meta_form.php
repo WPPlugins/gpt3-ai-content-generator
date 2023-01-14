@@ -107,6 +107,9 @@ echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'tr' ? 
                         <option value="uk" <?php 
 echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'uk' ? 'selected' : '' ) ;
 ?>>Ukranian</option>
+                        <option value="vi" <?php 
+echo  ( esc_html( __( $_wporg_language, "wp-ai-content-generator" ) ) == 'vi' ? 'selected' : '' ) ;
+?>>Vietnamese</option>
                     </select>
                 </div>
                 <div class="mb-5">
@@ -117,12 +120,30 @@ echo  esc_html( __( "Writing Style", "wp-ai-content-generator" ) ) ;
                         <option value="infor" <?php 
 echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'infor' ? 'selected' : '' ) ;
 ?>>Informative</option>
+                        <option value="acade" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'acade' ? 'selected' : '' ) ;
+?>>Academic</option>
                         <option value="analy" <?php 
 echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'analy' ? 'selected' : '' ) ;
 ?>>Analytical</option>
                         <option value="argum" <?php 
 echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'argum' ? 'selected' : '' ) ;
 ?>>Argumentative</option>
+                        <option value="artic" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'artic' ? 'selected' : '' ) ;
+?>>Articulate</option>
+                        <option value="casua" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'casua' ? 'selected' : '' ) ;
+?>>Casual</option>
+                        <option value="collo" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'collo' ? 'selected' : '' ) ;
+?>>Colloquial</option>
+                        <option value="compa" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'compa' ? 'selected' : '' ) ;
+?>>Comparative</option>
+                        <option value="conci" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'conci' ? 'selected' : '' ) ;
+?>>Concise</option>
                         <option value="creat" <?php 
 echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'creat' ? 'selected' : '' ) ;
 ?>>Creative</option>
@@ -132,6 +153,9 @@ echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'c
                         <option value="descr" <?php 
 echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'descr' ? 'selected' : '' ) ;
 ?>>Descriptive</option>
+                        <option value="detai" <?php 
+echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'detai' ? 'selected' : '' ) ;
+?>>Detailed</option>
                         <option value="evalu" <?php 
 echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 'evalu' ? 'selected' : '' ) ;
 ?>>Evaluative</option>
@@ -161,6 +185,7 @@ echo  ( esc_html( __( $_wporg_writing_style, "wp-ai-content-generator" ) ) == 't
 ?>
                             <!-- add text PREMIUM FEATURES -->
                             <option disabled> -- PREMIUM FEATURES -- </option>
+                            <option disabled>Business</option>
                             <option disabled>Report</option>
                             <option disabled>Research</option>
                             <?php 

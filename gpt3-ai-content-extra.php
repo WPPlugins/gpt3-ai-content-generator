@@ -767,6 +767,14 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
                 'wpaicg_finetune',
                 array( '\WPAICG\WPAICG_FineTune', 'wpaicg_finetune' )
             );
+            add_submenu_page(
+                'wpaicg',
+                'API Status',
+                'API Status',
+                'manage_options',
+                'wpaicg_apistatus',
+                array( $this, 'wpaicg_apistatus' )
+            );
         }
 
         public function wpaicg_chatmode()
@@ -787,6 +795,10 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
         public function wpaicg_bulk_content()
         {
             include WPAICG_PLUGIN_DIR . 'admin/extra/wpaicg_bulk.php';
+        }
+        public function wpaicg_apistatus()
+        {
+            include WPAICG_PLUGIN_DIR . 'admin/extra/wpaicg_openai_status.php';
         }
 
     }
