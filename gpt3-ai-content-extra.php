@@ -775,6 +775,14 @@ if ( !class_exists( 'WPAICG_Extra' ) ) {
                 'wpaicg_apistatus',
                 array( $this, 'wpaicg_apistatus' )
             );
+            add_submenu_page(
+                'edit.php',
+                'Generate New Post',
+                'Generate New Post',
+                'manage_options',
+                'wpaicg_single_content',
+                array( $this, 'wpaicg_single_content' )
+            );
         }
 
         public function wpaicg_chatmode()

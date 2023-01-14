@@ -446,7 +446,7 @@ echo  ( esc_html( $_wporg_img_style ) == 'graffiti' ? ' selected' : '' ) ;
             </div>
         </div>
         <div class="wpaicg-collapse">
-            <div class="wpaicg-collapse-title"><span>+</span>Addition</div>
+            <div class="wpaicg-collapse-title"><span>+</span>Additional Content</div>
             <div class="wpaicg-collapse-content">
                 <div class="mb-5">
                     <label class="wpaicg-form-label" for="wpai_add_tagline2"><?php 
@@ -504,7 +504,7 @@ echo  esc_html( __( "Add Q&A?", "wp-ai-content-generator" ) ) ;
             </div>
         </div>
         <div class="wpaicg-collapse">
-            <div class="wpaicg-collapse-title"><span>+</span>Hyperlinks</div>
+            <div class="wpaicg-collapse-title"><span>+</span>Links</div>
             <div class="wpaicg-collapse-content">
                 <div class="mb-5">
                     <label class="wpaicg-form-label" for="wpai_anchor_text"><?php 

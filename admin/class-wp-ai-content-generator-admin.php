@@ -1291,7 +1291,7 @@ class Wp_Ai_Content_Generator_Admin
 
             <h2>How to use the plugin</h2>
             <ol>
-                <li>Go to posts and create a "New post"</li>
+                <li>Go to Single Content Writer.</li>
                 <li>Enter title, for example: Mobile Phones.</li>
                 <li>Enter number of headings, for example: 7 (This will generate 7 headings)</li>
                 <li>Click generate.</li>
@@ -2109,20 +2109,20 @@ class Wp_Ai_Content_Generator_Admin
         $new_post_url = admin_url( 'post-new.php' );
         $single_content_page_url = admin_url( 'admin.php?page=wpaicg_single_content' );
         $bulk_content_page_url = admin_url( 'admin.php?page=wpaicg_bulk_content' );
+        $train_your_ai_page_url = admin_url( 'admin.php?page=wpaicg_finetune' );
         ?>
                             <h2>How to Use Single Content Writer</h2>
                             <p>1. Go to <a href="<?php 
+        echo  esc_html( $single_content_page_url ) ;
+        ?>">Single Content Writer Page</a> or <a href="<?php 
         echo  esc_html( $new_post_url ) ;
         ?>">Add New Post</a> or <a href="<?php 
         echo  esc_html( $new_post_url ) ;
-        ?>?post_type=page">Add New Page</a> or <a href="<?php 
-        echo  esc_html( $single_content_page_url ) ;
-        ?>">Single Content Writer Page</a>.</p>
-                            <p>2. Scroll down and find the GPT3 AI Content Writer & Generator box.</p>
-                            <p>3. Enter your title and click the Generate button.</p>
-                            <p>4. Click the Save Draft button.</p>
-                            <p>5. If you are happy with the generated content, click the Publish button.</p>
-                            <p>6. Done!</p>
+        ?>?post_type=page">Add New Page</a>.</p>
+                            <p>2. Enter your title and click the Generate button.</p>
+                            <p>3. Click the Save Draft button.</p>
+                            <p>4. If you are happy with the generated content, click the Publish button.</p>
+                            <p>5. Done!</p>
                             <hr>
                             <h2>How to Use Bulk Content Writer</h2>
                             <p>1. Go to <a href="<?php 
@@ -2132,15 +2132,15 @@ class Wp_Ai_Content_Generator_Admin
                             <p>3. In the Bulk Editor tab, enter your title, select Draft or Publish then hit generate button.</p>
                             <p>4. In the CSV tab, upload a CSV with the title value in each line and hit generate button. Free plan is limited to generate 5 article at a time.</p>
                             <p>5. In the Copy-Paste tab, copy and paste your titles and hit generate button. Free plan is limited to generate 5 article at a time.</p>
-                            <p>6. Done!</p>
-                            <p>7. You can track your content generation status in the "Queue" tab.</p>
+                            <p>6. You can track your content generation status in the "Queue" tab.</p>
+                            <p>7. Done!</p>
                             <hr>
                             <h2>How to Use WooCommerce Product Writer</h2>
                             <?php 
         $woo_commerce_product_url2 = admin_url( 'post-new.php?post_type=product' );
         ?>
                             <p>GPT3 powered AI can write your WooCommerce product title, description, short description and tags.</p>
-                            <p>Please note: the WooCommerce settings will only be visible if the WooCommerce plugin is installed on your site.</p>
+                            <p>Please note: the WooCommerce settings will only be visible <u>if the WooCommerce plugin is installed</u> on your site.</p>
                             <p>1. Go to WooCommerce > Add New Product</p>
                             <p>2. Scroll down to the "GPT3 Product Writer" section.</p>
                             <p>3. Select all checkboxes.</p>
@@ -2151,6 +2151,12 @@ class Wp_Ai_Content_Generator_Admin
 
                             <h2>How to Add ChatBox to your page.</h2>
                             <p>To add the chat bot to your website, please include the shortcode <code>[wpaicg_chatgpt]</code> in the desired location on your site. This will allow your users to interact with the bot directly from the frontend of your website. Please be aware that using the bot will consume your OPENAI tokens. Make sure to monitor your token usage and refill as needed to ensure that the bot remains operational for your users.</p>
+                            <hr>
+                            <h2>How to Fine-Tune your model.</h2>
+                            <p>You can train your own model based on an existing GPT model.<p>
+                            <p>Vist <a href="<?php 
+        echo  esc_html( $train_your_ai_page_url ) ;
+        ?>">Train Your AI</a> page to learn more about it.</p>
                             <hr>
                             <p><i><b>Note1:</b> Please do not forget to get your api key from <a href="https://beta.openai.com/account/api-keys" target="_blank">OpenAI</a> and enter it in <a href="<?php 
         echo  admin_url( 'admin.php?page=wpaicg' ) ;
@@ -2238,30 +2244,35 @@ class Wp_Ai_Content_Generator_Admin
                             <input type="text" class="regular-text" name="_wpaicg_chatbox_ai_name" value="<?php 
         echo  esc_html( get_option( '_wpaicg_chatbox_ai_name', 'AI' ) ) ;
         ?>" >
+                        <a class="wpcgai_help_link" href="https://gptaipower.com/customizing-chatgpt/" target="_blank">?</a>
                         </div>
                         <div class="wpcgai_form_row">
                             <label class="wpcgai_label">You:</label>
                             <input type="text" class="regular-text" name="_wpaicg_chatbox_you" value="<?php 
         echo  esc_html( get_option( '_wpaicg_chatbox_you', 'You' ) ) ;
         ?>" >
+                        <a class="wpcgai_help_link" href="https://gptaipower.com/customizing-chatgpt/" target="_blank">?</a>
                         </div>
                         <div class="wpcgai_form_row">
                             <label class="wpcgai_label">AI Thinking:</label>
                             <input type="text" class="regular-text" name="_wpaicg_ai_thinking" value="<?php 
         echo  esc_html( get_option( '_wpaicg_ai_thinking', 'AI thinking' ) ) ;
         ?>" >
+                        <a class="wpcgai_help_link" href="https://gptaipower.com/customizing-chatgpt/" target="_blank">?</a>
                         </div>
                         <div class="wpcgai_form_row">
                             <label class="wpcgai_label">Placeholder:</label>
                             <input type="text" class="regular-text" name="_wpaicg_typing_placeholder" value="<?php 
         echo  esc_html( get_option( '_wpaicg_typing_placeholder', 'Type a message' ) ) ;
         ?>" >
+                        <a class="wpcgai_help_link" href="https://gptaipower.com/customizing-chatgpt/" target="_blank">?</a>
                         </div>
                         <div class="wpcgai_form_row">
                             <label class="wpcgai_label">Welcome Message:</label>
                             <input type="text" class="regular-text" name="_wpaicg_chatbox_welcome_message" value="<?php 
         echo  esc_html( get_option( '_wpaicg_chatbox_welcome_message', 'Hello human, I am a GPT3 powered AI chat bot. Ask me anything!' ) ) ;
         ?>" >
+                        <a class="wpcgai_help_link" href="https://gptaipower.com/customizing-chatgpt/" target="_blank">?</a>
                         </div>
                         <p>To add the chat bot to your website, please include the shortcode <code>[wpaicg_chatgpt]</code> in the desired location on your site. This will allow your users to interact with the bot directly from the frontend of your website. Please be aware that using the bot will consume your OpenAI tokens. Make sure to monitor your token usage and refill as needed to ensure that the bot remains operational for your users.</p>
                     </div>
@@ -2338,15 +2349,17 @@ class Wp_Ai_Content_Generator_Admin
                             <input<?php 
         echo  ( $_wpaicg_seo_meta_desc ? ' checked' : '' ) ;
         ?> type="checkbox" name="_wpaicg_seo_meta_desc" value="1">
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/generate-meta-description-for-your-posts-with-gpt/" target="_blank">?</a>
                         </div>
                         <div class="wpcgai_form_row">
-                            <label class="wpcgai_label">Overwrite HTML Tag:</label>
+                            <label class="wpcgai_label">Include in HTML:</label>
                             <?php 
         $_wpaicg_seo_meta_tag = get_option( '_wpaicg_seo_meta_tag', false );
         ?>
                             <input<?php 
         echo  ( $_wpaicg_seo_meta_tag ? ' checked' : '' ) ;
         ?> type="checkbox" name="_wpaicg_seo_meta_tag" value="1">
+                            <a class="wpcgai_help_link" href="https://gptaipower.com/generate-meta-description-for-your-posts-with-gpt/" target="_blank">?</a>
                         </div>
                     </div>
                     <?php 
@@ -2355,21 +2368,6 @@ class Wp_Ai_Content_Generator_Admin
             ?>
                         <div id="tabs-7">
                             <div class="wpcgai_form_row">
-                                <?php 
-            $woo_commerce_product_url = admin_url( 'post-new.php?post_type=product' );
-            ?>
-                                <p>GPT3 powered AI can write your WooCommerce product title, description, short description and tags.</p>
-                                <p>1. Go to <a href="<?php 
-            echo  esc_html( $woo_commerce_product_url ) ;
-            ?>" target="_blank">WooCommerce > Add New Product</a></p>
-                                <p>2. Scroll down to the "GPT3 Product Writer" section.</p>
-                                <p>3. Select all checkboxes.</p>
-                                <p>4. Click on the "Generate" button.</p>
-                                <p>5. Click on the "Save Draft" button.</p>
-                                <p>6. Done!</p>
-                            </div>
-
-                            <div class="wpcgai_form_row">
                                 <label class="wpcgai_label">Write a SEO friendly product title?:</label>
                                 <?php 
             $wpaicg_woo_generate_title = get_option( 'wpaicg_woo_generate_title', false );
@@ -2377,6 +2375,7 @@ class Wp_Ai_Content_Generator_Admin
                                 <input<?php 
             echo  ( $wpaicg_woo_generate_title ? ' checked' : '' ) ;
             ?> type="checkbox" name="wpaicg_woo_generate_title" value="1">
+                                <a class="wpcgai_help_link" href="https://gptaipower.com/optimize-your-woocommerce-product-listings-with-gpt-3-ai/" target="_blank">?</a>
                             </div>
                             <div class="wpcgai_form_row">
                                 <label class="wpcgai_label">Write a product description?:</label>
@@ -2386,6 +2385,7 @@ class Wp_Ai_Content_Generator_Admin
                                 <input<?php 
             echo  ( $wpaicg_woo_generate_description ? ' checked' : '' ) ;
             ?> type="checkbox" name="wpaicg_woo_generate_description" value="1">
+                                <a class="wpcgai_help_link" href="https://gptaipower.com/optimize-your-woocommerce-product-listings-with-gpt-3-ai/" target="_blank">?</a>
                             </div>
                             <div class="wpcgai_form_row">
                                 <label class="wpcgai_label">Write a short product description?:</label>
@@ -2395,6 +2395,7 @@ class Wp_Ai_Content_Generator_Admin
                                 <input<?php 
             echo  ( $wpaicg_woo_generate_short ? ' checked' : '' ) ;
             ?> type="checkbox" name="wpaicg_woo_generate_short" value="1">
+                                <a class="wpcgai_help_link" href="https://gptaipower.com/optimize-your-woocommerce-product-listings-with-gpt-3-ai/" target="_blank">?</a>
                             </div>
                             <div class="wpcgai_form_row">
                                 <label class="wpcgai_label">Generate product tags?:</label>
@@ -2404,6 +2405,7 @@ class Wp_Ai_Content_Generator_Admin
                                 <input<?php 
             echo  ( $wpaicg_woo_generate_tags ? ' checked' : '' ) ;
             ?> type="checkbox" name="wpaicg_woo_generate_tags" value="1">
+                                <a class="wpcgai_help_link" href="https://gptaipower.com/optimize-your-woocommerce-product-listings-with-gpt-3-ai/" target="_blank">?</a>
                             </div>
                         </div>
                     <?php 
