@@ -3,157 +3,113 @@
 /**
  * The plugin bootstrap file
  *
- * This file is read by WordPress to generate the plugin information in the plugin
- * admin area. This file also includes all of the dependencies used by the plugin,
- * registers the activation and deactivation functions, and defines a function
- * that starts the plugin.
- *
- * @link              https://gptaipower.com
+ * @link              https://aipower.org
  * @since             1.0.0
  * @package           Wp_Ai_Content_Generator
  *
  * @wordpress-plugin
- * Plugin Name:       GPT AI Power: Single/Bulk Content Writer & ChatGPT & WooCommerce Product Writer
- * Description:       GPT-3 powered content generator for WordPress. Transform your Wordpress site with GPT3-AI Content Generator - generate top-quality articles, blog posts, and more with just one click.
- * Version:           1.4.43
+ * Plugin Name:       AI Puffer – MCP Server for Claude & ChatGPT, with AI Chatbot
+ * Description:       Manage WordPress from Claude or ChatGPT with a free MCP server: posts, WooCommerce, SEO and Elementor. AI chatbot and content writer included.
+ * Version:           2.5.36
  * Author:            Senol Sahin
- * Author URI:        https://gptaipower.com
+ * Author URI:        https://aipower.org
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       gpt3-ai-content-generator
  * Domain Path:       /languages
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
  */
-// If this file is called directly, abort.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- This file only uses local helper/template variables and does not define public globals.
 if ( !defined( 'WPINC' ) ) {
     die;
 }
-/**
- * Currently plugin version.
- * Start at version 1.0.0 and use SemVer - https://semver.org
- * Rename this for your plugin and update it as you release new versions.
- */
-define( 'WP_AI_CONTENT_GENERATOR_VERSION', '1.4.43' );
-if ( !class_exists( '\\WPAICG\\WPAICG_OpenAI' ) ) {
-    require_once __DIR__ . '/includes/class-wp-ai-openai.php';
-}
-
+// Freemius SDK Integration
 if ( function_exists( 'wpaicg_gacg_fs' ) ) {
     wpaicg_gacg_fs()->set_basename( false, __FILE__ );
 } else {
-    // DO NOT REMOVE THIS IF, IT IS ESSENTIAL FOR THE `function_exists` CALL ABOVE TO PROPERLY WORK.
-    
+    // Only the first edition loaded in this request owns the plugin runtime.
+    define( 'WPAICG_VERSION', '2.5.36' );
+    define( 'WPAICG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+    define( 'WPAICG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+    define( 'WPAICG_LIB_DIR', WPAICG_PLUGIN_DIR . 'lib/' );
+    // Canonical brand asset; retain its public path for saved chatbot image URLs.
+    define( 'WPAICG_LOGO_URL', WPAICG_PLUGIN_URL . 'public/images/icon.svg?ver=' . WPAICG_VERSION );
+    // DO NOT REMOVE THIS IF — it ensures `function_exists()` is reliable
     if ( !function_exists( 'wpaicg_gacg_fs' ) ) {
         // Create a helper function for easy SDK access.
-        function wpaicg_gacg_fs()
-        {
-            global  $wpaicg_gacg_fs ;
-            
+        function wpaicg_gacg_fs() {
+            global $wpaicg_gacg_fs;
             if ( !isset( $wpaicg_gacg_fs ) ) {
+                // Activate multisite network integration.
+                if ( !defined( 'WP_FS__PRODUCT_11606_MULTISITE' ) ) {
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Freemius requires this product-specific multisite constant name.
+                    define( 'WP_FS__PRODUCT_11606_MULTISITE', true );
+                }
                 // Include Freemius SDK.
-                require_once dirname( __FILE__ ) . '/freemius/start.php';
+                require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
                 $wpaicg_gacg_fs = fs_dynamic_init( array(
-                    'id'             => '11606',
-                    'slug'           => 'gpt3-ai-content-generator',
-                    'type'           => 'plugin',
-                    'public_key'     => 'pk_374fe2f12f24f09286bc6f89cd0c6',
-                    'is_premium'     => false,
-                    'premium_suffix' => 'Pro',
-                    'has_addons'     => false,
-                    'has_paid_plans' => true,
-                    'menu'           => array(
-                    'slug'    => 'wpaicg',
-                    'support' => false,
-                ),
-                    'is_live'        => true,
+                    'id'               => '11606',
+                    'slug'             => 'gpt3-ai-content-generator',
+                    'type'             => 'plugin',
+                    'public_key'       => 'pk_374fe2f12f24f09286bc6f89cd0c6',
+                    'is_premium'       => false,
+                    'premium_suffix'   => 'Pro',
+                    'has_addons'       => false,
+                    'has_paid_plans'   => true,
+                    'anonymous_mode'   => true,
+                    'menu'             => array(
+                        'slug'       => 'wpaicg',
+                        'first-path' => 'admin.php?page=wpaicg',
+                        'support'    => false,
+                    ),
+                    'is_live'          => true,
+                    'is_org_compliant' => true,
                 ) );
             }
-            
             return $wpaicg_gacg_fs;
         }
-        
+
         // Init Freemius.
         wpaicg_gacg_fs();
         // Signal that SDK was initiated.
         do_action( 'wpaicg_gacg_fs_loaded' );
     }
-    
-    // ... Your plugin's main file logic ...
-    /**
-     * The code that runs during plugin activation.
-     * This action is documented in includes/class-wp-ai-content-generator-activator.php
-     */
-    function activate_wp_ai_content_generator()
-    {
-        require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-ai-content-generator-activator.php';
-        Wp_Ai_Content_Generator_Activator::activate();
+    // --- Load Core Dashboard Class (needed by Pro loader) ---
+    $aipkit_dashboard_class_path = WPAICG_PLUGIN_DIR . 'classes/admin/dashboard.php';
+    if ( file_exists( $aipkit_dashboard_class_path ) ) {
+        require_once $aipkit_dashboard_class_path;
     }
-    
-    /**
-     * The code that runs during plugin deactivation.
-     * This action is documented in includes/class-wp-ai-content-generator-deactivator.php
-     */
-    function deactivate_wp_ai_content_generator()
-    {
-        require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-ai-content-generator-deactivator.php';
-        Wp_Ai_Content_Generator_Deactivator::deactivate();
+    // --- End Load Core Dashboard Class ---
+    // --- Load Pro Features ---
+    // We always load the Pro library loader. The logic within that file handles the Freemius checks.
+    $pro_loader_path = WPAICG_LIB_DIR . 'wpaicg__premium_only.php';
+    if ( file_exists( $pro_loader_path ) ) {
+        require_once $pro_loader_path;
     }
-    
-    function uninstall_wp_ai_content_generator()
-    {
-        global  $wpdb ;
-        $wpaicg_all_plugins = get_plugins();
-        $wpaicgPlugins = 0;
-        foreach ( $wpaicg_all_plugins as $key => $wpaicg_all_plugin ) {
-            if ( strpos( $key, 'gpt3-ai-content-generator' ) !== false ) {
-                $wpaicgPlugins++;
-            }
-        }
-        
-        if ( $wpaicgPlugins == 1 ) {
-            $wpaicgTable = $wpdb->prefix . 'wpaicg';
-            $wpdb->query( "TRUNCATE TABLE {$wpaicgTable}" );
-            $wpaicgTable2 = $wpdb->prefix . 'wpaicg_log';
-            $wpdb->query( "TRUNCATE TABLE {$wpaicgTable2}" );
-            $wpdb->query( "DROP TABLE IF EXISTS {$wpaicgTable}" );
-        }
-    
+    // --- Core Plugin Includes ---
+    require_once WPAICG_PLUGIN_DIR . 'includes/plugin.php';
+    // --- Activation / Deactivation Hooks ---
+    register_activation_hook( __FILE__, ['WPAICG\\WP_AI_Content_Generator_Activator', 'activate'] );
+    register_deactivation_hook( __FILE__, ['WPAICG\\WP_AI_Content_Generator_Deactivator', 'deactivate'] );
+    register_activation_hook( __FILE__, [\WPAICG\Cloud\Connection::class, 'activate'] );
+    register_deactivation_hook( __FILE__, [\WPAICG\Cloud\Connection::class, 'deactivate'] );
+    // --- Multisite Setup ---
+    if ( function_exists( 'wp_initialize_site' ) ) {
+        add_action(
+            'wp_initialize_site',
+            ['WPAICG\\WP_AI_Content_Generator_Activator', 'setup_new_blog'],
+            10,
+            2
+        );
+    } else {
+        add_action(
+            'wpmu_new_blog',
+            ['WPAICG\\WP_AI_Content_Generator_Activator', 'setup_new_blog'],
+            10,
+            2
+        );
     }
-    
-    register_activation_hook( __FILE__, 'activate_wp_ai_content_generator' );
-    register_deactivation_hook( __FILE__, 'deactivate_wp_ai_content_generator' );
-    register_uninstall_hook( __FILE__, 'uninstall_wp_ai_content_generator' );
-    /**
-     * The core plugin class that is used to define internationalization,
-     * admin-specific hooks, and public-facing site hooks.
-     */
-    require plugin_dir_path( __FILE__ ) . 'includes/class-wp-ai-content-generator.php';
-    /**
-     * Begins execution of the plugin.
-     *
-     * Since everything within the plugin is registered via hooks,
-     * then kicking off the plugin from this point in the file does
-     * not affect the page life cycle.
-     *
-     * @since    1.0.0
-     */
-    function run_wp_ai_content_generator()
-    {
-        $plugin = new Wp_Ai_Content_Generator();
-        $plugin->run();
-    }
-    
-    run_wp_ai_content_generator();
-}
-
-if ( !class_exists( '\\WPAICG\\WPAICG_Functions' ) ) {
-    require_once __DIR__ . '/gpt3-ai-content-function.php';
-}
-if ( !class_exists( '\\WPAICG\\WPAICG_Extra' ) ) {
-    require_once __DIR__ . '/gpt3-ai-content-extra.php';
-}
-if ( !class_exists( '\\WPAICG\\WPAICG_WooCommerce' ) ) {
-    require_once __DIR__ . '/includes/class-wp-ai-content-genrator-woocommerce.php';
-}
-if ( !class_exists( '\\WPAICG\\WPAICG_FineTune' ) ) {
-    require_once __DIR__ . '/includes/class-wp-ai-content-generator-fine-tune.php';
+    // --- Run Plugin ---
+    \WPAICG\WP_AI_Content_Generator::get_instance()->run();
 }

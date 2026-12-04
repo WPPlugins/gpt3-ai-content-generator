@@ -1,6 +1,0 @@
-{
-    "require": {
-        "orhanerday/open-ai": "^3.1",
-        "abraham/twitteroauth": "^4.0"
-    }
-}
